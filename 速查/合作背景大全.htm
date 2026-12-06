@@ -1,0 +1,422 @@
+<!-- coding: gbk -->
+<html>
+<head>
+<title>合作背景速查表</title>
+<meta content="text/html; charset=gb2312">
+<style>
+html,body { 
+	font-family: Arial, Helvetica, sans-serif;
+}
+a {
+	color: #800000;
+	font-style: normal;
+	text-decoration:none;
+	font-weight: bold;
+	margin-left: 20px;
+}
+span {
+	display: block;
+}
+.legacy {
+	color: #777777;
+	text-decoration: line-through;
+}
+p {
+	line-height: 150%;
+}
+
+sup {
+	line-height: 0;
+	margin-left: 0.2rem;
+}
+#filterDiv {
+	display: block;
+}
+</style>
+<script>
+function search() {
+    var keyword = document.getElementById("input").value.toLowerCase();
+	var cb_ability = document.getElementsByName("ability");
+	var cb_skill = document.getElementsByName("skill");
+	var cb_tool = document.getElementsByName("tool");
+	var cb_book = document.getElementsByName("book");
+	var choosen_ability = [];
+	var choosen_skill = [];
+	var choosen_tool = [];
+	var choosen_book = [];
+
+	for (var i = 0; i < cb_ability.length; i++) {
+		if (cb_ability[i].checked) {
+			choosen_ability.push(cb_ability[i].value)
+		}
+	}
+	for (var i = 0; i < cb_skill.length; i++) {
+		if (cb_skill[i].checked) {
+			choosen_skill.push(cb_skill[i].value)
+		}
+	}
+	for (var i = 0; i < cb_tool.length; i++) {
+		if (cb_tool[i].checked) {
+			choosen_tool.push(cb_tool[i].value)
+		}
+	}
+	for (var i = 0; i < cb_book.length; i++) {
+		if (cb_book[i].checked) {
+			choosen_book.push(cb_book[i].value)
+		}
+	}
+    var elements = document.getElementsByTagName("tr");
+	for (var i = 1; i < elements.length; i++) {
+		var has_word = false;
+		if (keyword != '') {
+			var content = elements[i].getAttribute("item");
+			if (content.toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
+				has_word = true
+			}
+		} else {
+			has_word = true
+		}
+		var tags = elements[i].getAttribute("tags");
+		if (tags != null) {
+			var has_ability = false;
+			for (var j = 0; j < choosen_ability.length && !has_ability; j++) {
+				if (tags.indexOf(choosen_ability[j]) != -1) {
+					has_ability = true;
+				}
+			}
+			var has_skill = false;
+			for (var j = 0; j < choosen_skill.length && !has_skill; j++) {
+				if (tags.indexOf(choosen_skill[j]) != -1) {
+					has_skill = true;
+				}
+			}
+			var has_tool = false;
+			for (var j = 0; j < choosen_tool.length && !has_tool; j++) {
+				if (tags.indexOf(choosen_tool[j]) != -1) {
+					has_tool = true;
+				}
+			}
+			var has_book = false;
+			for (var j = 0; j < choosen_book.length && !has_book; j++) {
+				if (tags.indexOf(choosen_book[j]) != -1) {
+					has_book = true;
+				}
+			}
+			if (has_word && has_ability && has_skill && has_tool && has_book) {
+				elements[i].style.display = "";
+			} else {
+				elements[i].style.display = "none";
+			}
+		}
+	}
+}
+function select_all(type_name){
+	var cb = document.getElementsByName(type_name);
+	var all_selected = true;
+	for (var i = 0; i < cb.length && all_selected; i++) {
+		if (all_selected && !(cb[i].checked)) {
+			all_selected = false;
+		}
+	}
+	if (all_selected) {
+		for (var i = 0; i < cb.length; i++) {
+			cb[i].checked = false;
+		}
+	} else {
+		for (var i = 0; i < cb.length; i++) {
+			cb[i].checked = true;
+		}
+	}
+}
+function toggleVisibility() {
+			var div = document.getElementById("filterDiv");
+			var btn = document.getElementById("toggleBtn");
+			var isHidden = (div.style.display === "none") || 
+                  (div.currentStyle && div.currentStyle.display === "none") || // IE专属方法
+                  (div.offsetHeight === 0); // 通过实际渲染高度判断
+			if (isHidden) {
+				div.style.display = "block";
+				btn.innerText = "隐藏筛选";
+			} else {
+				div.style.display = "none";
+				btn.innerText = "显示筛选";
+			}
+		}
+</script>
+</head>
+
+<body>
+  <h1>
+    <FONT color=#800000>Manshoon's Otherworldly Myriad Masks</FONT>
+  </h1>
+
+  <div style="MARGIN: 20px">
+    <input id="input" name="q" placeholder="搜索...">
+    <button onclick="search()">搜索</button>
+    <button style="MARGIN-LEFT: 5px" onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button>
+  </div>
+
+  <div id="filterDiv" style="MARGIN-LEFT: 20px">
+    <b>可用属性：</b>
+    <button onclick="select_all('ability')">全选</button>
+
+    <input type="checkbox" id="ab1" name="ability" value="力量" checked><label for="ab1">力量</label>
+    <input type="checkbox" id="ab2" name="ability" value="敏捷" checked><label for="ab2">敏捷</label>
+    <input type="checkbox" id="ab3" name="ability" value="体质" checked><label for="ab3">体质</label>
+    <input type="checkbox" id="ab4" name="ability" value="感知" checked><label for="ab4">感知</label>
+    <input type="checkbox" id="ab5" name="ability" value="智力" checked><label for="ab5">智力</label>
+    <input type="checkbox" id="ab6" name="ability" value="魅力" checked><label for="ab6">魅力</label>
+    <input type="checkbox" id="ab7" name="ability" value="任意" checked><label for="ab7">任意</label>
+
+    <br>
+
+    <b>技能熟练：</b>
+    <button onclick="select_all('skill')">全选</button>
+
+    <input type="checkbox" id="sk1" name="skill" value="特技" checked><label for="sk1">特技</label>
+    <input type="checkbox" id="sk2" name="skill" value="驯兽" checked><label for="sk2">驯兽</label>
+    <input type="checkbox" id="sk3" name="skill" value="奥秘" checked><label for="sk3">奥秘</label>
+    <input type="checkbox" id="sk4" name="skill" value="运动" checked><label for="sk4">运动</label>
+    <input type="checkbox" id="sk5" name="skill" value="欺瞒" checked><label for="sk5">欺瞒</label>
+    <input type="checkbox" id="sk6" name="skill" value="历史" checked><label for="sk6">历史</label>
+    <input type="checkbox" id="sk7" name="skill" value="洞悉" checked><label for="sk7">洞悉</label>
+    <input type="checkbox" id="sk8" name="skill" value="威吓" checked><label for="sk8">威吓</label>
+    <input type="checkbox" id="sk9" name="skill" value="调查" checked><label for="sk9">调查</label>
+    <input type="checkbox" id="sk10" name="skill" value="医药" checked><label for="sk10">医药</label>
+    <input type="checkbox" id="sk11" name="skill" value="自然" checked><label for="sk11">自然</label>
+    <input type="checkbox" id="sk12" name="skill" value="察觉" checked><label for="sk12">察觉</label>
+    <input type="checkbox" id="sk13" name="skill" value="表演" checked><label for="sk13">表演</label>
+    <input type="checkbox" id="sk14" name="skill" value="游说" checked><label for="sk14">游说</label>
+    <input type="checkbox" id="sk15" name="skill" value="宗教" checked><label for="sk15">宗教</label>
+    <input type="checkbox" id="sk16" name="skill" value="巧手" checked><label for="sk16">巧手</label>
+    <input type="checkbox" id="sk17" name="skill" value="隐匿" checked><label for="sk17">隐匿</label>
+    <input type="checkbox" id="sk18" name="skill" value="求生" checked><label for="sk18">求生</label>
+    <input type="checkbox" id="sk19" name="skill" value="任意" checked><label for="sk19">任意</label>
+    <input type="checkbox" id="sk20" name="skill" value="无" checked><label for="sk20">无</label>
+
+    <br>
+
+    <b>工具熟练：</b>
+    <button onclick="select_all('tool')">全选</button>
+    <input type="checkbox" id="to1" name="tool" value="有工" checked><label for="to1">有</label>
+    <input type="checkbox" id="to2" name="tool" value="无工" checked><label for="to2">无</label>
+
+    <BR>
+
+    <b>来源：</b>
+    <button onclick="select_all('book')">全选</button>
+    <input type="checkbox" id="bk1" name="book" value="歪月" checked><label for="bk1">歪月</label>
+    <input type="checkbox" id="bk2" name="book" value="克苏鲁" checked><label for="bk2">克苏鲁</label>
+    <input type="checkbox" id="bk3" name="book" value="探秘艾伯伦" checked><label for="bk3">探秘艾伯伦</label>
+    <input type="checkbox" id="bk4" name="book" value="斯坦哈德" checked><label for="bk4">斯坦哈德</label>
+    <input type="checkbox" id="bk5" name="book" value="吸血鬼" checked><label for="bk5">吸血鬼</label>
+    </label>
+  </div>
+
+  <HR style="HEIGHT: 2px; COLOR: #b79c61">
+
+  <table style="TEXT-ALIGN: center;BORDER-COLLAPSE: collapse" cellSpacing=0 cellPadding=2 border=0>
+    <tr>
+      <td><b>背景名</b></td>
+      <td width=280><b>属性值</b></td>
+      <td><b>专长/特性</b></td>
+      <td width=240><b>技能熟练</b></td>
+      <td><b>工具熟练</b></td>
+      <td width=120><b>来源</b></td>
+    </tr>
+
+    <TR tags="任意 任意 有工 歪月" item="失忆者Amnesiac">
+<TD><a href="第三方/歪曲之月/第四章/失忆者.htm#Amnesiac">失忆者Amnesiac</a></TD>
+<TD>任意</TD>
+<TD>记忆饥渴</TD>
+<TD>任意</TD>
+<TD>任意一种</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="力量、敏捷、感知 运动、求生 有工 斯坦哈德" item="猎兽人Beast Hunter">
+<TD><a href="第三方/斯坦哈德的诡怖猎杀指南/专长与背景/背景/猎兽人.htm#Beast_Hunter">猎兽人Beast Hunter</a></TD>
+<TD>力量、敏捷、感知</TD>
+<TD>霜鬓</TD>
+<TD>运动、求生</TD>
+<TD>草药工具</TD>
+<TD>斯坦哈德</TD>
+</TR>
+<TR tags="敏捷、感知、魅力 欺瞒、巧手 有工 探秘艾伯伦" item="幻身灵旅者Changeling Traveler">
+<TD><a href="第三方/探秘艾伯伦/第六章/背景/幻身灵旅者.htm#Changeling_Traveler">幻身灵旅者Changeling Traveler</a></TD>
+<TD>敏捷、感知、魅力</TD>
+<TD>专注面具</TD>
+<TD>欺瞒、巧手</TD>
+<TD>盗贼工具</TD>
+<TD>探秘艾伯伦</TD>
+</TR>
+<TR tags="任意 奥秘、医药 有工 歪月" item="猩红求道者Crimson Aspirant">
+<TD><a href="第三方/歪曲之月/第四章/猩红求道者.htm#Crimson_Aspirant">猩红求道者Crimson Aspirant</a></TD>
+<TD>任意</TD>
+<TD>猩红祭仪师</TD>
+<TD>奥秘、医药</TD>
+<TD>草药工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 欺瞒、洞悉 有工 歪月" item="岔路赌徒Crossroads Gambler">
+<TD><a href="第三方/歪曲之月/第四章/岔路赌徒.htm#Crossroads_Gambler">岔路赌徒Crossroads Gambler</a></TD>
+<TD>任意</TD>
+<TD>命运赌徒</TD>
+<TD>欺瞒、洞悉</TD>
+<TD>任意一种赌具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 奥秘、任意 有工 歪月" item="密教徒Cultist">
+<TD><a href="第三方/歪曲之月/第四章/密教徒.htm#Cultist">密教徒Cultist</a></TD>
+<TD>任意</TD>
+<TD>教团新进者</TD>
+<TD>奥秘、任意</TD>
+<TD>书法工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 求生、任意 有工 歪月" item="德鲁斯肯瓦尔德居民Druskenvald Dweller">
+<TD><a href="第三方/歪曲之月/第四章/德鲁斯肯瓦尔德居民.htm#Druskenvald_Dweller">德鲁斯肯瓦尔德居民Druskenvald Dweller</a></TD>
+<TD>任意</TD>
+<TD>任意</TD>
+<TD>求生、任意</TD>
+<TD>任意一项</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 威吓、医药 有工 歪月" item="实验体Experiment">
+<TD><a href="第三方/歪曲之月/第四章/实验体.htm#Experiment">实验体Experiment</a></TD>
+<TD>任意</TD>
+<TD>异变者</TD>
+<TD>威吓、医药</TD>
+<TD>炼金工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 洞悉、游说 有工 歪月" item="幽灯乘客Ghostlight Passenger">
+<TD><a href="第三方/歪曲之月/第四章/幽灯乘客.htm#Ghostlight_Passenger">幽灯乘客Ghostlight Passenger</a></TD>
+<TD>任意</TD>
+<TD>幽灯灵媒</TD>
+<TD>洞悉、游说</TD>
+<TD>铁匠工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="力量、敏捷、魅力 察觉、求生 有工 吸血鬼" item="血仆Ghoul">
+<TD><a href="第三方/吸血鬼：避世潜藏/背景/血仆.htm#Ghoul">血仆Ghoul</a></TD>
+<TD>力量、敏捷、魅力</TD>
+<TD>夜行</TD>
+<TD>察觉、求生</TD>
+<TD>任意一种工匠工具</TD>
+<TD>吸血鬼</TD>
+</TR>
+<TR tags="力量、感知、魅力 威吓、宗教 有工 斯坦哈德" item="异端裁判官Inquisitor">
+<TD><a href="第三方/斯坦哈德的诡怖猎杀指南/专长与背景/背景/异端裁判官.htm#Inquisitor">异端裁判官Inquisitor</a></TD>
+<TD>力量、感知、魅力</TD>
+<TD>虔信</TD>
+<TD>威吓、宗教</TD>
+<TD>酷刑工具</TD>
+<TD>斯坦哈德</TD>
+</TR>
+<TR tags="敏捷、智力、魅力 欺瞒、洞悉 有工 探秘艾伯伦" item="马伦蒂Malenti">
+<TD><a href="第三方/探秘艾伯伦/第六章/背景/马伦蒂.htm#Malenti">马伦蒂Malenti</a></TD>
+<TD>敏捷、智力、魅力</TD>
+<TD>水生适性</TD>
+<TD>欺瞒、洞悉</TD>
+<TD>盗贼工具/制毒工具/文书伪造工具</TD>
+<TD>探秘艾伯伦</TD>
+</TR>
+<TR tags="力量、敏捷、体质 奥秘、求生 无工 斯坦哈德" item="终亡者Marked for Death">
+<TD><a href="第三方/斯坦哈德的诡怖猎杀指南/专长与背景/背景/终亡者.htm#Marked_for_Death">终亡者Marked for Death</a></TD>
+<TD>力量、敏捷、体质</TD>
+<TD>霜鬓</TD>
+<TD>奥秘、求生</TD>
+<TD>无</TD>
+<TD>斯坦哈德</TD>
+</TR>
+<TR tags="任意 任意 有工 克苏鲁" item="神话调查员Mythos Investigator">
+<TD><a href="第三方/火炬光下的克苏鲁/第二章/背景.htm#Mythos_Investigator">神话调查员Mythos Investigator</a></TD>
+<TD>任意</TD>
+<TD>起源专长（任意）</TD>
+<TD>任意</TD>
+<TD>任意一种工具</TD>
+<TD>克苏鲁</TD>
+</TR>
+<TR tags="任意 隐匿、奥秘/历史/宗教/自然 有工 歪月" item="暗夜猎手Night Stalker">
+<TD><a href="第三方/歪曲之月/第四章/暗夜猎手.htm#Night_Stalker">暗夜猎手Night Stalker</a></TD>
+<TD>任意</TD>
+<TD>猎兽猎手</TD>
+<TD>隐匿、奥秘/历史/宗教/自然</TD>
+<TD>皮匠工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 欺瞒、调查 有工 歪月" item="彷徨镜影Reflected Wanderer">
+<TD><a href="第三方/歪曲之月/第四章/彷徨镜影.htm#Reflected_Wanderer">彷徨镜影Reflected Wanderer</a></TD>
+<TD>任意</TD>
+<TD>无影之形</TD>
+<TD>欺瞒、调查</TD>
+<TD>易容工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 宗教、求生 有工 歪月" item="安魂墓卫Rest Warden">
+<TD><a href="第三方/歪曲之月/第四章/安魂墓卫.htm#Rest_Warden">安魂墓卫Rest Warden</a></TD>
+<TD>任意</TD>
+<TD>守墓人</TD>
+<TD>宗教、求生</TD>
+<TD>石匠工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="任意 表演、隐匿 有工 歪月" item="狂欢者Reveler">
+<TD><a href="第三方/歪曲之月/第四章/狂欢者.htm#Reveler">狂欢者Reveler</a></TD>
+<TD>任意</TD>
+<TD>狂欢愚者</TD>
+<TD>表演、隐匿</TD>
+<TD>任意一种乐器</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="感知、智力、魅力 奥秘、历史 有工 吸血鬼" item="仪式专家Ritualist">
+<TD><a href="第三方/吸血鬼：避世潜藏/背景/仪式专家.htm#Ritualist">仪式专家Ritualist</a></TD>
+<TD>感知、智力、魅力</TD>
+<TD>魔法学徒（法师）</TD>
+<TD>奥秘、历史</TD>
+<TD>炼金工具</TD>
+<TD>吸血鬼</TD>
+</TR>
+<TR tags="任意 奥秘、威吓 有工 歪月" item="禁忌学者Scholar of the Forbidden">
+<TD><a href="第三方/歪曲之月/第四章/禁忌学者.htm#Scholar_of_the_Forbidden">禁忌学者Scholar of the Forbidden</a></TD>
+<TD>任意</TD>
+<TD>恐惧秘言</TD>
+<TD>奥秘、威吓</TD>
+<TD>书法工具</TD>
+<TD>歪月</TD>
+</TR>
+<TR tags="体质、感知、智力 奥秘、调查 有工 吸血鬼" item="猎魔学者Scholar of the Hunt">
+<TD><a href="第三方/吸血鬼：避世潜藏/背景/猎魔学者.htm#Scholar_of_the_Hunt">猎魔学者Scholar of the Hunt</a></TD>
+<TD>体质、感知、智力</TD>
+<TD>博学</TD>
+<TD>奥秘、调查</TD>
+<TD>任意一种赌具</TD>
+<TD>吸血鬼</TD>
+</TR>
+<TR tags="体质、感知、魅力 运动、医药 有工 吸血鬼" item="血族之奴Thrall">
+<TD><a href="第三方/吸血鬼：避世潜藏/背景/血族之奴.htm#Thrall">血族之奴Thrall</a></TD>
+<TD>体质、感知、魅力</TD>
+<TD>康健</TD>
+<TD>运动、医药</TD>
+<TD>任意一种赌具或乐器</TD>
+<TD>吸血鬼</TD>
+</TR>
+<TR tags="体质、智力、魅力 游说、求生 有工 吸血鬼" item="触石Touchstone">
+<TD><a href="第三方/吸血鬼：避世潜藏/背景/触石.htm#Touchstone">触石Touchstone</a></TD>
+<TD>体质、智力、魅力</TD>
+<TD>受护</TD>
+<TD>游说、求生</TD>
+<TD>任意一种工匠工具</TD>
+<TD>吸血鬼</TD>
+</TR>
+<TR tags="任意 洞悉、自然 有工 歪月" item="柳编咒匠Wicker Weaver">
+<TD><a href="第三方/歪曲之月/第四章/柳编咒匠.htm#Wicker_Weaver">柳编咒匠Wicker Weaver</a></TD>
+<TD>任意</TD>
+<TD>咒饰编织者</TD>
+<TD>洞悉、自然</TD>
+<TD>织布工具</TD>
+<TD>歪月</TD>
+</TR>
+  </table>
+</body>
+</html>

@@ -10,6 +10,11 @@ from 文件遍历 import walk_through_files
 background_file_list = [
     "玩家手册2024/角色起源/背景",
     "被遗忘的国度/费伦英雄/第一章/背景",
+    "被遗忘的国度/洛温初光/背景",
+    "被遗忘的国度/阿斯代伦/背景",
+    "艾伯伦：奇械锻炉/第二章/背景",
+    "鸦阁魔域：魔障深藏/第一章/背景",
+    "启封奥秘/第一章/背景",
 ]
 
 
@@ -18,7 +23,7 @@ background_file_list = [
 # ============================================================
 
 template_path = "../空白页模板/背景大速查模板.htm"
-output_path = "../速查/背景大速查表.htm"
+output_path = "../速查/5E背景大全.htm"
 
 
 # ============================================================
@@ -28,6 +33,11 @@ output_path = "../速查/背景大速查表.htm"
 source_tag = {
     "玩家手册2024": "PHB24",
     "费伦英雄": "FR",
+    "洛温初光": "LFL",
+    "阿斯代伦": "ABH",
+    "艾伯伦：奇械锻炉": "EFA",
+    "鸦阁魔域：魔障深藏": "RHW",
+    "启封奥秘": "AU",
 }
 
 
@@ -115,7 +125,7 @@ def get_source(file_path):
 
     book = parts[0]
 
-    if book == "被遗忘的国度":
+    if book in ["被遗忘的国度"]:
         if len(parts) > 1:
             book = parts[1]
 
@@ -180,81 +190,58 @@ def get_id(h3, name_en):
 # ============================================================
 
 def get_background_fields(h3):
-    p = h3.find_next("p")
-    if not p:
-        return {}
-
-    html = str(p)
-
-    pattern = re.compile(
-        r"<(?:b|strong)\s*>\s*"
-        r"(属性值|专长|技能熟练|工具熟练|装备)"
-        r"\s*[：:]?\s*"
-        r"</(?:b|strong)>"
-        r"(.*?)"
-        r"(?=<(?:b|strong)\s*>\s*"
-        r"(?:属性值|专长|技能熟练|工具熟练|装备)"
-        r"\s*[：:]?\s*</(?:b|strong)>|$)",
-        re.I | re.S
-    )
 
     fields = {}
 
-    for match in pattern.finditer(html):
-        label = match.group(1)
-        value = match.group(2)
-
-        value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
-        value = BeautifulSoup(value, "html.parser").get_text(
-            " ", strip=True
-        )
-        value = clean_text(value)
-
-        fields[label] = value
-
-    return fields
-
-    # --------------------------------------------------------
-    # 注意：
-    #
-    # 有的页面使用 <b>
-    # 有的页面使用 <STRONG>
-    #
-    # 所以这里统一识别：
-    #
-    # <b>属性值：</b>
-    # <strong>专长：</strong>
-    # --------------------------------------------------------
-
     pattern = re.compile(
         r"<(?:b|strong)\s*>\s*"
-        r"(属性值|专长|技能熟练|工具熟练)"
+        r"(属性值|专长|技能熟练|工具熟练|语言|装备)"
         r"\s*[：:]?\s*"
         r"</(?:b|strong)>"
         r"(.*?)"
         r"(?=<(?:b|strong)\s*>\s*"
-        r"(?:属性值|专长|技能熟练|工具熟练)"
+        r"(?:属性值|专长|技能熟练|工具熟练|语言|装备)"
         r"\s*[：:]?\s*</(?:b|strong)>|$)",
         re.I | re.S
     )
 
-    html = str(p)
+    # 遍历 H3 后面的 P，直到遇到下一个 H3
+    for tag in h3.find_all_next(["h3", "p"]):
 
-    matches = pattern.findall(html)
+        if tag.name == "h3":
+            break
 
-    for label, value in matches:
+        html = str(tag)
 
-        soup = BeautifulSoup(
-            value,
-            "html.parser"
-        )
+        if not re.search(
+            r"<(?:b|strong)\s*>\s*"
+            r"(?:属性值|专长|技能熟练|工具熟练|语言|装备)",
+            html,
+            re.I
+        ):
+            continue
 
-        text = soup.get_text(
-            " ",
-            strip=True
-        )
+        for match in pattern.finditer(html):
 
-        fields[label] = clean_text(text)
+            label = match.group(1)
+            value = match.group(2)
+
+            value = re.sub(
+                r"<br\s*/?>",
+                "\n",
+                value,
+                flags=re.I
+            )
+
+            value = BeautifulSoup(
+                value,
+                "html.parser"
+            ).get_text(" ", strip=True)
+
+            fields[label] = clean_text(value)
+
+        if fields:
+            break
 
     return fields
 
@@ -266,7 +253,7 @@ def get_background_fields(h3):
 def get_ability(text):
 
     if not text:
-        return "无"
+        return "任意"
 
     text = clean_text(text)
 
@@ -297,7 +284,7 @@ def get_ability(text):
     if result:
         return "、".join(result)
 
-    return "无"
+    return "任意"
 
 
 # ============================================================
@@ -305,6 +292,7 @@ def get_ability(text):
 # ============================================================
 
 def get_feat(text):
+
     text = clean_text(text)
 
     if not text:
@@ -312,13 +300,52 @@ def get_feat(text):
 
     # 如果最后一个括号内容以“见”开头，则删除这个最后的括号
     match = re.search(r"[（(]([^（）()]*)[）)]\s*$", text)
+
     if match:
         inside = match.group(1).strip()
+
         if inside.startswith("见"):
             text = text[:match.start()].rstrip()
 
-    # 处理明确的选择型专长
-    if re.search(r"选择任意一种|任选一种|选择一项|任选一项", text):
+    # --------------------------------------------------------
+    # 固定专长 + 自选专长
+    # --------------------------------------------------------
+
+    match = re.fullmatch(
+        r"(?:(.+?)或)?一项由你选择的(.+?)专长",
+        text
+    )
+
+    if match:
+
+        fixed_feat = match.group(1)
+        choice_feat = match.group(2)
+
+        if fixed_feat:
+            return f"{fixed_feat}/{choice_feat}（任意）"
+
+        return f"{choice_feat}（任意）"
+
+    # --------------------------------------------------------
+    # 选择指定类别的专长
+    # --------------------------------------------------------
+
+    match = re.fullmatch(
+        r"选择任意(.+?)专长",
+        text
+    )
+
+    if match:
+        return f"{match.group(1)}专长（任意）"
+
+    # --------------------------------------------------------
+    # 其他选择型专长
+    # --------------------------------------------------------
+
+    if re.search(
+        r"选择任意一种|任选一种|选择一项|任选一项",
+        text
+    ):
         return "任意"
 
     return text
@@ -330,46 +357,62 @@ def get_feat(text):
 
 def get_skill(text):
 
+    text = clean_text(text)
+
+    # 删除末尾的括号说明
+    text = re.sub(
+        r"[（(].*?[）)]\s*$",
+        "",
+        text
+    ).strip()
+
     if not text:
         return "无"
 
-    text = clean_text(text)
+    # 固定技能 + 自选技能
+    match = re.fullmatch(
+        r"(.+?)，选择一项(?:（.*?）)?",
+        text
+    )
 
-    # --------------------------------------------------------
-    # 任意技能
-    # --------------------------------------------------------
+    if match:
+        fixed_skill = match.group(1)
+        return f"{fixed_skill}、任意"
 
-    choice_patterns = [
-        r"任意",
-        r"任选",
-        r"选择.*技能",
-        r"两项.*技能",
-        r"一项.*技能",
-        r"任意.*技能",
+    # 固定技能 + 从指定列表中选择一项
+    match = re.fullmatch(
+        r"(.+?)，以及如下列表中你选择的另一项：(.+)",
+        text
+    )
+
+    if match:
+        fixed_skill = match.group(1)
+        choices = match.group(2)
+
+        choices = re.split(r"[、，,]", choices)
+        choices = "/".join(
+            choice.strip()
+            for choice in choices
+            if choice.strip()
+        )
+
+        return f"{fixed_skill}、{choices}"
+    
+    # 纯自选技能
+    if re.search(
+        r"任意|任选|选择(?:两项|一项)(?:$|（)|两项|一项",
+        text
+    ):
+        return "任意"
+
+    # 固定技能
+    matched = [
+        skill
+        for skill in skill_list
+        if skill in text
     ]
 
-    for pattern in choice_patterns:
-
-        if re.search(pattern, text):
-            return "任意"
-
-    # --------------------------------------------------------
-    # 固定技能
-    # --------------------------------------------------------
-
-    result = []
-
-    for skill in skill_list:
-
-        if skill in text:
-            if skill not in result:
-                result.append(skill)
-
-    if result:
-        return "、".join(result)
-
-    return "无"
-
+    return "、".join(matched) if matched else "无"
 
 # ============================================================
 # 工具
@@ -381,18 +424,48 @@ def get_tool(text):
     if not text:
         return "无"
 
-    # 如果最后一个括号内容以“见”开头，则删除这个最后的括号
-    match = re.search(r"[（(]([^（）()]*)[）)]\s*$", text)
+    # 删除末尾的括号说明
+    text = re.sub(
+        r"[（(](?:见|推荐使用).*?[）)]\s*$",
+        "",
+        text
+    ).strip()
+
+    # 多种工具任选其一
+    match = re.fullmatch(
+        r"选择(.+)",
+        text.rstrip("。")
+    )
+
     if match:
-        inside = match.group(1).strip()
-        if inside.startswith("见"):
-            text = text[:match.start()].rstrip()
+        choices = match.group(1).strip()
+
+        # 只处理明确列出工具名称的情况
+        if "工具" in choices and not re.fullmatch(
+            r"一项|一种|任意一项|任意一种",
+            choices
+        ):
+            tools = re.split(r"\s*(?:、|，|,|或)\s*", choices)
+
+            # 确认拆分后至少有两个有效选项
+            tools = [
+                tool.strip()
+                for tool in tools
+                if tool.strip()
+            ]
+
+            if len(tools) >= 2:
+                return "/".join(tools)
 
     # “选择一种XXX”统一改为“任意一种XXX”
     text = re.sub(r"选择一种", "任意一种", text)
 
     # “选择一项XXX”统一改为“任意一项XXX”
     text = re.sub(r"选择一项", "任意一项", text)
+
+    # 自选工具熟练
+    if re.search(r"自选的工具熟练", text):
+        return "任意一种工具"
 
     return text.strip()
 
@@ -407,7 +480,8 @@ class Background:
         self,
         h3,
         chm_path,
-        source
+        source,
+        fields
     ):
 
         self.name = ""
@@ -434,41 +508,23 @@ class Background:
         )
 
         # ====================================================
-        # 字段
-        # ====================================================
-
-        fields = get_background_fields(h3)
-
-        # ====================================================
         # 属性
         # ====================================================
 
         self.ability = get_ability(
-            fields["属性值"]
+            fields.get("属性值", "")
         )
-
-        # ====================================================
-        # 专长
-        # ====================================================
 
         self.feat = get_feat(
-            fields["专长"]
+            fields.get("专长", "")
         )
-
-        # ====================================================
-        # 技能
-        # ====================================================
 
         self.skill = get_skill(
-            fields["技能熟练"]
+            fields.get("技能熟练", "")
         )
 
-        # ====================================================
-        # 工具
-        # ====================================================
-
         self.tool = get_tool(
-            fields["工具熟练"]
+            fields.get("工具熟练", "")
         )
 
     # ========================================================
@@ -567,10 +623,21 @@ def process_file(file_path, file_name):
 
         try:
 
+            fields = get_background_fields(h3)
+
+            # 没有背景字段则跳过
+            if not fields:
+                continue
+
+            print("背景：", h3.get_text(strip=True))
+            print("提取字段：", fields)
+            print("技能结果：", get_skill(fields.get("技能熟练", "")))
+
             background = Background(
                 h3,
                 chm_path,
-                source
+                source,
+                fields
             )
 
             big_background_dict[

@@ -324,7 +324,6 @@ def process_file(file_path: str, file_name: str):
         if data is None:
             raise UnicodeError(f"无法识别文件编码: {file_path}")
 
-        print(f"使用编码 {used_encoding} 读取: {file_path}")
 
         # 检查文件内容格式
         body_start = data.find("<body>")
@@ -375,7 +374,6 @@ def process_file(file_path: str, file_name: str):
         else:
             source = book
         
-        print(f"开始处理 {book} 内的资源，共找到 {len(contents)} 个条目。")
         
         # 获取资源
         success_count = 0
@@ -398,13 +396,11 @@ def process_file(file_path: str, file_name: str):
                 if monster.monster_id not in big_monster_list_keys:
                     big_monster_list_keys.append(monster.monster_id)
                     success_count += 1
-                    print(f"成功添加怪物: {monster.monster_name} (CR: {monster.monster_cr}, 传奇动作: {monster.monster_legendary})")
 
             except Exception as e:
                 print(f"解析第 {i+1} 个条目时出错: {str(e)}")
                 continue
         
-        print(f"成功处理 {success_count} 个怪物")
         
     except Exception as e:
         print(f"处理文件 {file_path} 时发生错误: {str(e)}")
@@ -434,7 +430,6 @@ if __name__ == "__main__":
                 try:
                     with open(template_path, mode="r", encoding=encoding, errors='ignore') as _f:
                         template_big = _f.read()
-                    print(f"成功使用 {encoding} 编码读取模板文件")
                     break
                 except:
                     continue
@@ -489,8 +484,6 @@ if __name__ == "__main__":
         with open(output_file, mode="w", encoding="gbk", errors='ignore') as _f:
             _f.write(final_content)
             
-        print(f"成功生成速查文件: {output_file}")
-        print(f"占位符替换状态: {'成功' if '怪物列表内容' not in final_content else '失败'}")
         
     except Exception as e:
         print(f"程序执行过程中发生错误: {str(e)}")

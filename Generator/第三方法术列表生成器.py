@@ -22,6 +22,7 @@ spell_file_list = [
     "第三方/斯坦哈德的诡怖猎杀指南/法术.htm",
     "第三方/瓦尔达的秘密尖塔/玩家包2/法术.htm",
     "第三方/魔战士/附录B：新法术.htm",
+    "第三方/憎恶魔窟/冒险工具书/法术.htm",
 ]
 
 source_tag: dict[str,str] = {
@@ -42,6 +43,7 @@ source_tag: dict[str,str] = {
     "斯坦哈德的诡怖猎杀指南":"斯坦哈德",
     "玩家包2": "尖塔Ⅱ",
     "魔战士" : "魔战士",
+    "憎恶魔窟":"憎恶魔窟",
 }
 source_priority: dict[str,int] = {
     "塔尔多雷": 1,
@@ -58,9 +60,10 @@ source_priority: dict[str,int] = {
     "铳士": 12,
     "歪月": 13,
     "克苏鲁": 14,
-    "探秘艾伯伦": 15,
-    "斯坦哈德":16,
-    "魔战士":17,
+    "憎恶魔窟":15,
+    "探秘艾伯伦": 16,
+    "斯坦哈德":17,
+    "魔战士":18,
 }
 
 short_cut: dict[str,str] = {
@@ -202,7 +205,7 @@ class Spell:
             if self.spell_material_sp:
                 tags.append("价耗")
             elif self.spell_material:
-                tags.append("无特")
+                tags.append("无价")
             if self.spell_ritual:
                 tags.append("仪式")
             else:tags.append("非仪")

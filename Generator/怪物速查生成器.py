@@ -9,22 +9,26 @@ from 文件遍历 import walk_through_files
 monster_file_list = [
     "怪物图鉴2025",
     "艾伯伦：从终末战争中崛起/第六章",
+    "DNDBeyond/错位怪物1",
     "被遗忘的国度/洛温初光/洛温怪物",
     "被遗忘的国度/耐瑟瑞尔/耐瑟怪物",
     "被遗忘的国度/费伦冒险/第九章",
     "艾伯伦：奇械锻炉/数据卡",
     "鸦阁魔域：魔障深藏/第二章",
     "鸦阁魔域：魔障深藏/第五章",
+    "DNDBeyond/错位怪物2",
 ]
 
 source_tag: dict[str,str] = {
     "怪物图鉴2025": "MM25",
     "艾伯伦：从终末战争中崛起": "ERLW",
+    "错位怪物1" : "错位1",
     "洛温初光": "LFL",
     "耐瑟瑞尔": "NF",
     "费伦冒险": "FR",
     "艾伯伦：奇械锻炉":"EFA",
     "鸦阁魔域：魔障深藏":"RHW",
+    "错位怪物2" : "错位2",
 }
 source_priority: dict[str,int] = {
     "MM25": 0, # 最高优先级
@@ -34,6 +38,8 @@ source_priority: dict[str,int] = {
     "NF": 3,
     "EFA": 4,
     "RHW":5,
+    "错位1":6,
+    "错位2":7,
 }
 
 size_list = ["微型", "小型", "中型", "大型", "巨型"]
@@ -328,7 +334,6 @@ def process_file(file_path: str, file_name: str):
         if data is None:
             raise UnicodeError(f"无法识别文件编码: {file_path}")
 
-        print(f"使用编码 {used_encoding} 读取: {file_path}")
 
         # 检查文件内容格式
         body_start = data.find("<body>")
@@ -371,15 +376,13 @@ def process_file(file_path: str, file_name: str):
             chm_path = os.path.relpath(file_path, os.getcwd()).replace("\\", "/")
         
         book = chm_path.split("/")[0]
-        if book in ("被遗忘的国度","第三方"): #被遗忘的国度和第三方文件夹，取路径第二位
+        if book in ("被遗忘的国度","DNDBeyond"): #被遗忘的国度和第三方文件夹，取路径第二位
             book = chm_path.split("/")[1]
             source = source_tag[book]
         elif book in source_tag.keys():
             source = source_tag[book]
         else:
             source = book
-        
-        print(f"开始处理 {book} 内的资源，共找到 {len(contents)} 个条目。")
         
         # 获取资源
         success_count = 0
@@ -402,13 +405,11 @@ def process_file(file_path: str, file_name: str):
                 if monster.monster_id not in big_monster_list_keys:
                     big_monster_list_keys.append(monster.monster_id)
                     success_count += 1
-                    print(f"成功添加怪物: {monster.monster_name} (CR: {monster.monster_cr}, 传奇动作: {monster.monster_legendary})")
 
             except Exception as e:
                 print(f"解析第 {i+1} 个条目时出错: {str(e)}")
                 continue
         
-        print(f"成功处理 {success_count} 个怪物")
         
     except Exception as e:
         print(f"处理文件 {file_path} 时发生错误: {str(e)}")
@@ -427,7 +428,6 @@ if __name__ == "__main__":
 
         # 遍历怪物文件
         for file in monster_file_list:
-            print(f"开始处理文件: {file}")
             walk_through_files(process_file, file)
 
         # 生成速查
@@ -438,7 +438,6 @@ if __name__ == "__main__":
                 try:
                     with open(template_path, mode="r", encoding=encoding, errors='ignore') as _f:
                         template_big = _f.read()
-                    print(f"成功使用 {encoding} 编码读取模板文件")
                     break
                 except:
                     continue
@@ -492,9 +491,6 @@ if __name__ == "__main__":
         
         with open(output_file, mode="w", encoding="gbk", errors='ignore') as _f:
             _f.write(final_content)
-            
-        print(f"成功生成速查文件: {output_file}")
-        print(f"占位符替换状态: {'成功' if '怪物列表内容' not in final_content else '失败'}")
         
     except Exception as e:
         print(f"程序执行过程中发生错误: {str(e)}")

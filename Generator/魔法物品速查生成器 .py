@@ -14,6 +14,7 @@ item_file_list = [
     "艾伯伦：奇械锻炉/附录A：魔法物品.htm",
     "艾伯伦：从终末战争中崛起/第五章",
     "启封奥秘/第五章",
+    "DNDBeyond/错位怪物2/魔法物品.htm",
 ]
 
 # ========= 模板 / 输出 =========
@@ -31,6 +32,7 @@ source_tag = {
     "艾伯伦：奇械锻炉":"EFA",
     "艾伯伦：从终末战争中崛起": "ERLW",
     "启封奥秘" : "AU",
+    "错位怪物2" : "错位2",
 }
 
 
@@ -297,7 +299,7 @@ def process_file(file_path, file_name):
     parts = chm_path.split("/")
     book = parts[0]
 
-    if book in ["被遗忘的国度"]:
+    if book in ["被遗忘的国度","DNDBeyond"]:
         book = parts[1]
         source = source_tag.get(book, book)
     elif book in source_tag:

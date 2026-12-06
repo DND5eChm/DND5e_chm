@@ -22,6 +22,7 @@ spell_file_list = [
     "艾伯伦：奇械锻炉/第一章/法术.htm",
     "被遗忘的国度/费伦英雄/第五章/新法术.htm",
     "启封奥秘/第二章",
+    "魔兽世界/第一章/法术"
 ]
 
 source_tag: dict[str,str] = {
@@ -42,6 +43,7 @@ source_tag: dict[str,str] = {
     "艾伯伦：奇械锻炉" : "EFA",
     "被遗忘的国度" : "FR",
     "启封奥秘" : "AU",
+    "魔兽世界" : "WOW",
 }
 source_priority: dict[str,int] = {
     "PHB24": 0, # 最高优先级
@@ -58,9 +60,10 @@ source_priority: dict[str,int] = {
     "SO": 11, 
     "FR" : 12, 
     "EFA" : 13, 
-    "AU" : 14, 
-    "冰风谷": 15, 
-    "夸力许": 16,
+    "AU" : 14,
+    "WOW" : 15,
+    "冰风谷": 16, 
+    "夸力许": 17,
 }
 
 source_date: dict[str, date] = {
@@ -81,6 +84,7 @@ source_date: dict[str, date] = {
     "FR":    date(2025, 11, 11),
     "EFA":   date(2025, 12, 19),
     "AU":    date(2026, 9, 3),
+    "WOW":   date(2026, 11, 12),
 }
 
 short_cut: dict[str,str] = {
@@ -252,7 +256,7 @@ class Spell:
             if self.spell_material_sp:
                 tags.append("价耗")
             elif self.spell_material:
-                tags.append("无特")
+                tags.append("无价")
             if self.spell_ritual:
                 tags.append("仪式")
             else:tags.append("非仪")
