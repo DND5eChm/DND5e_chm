@@ -428,6 +428,7 @@ if __name__ == "__main__":
 
         # 遍历怪物文件
         for file in monster_file_list:
+            print(f"开始处理文件: {file}")
             walk_through_files(process_file, file)
 
         # 生成速查
