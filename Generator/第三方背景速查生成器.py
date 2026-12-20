@@ -173,10 +173,10 @@ def get_background_title(h3):
 
 def get_id(h3, name_en):
 
-    item_id = h3.get("id")
+    background_id = h3.get("id")
 
-    if item_id:
-        return item_id
+    if background_id:
+        return background_id
 
     return normalize_id(name_en)
 
@@ -482,7 +482,7 @@ class Background:
 
         self.name = ""
         self.name_en = ""
-        self.item_id = ""
+        self.background_id = ""
 
         self.ability = "无"
         self.feat = "无"
@@ -498,7 +498,7 @@ class Background:
 
         self.name, self.name_en = get_background_title(h3)
 
-        self.item_id = get_id(
+        self.background_id = get_id(
             h3,
             self.name_en
         )
@@ -548,11 +548,11 @@ class Background:
 
         return (
             f'<TR tags="{html_escape(tags_text)}" '
-            f'item="{html_escape(name_display)}">\n'
+            f'background="{html_escape(name_display)}">\n'
 
             f'<TD>'
             f'<a href="{html_escape(self.chm_path)}'
-            f'#{html_escape(self.item_id)}">'
+            f'#{html_escape(self.background_id)}">'
             f'{html_escape(name_display)}'
             f'</a>'
             f'</TD>\n'
@@ -633,7 +633,7 @@ def process_file(file_path, file_name):
             )
 
             big_background_dict[
-                background.item_id
+                background.background_id
             ] = background
 
             print(
