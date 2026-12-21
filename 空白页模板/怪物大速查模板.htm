@@ -1,7 +1,7 @@
 <!-- coding: gbk -->
 <html>
 <head>
-<title>万兽大全速查表</title>
+<title>{{页面标题}}</title>
 <meta content="text/html; charset=gb2312">
 <style>
 html,body { 
@@ -191,7 +191,7 @@ function toggleVisibility() {
 </script>
 </head>
 <body>
-<h1><FONT color=#800000>Corellon's All Charming Concubines</FONT></h1>
+<h1><FONT color=#800000>{{页眉标题}}</FONT></h1>
 <div style="MARGIN: 20px">
 <input id="input" name="q" placeholder="搜索..." ><button onclick="search()">搜索</button><button style="MARGIN-LEFT: 5px" onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button></div>
 <div id="filterDiv" style="MARGIN-LEFT: 20px">
@@ -300,19 +300,12 @@ function toggleVisibility() {
 <input type="checkbox" id="tp14" name="type" value="亡灵" checked><label for="tp14">亡灵</label>
 <BR><b>来源：</b>
 <button onclick="select_all('book')">全选</button>
-<input type="checkbox" id="bk1" name="book" value="MM25" checked><label for="bk1">MM25</label>
-<input type="checkbox" id="bk2" name="book" value="ERLW" checked><label for="bk2">ERLW</label>
-<input type="checkbox" id="bk3" name="book" value="FR" checked><label for="bk3">FR</label>
-<input type="checkbox" id="bk4" name="book" value="LFL" checked><label for="bk4">LFL</label>
-<input type="checkbox" id="bk5" name="book" value="NF" checked><label for="bk5">NF</label>
-<input type="checkbox" id="bk6" name="book" value="EFA" checked><label for="bk6">EFA</label>
-<input type="checkbox" id="bk7" name="book" value="RHW" checked><label for="bk7">RHW</label>
-<input type="checkbox" id="bk8" name="book" value="错位2" checked><label for="bk7">错位2</label>
+{{来源选项}}
 </div>
 <HR style="HEIGHT: 2px; COLOR: #b79c61">
 <table style="BORDER-COLLAPSE: collapse; TEXT-ALIGN: center" cellSpacing=0 cellPadding=2 border=0>
 <tr><td><b>怪物名</b></td><td width=80><b>体型</b></td><td width=80><b>类型</b></td><td width=80><b>传奇动作</b></td><td width=80><b>挑战等级</b></td><td width=120><b>来源</b></td></tr>
-怪物列表内容
+{{内容}}
 </table>
 </body>
 </html>

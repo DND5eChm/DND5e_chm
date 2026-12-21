@@ -25,9 +25,20 @@ from 速查生成公共库 import (
     format_generator_report,
     normalize_mode,
     prompt_mode_interactive,
+    render_big_template,
     resolve_chm_path,
     sort_sources_for_report,
 )
+
+
+# ============================================================
+# 运行开关（脚本内直接改 True / False）
+# ============================================================
+
+# 静默模式：True = 只输出统计报告，不逐条打印解析过程（默认，直接运行脚本也静默）
+#           False = 打印逐条解析过程
+# 命令行 -q/--quiet 仍可强制静默；此开关为 True 时无论命令行如何都静默。
+QUIET: bool = True
 
 
 # ============================================================
@@ -81,12 +92,13 @@ OFFICIAL_BACKGROUND_FILES: list[str] = [
 
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
     "玩家手册2024": "PHB24",
+    "启封奥秘": "AU",
     "费伦英雄": "FR",
     "洛温初光": "LFL",
     "阿斯代伦": "ABH",
     "艾伯伦：奇械锻炉": "EFA",
     "鸦阁魔域：魔障深藏": "RHW",
-    "启封奥秘": "AU",
+    
 }
 
 
@@ -124,6 +136,8 @@ class BackgroundProfile:
     sub_book_roots: tuple[str, ...]
     template_path: str
     output_path: str
+    page_title: str
+    header_title: str
 
 
 OFFICIAL_PROFILE = BackgroundProfile(
@@ -134,6 +148,8 @@ OFFICIAL_PROFILE = BackgroundProfile(
     sub_book_roots=("被遗忘的国度",),
     template_path="../空白页模板/背景大速查模板.htm",
     output_path="../速查/5E背景大全.htm",
+    page_title="超级背景速查表",
+    header_title="Manshoon's Myriad Masks",
 )
 
 THIRD_PROFILE = BackgroundProfile(
@@ -142,8 +158,10 @@ THIRD_PROFILE = BackgroundProfile(
     background_files=THIRD_BACKGROUND_FILES,
     source_tag=THIRD_SOURCE_TAG,
     sub_book_roots=("第三方",),
-    template_path="../空白页模板/合作方背景大速查模板.htm",
+    template_path="../空白页模板/背景大速查模板.htm",
     output_path="../速查/合作背景大全.htm",
+    page_title="合作背景速查表",
+    header_title="Manshoon's Otherworldly Myriad Masks",
 )
 
 
@@ -510,7 +528,13 @@ def run_profile(
         bg.to_row()
         for bg in sorted(big_background_dict.values(), key=lambda x: x.name_en.lower())
     ]
-    html = tpl.replace("{{内容}}", "\n".join(rows))
+    html = render_big_template(
+        tpl,
+        page_title=profile.page_title,
+        header_title=profile.header_title,
+        source_tags=list(profile.source_tag.values()),
+        content="\n".join(rows),
+    )
 
     out_path = os.path.normpath(os.path.join(work_dir, profile.output_path))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -555,10 +579,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    # 默认安静：不刷逐条解析日志，只保留最终统计报告
-    if not args.verbose:
-        args.quiet = True
-
+    # 静默状态由脚本内 QUIET 开关主导；命令行 -q 只能追加静默，不能解除脚本内静默
     if args.mode is not None:
         mode = normalize_mode(args.mode)
     elif sys.stdin is not None and sys.stdin.isatty():
@@ -571,8 +592,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         mode = "official"
 
+    # 脚本内 QUIET 开关主导静默；-v 可临时解除静默查看逐条解析过程
+    quiet = (QUIET or args.quiet) and not args.verbose
     reports = [
-        run_profile(profile, quiet=args.quiet, dry_run=args.dry_run)
+        run_profile(profile, quiet=quiet, dry_run=args.dry_run)
         for profile in get_profiles_for_mode(mode)
     ]
     print(format_report(reports, dry_run=args.dry_run))

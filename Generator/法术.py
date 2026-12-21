@@ -20,6 +20,22 @@ import unicodedata
 from bs4 import BeautifulSoup
 
 from 文件遍历 import get_path_relative, walk_through_files
+from 速查生成公共库 import render_big_template
+
+
+# ============================================================
+# 运行开关（脚本内直接改 True / False）
+# ============================================================
+
+# 静默模式：True = 只输出统计报告，不逐条打印解析过程（默认，直接运行脚本也静默）
+#           False = 打印逐条解析过程
+# 命令行 -q/--quiet 仍可强制静默；此开关为 True 时无论命令行如何都静默。
+QUIET: bool = True
+
+# 职业分表黑名单：黑名单里的职业不生成单独法表文件。
+# 只跳过职业分表输出；该职业的法术仍进入大表，大表里的对应职业筛选也保留。
+# 以后要停掉别的职业分表，往集合里加职业名即可。
+CLASS_TABLE_BLACKLIST: set[str] = {"魔战士"}
 
 
 # ============================================================
@@ -74,24 +90,24 @@ OFFICIAL_SPELL_FILES: list[str] = [
 ]
 
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
+    "玩家手册2024": "PHB24",
     "玩家手册": "PHB14",
     "珊娜萨的万事指南": "XGE",
     "塔莎的万事坩埚": "TCE",
+    "启封奥秘": "AU",
+    "费资本的巨龙宝库": "FTD",
+    "万象无常书": "BMT",
     "拉尼卡公会长指南": "GGR",
     "艾奎兹玄有限责任公司": "AI",
     "荒洲探险家指南": "EGW",
-    "费资本的巨龙宝库": "FTD",
     "斯翠海文：混沌研习": "SCC",
     "星界冒险者指南": "AAG",
     "印记城与外域": "SO",
-    "万象无常书": "BMT",
-    "玩家手册2024": "PHB24",
+    "被遗忘的国度": "FR",
+    "艾伯伦：奇械锻炉": "EFA",
+    "魔兽世界": "WOW",
     "夸力许": "夸力许",
     "冰风谷": "冰风谷",
-    "艾伯伦：奇械锻炉": "EFA",
-    "被遗忘的国度": "FR",
-    "启封奥秘": "AU",
-    "魔兽世界": "WOW",
 }
 
 OFFICIAL_SOURCE_PRIORITY: dict[str, int] = {
@@ -190,15 +206,16 @@ THIRD_SOURCE_TAG: dict[str, str] = {
     "邪狱使": "邪狱使",
     "胧忆岛": "胧忆岛",
     "督军": "督军",
-    "玩家包1": "尖塔Ⅰ ",  # 注意：保留尾随空格以兼容合作方法术大速查模板.htm 现有复选框 value
+    "玩家包1": "尖塔Ⅰ",
+    "玩家包2": "尖塔Ⅱ",
     "铳士": "铳士",
     "歪曲之月": "歪月",
     "火炬光下的克苏鲁": "克苏鲁",
+    "憎恶魔窟": "憎恶魔窟",
     "探秘艾伯伦": "探秘艾伯伦",
     "斯坦哈德的诡怖猎杀指南": "斯坦哈德",
-    "玩家包2": "尖塔Ⅱ",
     "魔战士": "魔战士",
-    "憎恶魔窟": "憎恶魔窟",
+    
 }
 
 # 说明：原第三方法术列表生成器中此处写为 "尖塔1"/"尖塔2"，
@@ -264,6 +281,9 @@ class SpellProfile:
     big_output_path: str
     big_table_name: str          # 原有表为 "万法大全"，第三方为 "合作方万法大全"
     big_title: str               # 原有表为 "5E万法大全"，第三方为 "合作方万法大全"
+    page_title: str
+    header_title: str
+    special_note: str = ""       # 大表模板里的灰色说明文字，仅官方表需要
     legacy_exempt: dict[str, str] = field(default_factory=dict)
 
 
@@ -287,6 +307,9 @@ OFFICIAL_PROFILE = SpellProfile(
     big_output_path="../速查/法术速查/5E万法大全.html",
     big_table_name="万法大全",
     big_title="5E万法大全",
+    page_title="万法大全速查表",
+    header_title="Elminster's All-Around Spell Book",
+    special_note='<BR><FONT color=#808080 size=2>（职业筛选中的特殊包括荒州秘迹学法术、魔兽子职专属法术等难以归类于某一特定主职的法术）</FONT>',
 )
 
 THIRD_PROFILE = SpellProfile(
@@ -304,12 +327,14 @@ THIRD_PROFILE = SpellProfile(
     legacy_mode="parse_order",
     source_resolver="third_party",
     html_template="../空白页模板/法术列表模板.htm",
-    html_template_big="../空白页模板/合作方法术大速查模板.htm",
+    html_template_big="../空白页模板/法术大速查模板.htm",
     class_output_suffix="合作法术速查.html",
     class_title_suffix="合作法术列表",
     big_output_path="../速查/法术速查/合作方万法大全.html",
     big_table_name="合作方万法大全",
     big_title="合作方万法大全",
+    page_title="合作万法速查表",
+    header_title="Elminster's Otherworldly Spell Book",
 )
 
 
@@ -716,6 +741,8 @@ def run_profile(
         template_big = f.read()
 
     for c in profile.class_list:
+        if c in CLASS_TABLE_BLACKLIST:
+            continue
         contents: list[str] = []
         for level in LEVEL_LIST:
             level_spells = class_spell_list[c][level]
@@ -742,11 +769,17 @@ def run_profile(
         big_spell_list[spell_key].output_id_and_link(_class=profile.big_table_name)
         for spell_key in big_spell_list_keys
     )
+    final_html = render_big_template(
+        template_big,
+        page_title=profile.page_title,
+        header_title=profile.header_title,
+        source_tags=list(profile.source_tag.values()),
+        content=big_rows,
+        class_values=[*profile.class_list, "特殊"],
+        special_note=profile.special_note,
+    )
     with open(out_big_path, mode="w", encoding="gbk") as f:
-        f.write(
-            template_big.replace("法术列表模板", profile.big_title)
-            .replace("{{内容}}", big_rows)
-        )
+        f.write(final_html)
     report.written_files.append(out_big_path)
 
     return report
@@ -891,8 +924,10 @@ def main(argv: list[str] | None = None) -> int:
     if mode in ("third", "both"):
         profiles.append(THIRD_PROFILE)
 
+    # 静默状态由脚本内 QUIET 开关主导；命令行 -q 只能追加静默，不能解除脚本内静默
+    quiet = QUIET or args.quiet
     reports = [
-        run_profile(profile, quiet=args.quiet, dry_run=args.dry_run)
+        run_profile(profile, quiet=quiet, dry_run=args.dry_run)
         for profile in profiles
     ]
     print(format_report(reports, dry_run=args.dry_run))

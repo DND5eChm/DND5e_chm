@@ -27,9 +27,20 @@ from 速查生成公共库 import (
     normalize_mode,
     prompt_mode_interactive,
     read_template_multi_encoding,
+    render_big_template,
     resolve_chm_path,
     sort_sources_for_report,
 )
+
+
+# ============================================================
+# 运行开关（脚本内直接改 True / False）
+# ============================================================
+
+# 静默模式：True = 只输出统计报告，不逐条打印解析过程（默认，直接运行脚本也静默）
+#           False = 打印逐条解析过程
+# 命令行 -q/--quiet 仍可强制静默；此开关为 True 时无论命令行如何都静默。
+QUIET: bool = True
 
 
 # ============================================================
@@ -66,12 +77,12 @@ OFFICIAL_MONSTER_FILES: list[str] = [
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
     "怪物图鉴2025": "MM25",
     "艾伯伦：从终末战争中崛起": "ERLW",
-    "错位怪物1": "错位1",
+    "费伦冒险": "FR",
     "洛温初光": "LFL",
     "耐瑟瑞尔": "NF",
-    "费伦冒险": "FR",
     "艾伯伦：奇械锻炉": "EFA",
     "鸦阁魔域：魔障深藏": "RHW",
+    "错位怪物1": "错位1",
     "错位怪物2": "错位2",
 }
 
@@ -103,13 +114,13 @@ THIRD_MONSTER_FILES: list[str] = [
 ]
 
 THIRD_SOURCE_TAG: dict[str, str] = {
+    "邪狱使": "邪狱使",
+    "督军": "督军",
+    "歪曲之月": "歪月",
     "火炬光下的克苏鲁": "克苏鲁",
     "拳斗士": "拳斗士",
-    "歪曲之月": "歪月",
-    "邪狱使": "邪狱使",
     "瓦尔达的秘密尖塔": "尖塔Ⅱ",
     "吸血鬼：避世潜藏": "吸血鬼",
-    "督军": "督军",
 }
 
 THIRD_SOURCE_PRIORITY: dict[str, int] = {
@@ -137,6 +148,8 @@ class MonsterProfile:
     sub_book_roots: tuple[str, ...]
     html_template_big: str
     output_path: str
+    page_title: str
+    header_title: str
 
 
 OFFICIAL_PROFILE = MonsterProfile(
@@ -148,6 +161,8 @@ OFFICIAL_PROFILE = MonsterProfile(
     sub_book_roots=("被遗忘的国度", "DNDBeyond"),
     html_template_big="../空白页模板/怪物大速查模板.htm",
     output_path="../速查/5E万兽大全.html",
+    page_title="万兽大全速查表",
+    header_title="Corellon's All Charming Concubines",
 )
 
 THIRD_PROFILE = MonsterProfile(
@@ -157,8 +172,10 @@ THIRD_PROFILE = MonsterProfile(
     source_tag=THIRD_SOURCE_TAG,
     source_priority=THIRD_SOURCE_PRIORITY,
     sub_book_roots=("被遗忘的国度", "第三方"),
-    html_template_big="../空白页模板/合作方怪物大速查模板.htm",
+    html_template_big="../空白页模板/怪物大速查模板.htm",
     output_path="../速查/合作万兽大全.html",
+    page_title="合作万兽速查表",
+    header_title="Corellon's Otherworldly Charming Concubines",
 )
 
 
@@ -521,16 +538,12 @@ def run_profile(
         monster_rows.append(big_monster_list[key].output_id_and_link(_class="万兽大全"))
 
     joined_rows = "\n".join(monster_rows)
-    final_content = template_big.replace("怪物列表内容", joined_rows)
-    if "怪物列表内容" not in template_big:
-        for placeholder in ("     内容     ", "{{内容}}", "内容占位符", "MONSTER_LIST_CONTENT"):
-            if placeholder in template_big:
-                final_content = template_big.replace(placeholder, joined_rows)
-                break
-
-    final_content = final_content.replace(
-        "</table>\n</body>\n</html>\n</table>\n</body>\n</html>",
-        "</table>\n</body>\n</html>",
+    final_content = render_big_template(
+        template_big,
+        page_title=profile.page_title,
+        header_title=profile.header_title,
+        source_tags=list(profile.source_tag.values()),
+        content=joined_rows,
     )
 
     out_path = os.path.normpath(os.path.join(work_dir, profile.output_path))
@@ -579,8 +592,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         mode = "official"
 
+    # 静默状态由脚本内 QUIET 开关主导；命令行 -q 只能追加静默，不能解除脚本内静默
+    quiet = QUIET or args.quiet
     reports = [
-        run_profile(profile, quiet=args.quiet, dry_run=args.dry_run)
+        run_profile(profile, quiet=quiet, dry_run=args.dry_run)
         for profile in get_profiles_for_mode(mode)
     ]
     print(format_report(reports, dry_run=args.dry_run))

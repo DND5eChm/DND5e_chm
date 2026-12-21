@@ -12,6 +12,7 @@ DND5e 不全书 - 速查生成器公共工具库
 from __future__ import annotations
 
 import argparse
+import html
 from dataclasses import dataclass, field
 import re
 import unicodedata
@@ -105,6 +106,60 @@ def display_width(text: str) -> int:
 def pad_display(text: str, width: int) -> str:
     pad = max(0, width - display_width(text))
     return text + (" " * pad)
+
+
+def render_checkbox_options(values, name: str, id_prefix: str) -> str:
+    """把筛选选项渲染成一组 checked checkbox。values 支持 str 或 (value, label)。"""
+    lines: list[str] = []
+    for i, item in enumerate(values, 1):
+        value, label = item if isinstance(item, tuple) else (item, item)
+        lines.append(
+            f'<input type="checkbox" id="{id_prefix}{i}" name="{name}" '
+            f'value="{html.escape(str(value))}" checked>'
+            f'<label for="{id_prefix}{i}">{html.escape(str(label))}</label>'
+        )
+    return "\n".join(lines)
+
+
+def render_big_template(
+    tpl: str,
+    *,
+    page_title: str,
+    header_title: str,
+    source_tags: list[str],
+    content: str,
+    class_values: list[str] | None = None,
+    rarity_options: list[tuple[str, str]] | None = None,
+    category_values: list[str] | None = None,
+    special_note: str = "",
+) -> str:
+    """统一替换大速查模板中的标题、筛选项与内容占位符。
+
+    special_note 是原样插入的 HTML 片段（不转义）；只有法术大表模板含该占位符。
+    """
+    # 来源去重但保序：同一来源（如官方物品表里 "费伦英雄"/"费伦冒险" 都映射到 "FR"）
+    # 只生成一个勾选框，顺序沿用 source_tag 字典里第一次出现的顺序。
+    unique_sources = list(dict.fromkeys(source_tags))
+    result = (
+        tpl.replace("{{页面标题}}", html.escape(page_title))
+           .replace("{{页眉标题}}", html.escape(header_title))
+           .replace("{{来源选项}}", render_checkbox_options(unique_sources, "book", "bk"))
+           .replace("{{特殊说明}}", special_note)
+           .replace("{{内容}}", content)
+    )
+    if class_values is not None:
+        result = result.replace(
+            "{{职业选项}}", render_checkbox_options(class_values, "class", "cl")
+        )
+    if rarity_options is not None:
+        result = result.replace(
+            "{{稀有度选项}}", render_checkbox_options(rarity_options, "rarity", "ra")
+        )
+    if category_values is not None:
+        result = result.replace(
+            "{{类别选项}}", render_checkbox_options(category_values, "category", "ct")
+        )
+    return result
 
 
 def sort_sources_for_report(

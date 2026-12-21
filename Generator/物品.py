@@ -31,9 +31,20 @@ from 速查生成公共库 import (
     format_generator_report,
     normalize_mode,
     prompt_mode_interactive,
+    render_big_template,
     resolve_chm_path,
     sort_sources_for_report,
 )
+
+
+# ============================================================
+# 运行开关（脚本内直接改 True / False）
+# ============================================================
+
+# 静默模式：True = 只输出统计报告，不逐条打印解析过程（默认，直接运行脚本也静默）
+#           False = 打印逐条解析过程
+# 命令行 -q/--quiet 仍可强制静默；此开关为 True 时无论命令行如何都静默。
+QUIET: bool = True
 
 
 # ============================================================
@@ -43,6 +54,18 @@ from 速查生成公共库 import (
 CATEGORY_LIST: list[str] = [
     "护甲", "武器", "戒指", "权杖", "卷轴", "法杖", "魔杖", "药水", "奇物",
 ]
+
+RARITY_OPTIONS_OFFICIAL: list[tuple[str, str]] = [
+    ("普通", "普通"), ("非普", "非普通"), ("珍稀", "珍稀"),
+    ("极珍", "极珍稀"), ("传说", "传说"), ("神器", "神器"),
+    ("多种", "多种稀有度"),
+]
+RARITY_OPTIONS_THIRD: list[tuple[str, str]] = RARITY_OPTIONS_OFFICIAL + [("其它", "其他")]
+
+CATEGORY_OPTIONS_OFFICIAL: list[str] = [
+    "护甲", "药水", "戒指", "权杖", "卷轴", "法杖", "魔杖", "武器", "奇物",
+]
+CATEGORY_OPTIONS_THIRD: list[str] = CATEGORY_OPTIONS_OFFICIAL + ["其他"]
 
 
 # ============================================================
@@ -63,13 +86,13 @@ OFFICIAL_ITEM_FILES: list[str] = [
 
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
     "城主指南2024": "DMG24",
+    "启封奥秘": "AU",
+    "艾伯伦：从终末战争中崛起": "ERLW",
     "荒洲探险家指南": "EGW",
     "费伦英雄": "FR",
     "费伦冒险": "FR",
     "耐瑟瑞尔": "NF",
     "艾伯伦：奇械锻炉": "EFA",
-    "艾伯伦：从终末战争中崛起": "ERLW",
-    "启封奥秘": "AU",
     "错位怪物2": "错位2",
 }
 
@@ -154,14 +177,14 @@ THIRD_ITEM_FILES: list[str] = [
 THIRD_SOURCE_TAG: dict[str, str] = {
     "谦卑林": "谦卑林战役",
     "狮鹫的鞍中珍宝Ⅱ": "狮鹫Ⅱ",
-    "拳斗士": "拳斗士",
-    "惊奇单次冒险": "惊奇一发",
-    "歪曲之月": "歪月",
-    "玩家包1": "尖塔Ⅰ",
     "德城怪物": "德城怪物",
-    "斯坦哈德的诡怖猎杀指南": "斯坦哈德",
+    "玩家包1": "尖塔Ⅰ",
     "玩家包2": "尖塔Ⅱ",
+    "歪曲之月": "歪月",
+    "惊奇单次冒险": "惊奇一发",
+    "拳斗士": "拳斗士",
     "人人死": "人人死",
+    "斯坦哈德的诡怖猎杀指南": "斯坦哈德",
     "吸血鬼：避世潜藏": "吸血鬼",
     "魔战士": "魔战士",
 }
@@ -261,6 +284,10 @@ class MagicItemProfile:
     attunement_whitelist: frozenset[str]
     strip_plus_bonus: bool
     extra_category_map: tuple[str, ...]
+    page_title: str
+    header_title: str
+    rarity_options: list[tuple[str, str]]
+    category_values: list[str]
 
 
 OFFICIAL_PROFILE = MagicItemProfile(
@@ -282,6 +309,10 @@ OFFICIAL_PROFILE = MagicItemProfile(
     attunement_whitelist=OFFICIAL_ATTUNEMENT_WHITELIST,
     strip_plus_bonus=False,
     extra_category_map=(),
+    page_title="万器大典速查表",
+    header_title="Bahamut's All Treasure Trove",
+    rarity_options=RARITY_OPTIONS_OFFICIAL,
+    category_values=CATEGORY_OPTIONS_OFFICIAL,
 )
 
 THIRD_PROFILE = MagicItemProfile(
@@ -292,7 +323,7 @@ THIRD_PROFILE = MagicItemProfile(
     source_date={},
     legacy_mode="parse_order",
     source_resolver="third_party",
-    template_path="../空白页模板/合作方道具大速查模板.htm",
+    template_path="../空白页模板/道具大速查模板.htm",
     output_path="../速查/合作万器大全.htm",
     rarity_pattern=r"(多种稀有度|非普通|极珍稀|珍稀|传说|神器|普通|独特)",
     default_rarity="其它",
@@ -303,6 +334,10 @@ THIRD_PROFILE = MagicItemProfile(
     attunement_whitelist=THIRD_ATTUNEMENT_WHITELIST,
     strip_plus_bonus=True,
     extra_category_map=THIRD_EXTRA_CATEGORY_MAP,
+    page_title="合作万器速查表",
+    header_title="Bahamut's Otherworldly Treasure Trove",
+    rarity_options=RARITY_OPTIONS_THIRD,
+    category_values=CATEGORY_OPTIONS_THIRD,
 )
 
 
@@ -631,7 +666,15 @@ def run_profile(
     with open(tpl_path, "r", encoding="gbk") as f:
         tpl = f.read()
 
-    html = tpl.replace("{{内容}}", "\n".join(i.to_row() for i in all_items))
+    html = render_big_template(
+        tpl,
+        page_title=profile.page_title,
+        header_title=profile.header_title,
+        source_tags=list(profile.source_tag.values()),
+        content="\n".join(i.to_row() for i in all_items),
+        rarity_options=profile.rarity_options,
+        category_values=profile.category_values,
+    )
 
     out_path = os.path.normpath(os.path.join(work_dir, profile.output_path))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -679,8 +722,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         mode = "official"
 
+    # 静默状态由脚本内 QUIET 开关主导；命令行 -q 只能追加静默，不能解除脚本内静默
+    quiet = QUIET or args.quiet
     reports = [
-        run_profile(profile, quiet=args.quiet, dry_run=args.dry_run)
+        run_profile(profile, quiet=quiet, dry_run=args.dry_run)
         for profile in get_profiles_for_mode(mode)
     ]
     print(format_report(reports, dry_run=args.dry_run))

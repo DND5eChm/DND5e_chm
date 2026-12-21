@@ -1,7 +1,7 @@
 <!-- coding: gbk -->
 <html>
 <head>
-<title>万法大全速查表</title>
+<title>{{页面标题}}</title>
 <meta content="text/html; charset=gb2312">
 <style>
 html,body { 
@@ -170,7 +170,7 @@ function toggleVisibility() {
 </script>
 </head>
 <body>
-<h1><FONT color=#704cd9>Elminster's All-Around Spell Book</FONT></h1>
+<h1><FONT color=#704cd9>{{页眉标题}}</FONT></h1>
 <div style="MARGIN: 20px">
 <input id="input" name="q" placeholder="搜索..." ><button onclick="search()">搜索</button><button style="MARGIN-LEFT: 5px" onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button></div>
 <div id="filterDiv" style="MARGIN-LEFT: 20px">
@@ -218,37 +218,11 @@ function toggleVisibility() {
 <input type="checkbox" id="sc8" name="school" value="变化" checked><label for="sc8">变化</label>
 <br><b>职业：</b>
 <button onclick="select_all('class')">全选</button>
-<input type="checkbox" id="cl1" name="class" value="吟游诗人" checked><label for="cl1">吟游诗人</label>
-<input type="checkbox" id="cl2" name="class" value="牧师" checked><label for="cl2">牧师</label>
-<input type="checkbox" id="cl3" name="class" value="德鲁伊" checked><label for="cl3">德鲁伊</label>
-<input type="checkbox" id="cl4" name="class" value="圣武士" checked><label for="cl4">圣武士</label>
-<input type="checkbox" id="cl5" name="class" value="游侠" checked><label for="cl5">游侠</label>
-<input type="checkbox" id="cl6" name="class" value="术士" checked><label for="cl6">术士</label>
-<input type="checkbox" id="cl7" name="class" value="法师" checked><label for="cl7">法师</label>
-<input type="checkbox" id="cl8" name="class" value="魔契师" checked><label for="cl8">魔契师</label>
-<input type="checkbox" id="cl9" name="class" value="奇械师" checked><label for="cl9">奇械师</label>
-<input type="checkbox" id="cl10" name="class" value="特殊" checked><label for="cl10">特殊</label>
+{{职业选项}}
 <BR><b>来源：</b>
 <button onclick="select_all('book')">全选</button>
-<input type="checkbox" id="bk1" name="book" value="PHB24" checked><label for="bk1">PHB24</label>
-<input type="checkbox" id="bk2" name="book" value="PHB14" checked><label for="bk2">PHB14</label>
-<input type="checkbox" id="bk3" name="book" value="XGE" checked><label for="bk3">XGE</label>
-<input type="checkbox" id="bk4" name="book" value="TCE" checked><label for="bk4">TCE</label>
-<input type="checkbox" id="bk5" name="book" value="FTD" checked><label for="bk5">FTD</label>
-<input type="checkbox" id="bk6" name="book" value="BMT" checked><label for="bk6">BMT</label>
-<input type="checkbox" id="bk7" name="book" value="GGR" checked><label for="bk7">GGR</label>
-<input type="checkbox" id="bk8" name="book" value="AI" checked><label for="bk8">AI</label>
-<input type="checkbox" id="bk9" name="book" value="EGW" checked><label for="bk9">EGW</label>
-<input type="checkbox" id="bk10" name="book" value="SCC" checked><label for="bk10">SCC</label>
-<input type="checkbox" id="bk11" name="book" value="AAG" checked><label for="bk11">AAG</label>
-<input type="checkbox" id="bk12" name="book" value="SO" checked><label for="bk12">SO</label>
-<input type="checkbox" id="bk13" name="book" value="FR" checked><label for="bk13">FR</label>
-<input type="checkbox" id="bk14" name="book" value="EFA" checked><label for="bk14">EFA</label>
-<input type="checkbox" id="bk15" name="book" value="AU" checked><label for="bk15">AU</label>
-<input type="checkbox" id="bk16" name="book" value="WOW" checked><label for="bk16">WOW</label>
-<input type="checkbox" id="bk17" name="book" value="夸力许" checked><label for="bk17">夸力许</label>
-<input type="checkbox" id="bk18" name="book" value="冰风谷" checked><label for="bk18">冰风谷</label>
-<BR><FONT color=#808080 size=2>（职业筛选中的特殊包括荒州秘迹学法术、魔兽子职专属法术等难以归类于某一特定主职的法术）</FONT>
+{{来源选项}}
+{{特殊说明}}
 </div>
 <HR style="HEIGHT: 2px; COLOR: #b79c61">
 <table style="TEXT-ALIGN: center;BORDER-COLLAPSE: collapse" cellSpacing=0 cellPadding=2 border=0>
