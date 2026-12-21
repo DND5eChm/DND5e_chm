@@ -1,51 +1,40 @@
+# -*- coding: utf-8 -*-
+"""
+DND5e 不全书 - 统一背景速查生成器
+
+整合原「背景速查生成器.py」与「第三方背景速查生成器.py」，
+支持三种运行模式（仅原有 / 仅第三方 / 同时生成），并输出按来源统计报告。3
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import os
 import re
+import sys
+from typing import Callable
+
 from bs4 import BeautifulSoup
+
 from 文件遍历 import walk_through_files
+from 速查生成公共库 import (
+    DuplicateWarning,
+    GeneratorReport,
+    SourceStat,
+    build_mode_arg_parser,
+    format_generator_report,
+    normalize_mode,
+    prompt_mode_interactive,
+    resolve_chm_path,
+    sort_sources_for_report,
+)
 
 
 # ============================================================
-# 输入
+# 基础常量
 # ============================================================
 
-background_file_list = [
-    "玩家手册2024/角色起源/背景",
-    "被遗忘的国度/费伦英雄/第一章/背景",
-    "被遗忘的国度/洛温初光/背景",
-    "被遗忘的国度/阿斯代伦/背景",
-    "艾伯伦：奇械锻炉/第二章/背景",
-    "鸦阁魔域：魔障深藏/第一章/背景",
-    "启封奥秘/第一章/背景",
-]
-
-
-# ============================================================
-# 模板 / 输出
-# ============================================================
-
-template_path = "../空白页模板/背景大速查模板.htm"
-output_path = "../速查/5E背景大全.htm"
-
-
-# ============================================================
-# 来源
-# ============================================================
-
-source_tag = {
-    "玩家手册2024": "PHB24",
-    "费伦英雄": "FR",
-    "洛温初光": "LFL",
-    "阿斯代伦": "ABH",
-    "艾伯伦：奇械锻炉": "EFA",
-    "鸦阁魔域：魔障深藏": "RHW",
-    "启封奥秘": "AU",
-}
-
-
-# ============================================================
-# 基础数据
-# ============================================================
-
-ability_list = [
+ABILITY_LIST: list[str] = [
     "力量",
     "敏捷",
     "体质",
@@ -54,7 +43,7 @@ ability_list = [
     "魅力",
 ]
 
-skill_list = [
+SKILL_LIST: list[str] = [
     "特技",
     "驯兽",
     "奥秘",
@@ -77,122 +66,148 @@ skill_list = [
 
 
 # ============================================================
-# 工具
+# 原有背景速查（官方/扩展）配置
 # ============================================================
 
-def clean_text(text):
+OFFICIAL_BACKGROUND_FILES: list[str] = [
+    "玩家手册2024/角色起源/背景",
+    "被遗忘的国度/费伦英雄/第一章/背景",
+    "被遗忘的国度/洛温初光/背景",
+    "被遗忘的国度/阿斯代伦/背景",
+    "艾伯伦：奇械锻炉/第二章/背景",
+    "鸦阁魔域：魔障深藏/第一章/背景",
+    "启封奥秘/第一章/背景",
+]
+
+OFFICIAL_SOURCE_TAG: dict[str, str] = {
+    "玩家手册2024": "PHB24",
+    "费伦英雄": "FR",
+    "洛温初光": "LFL",
+    "阿斯代伦": "ABH",
+    "艾伯伦：奇械锻炉": "EFA",
+    "鸦阁魔域：魔障深藏": "RHW",
+    "启封奥秘": "AU",
+}
+
+
+# ============================================================
+# 第三方背景速查（合作方）配置
+# ============================================================
+
+THIRD_BACKGROUND_FILES: list[str] = [
+    "第三方/歪曲之月/第四章",
+    "第三方/火炬光下的克苏鲁/第二章/背景.htm",
+    "第三方/探秘艾伯伦/第六章/背景",
+    "第三方/斯坦哈德的诡怖猎杀指南/专长与背景/背景",
+    "第三方/吸血鬼：避世潜藏/背景",
+]
+
+THIRD_SOURCE_TAG: dict[str, str] = {
+    "歪曲之月": "歪月",
+    "火炬光下的克苏鲁": "克苏鲁",
+    "探秘艾伯伦": "探秘艾伯伦",
+    "斯坦哈德的诡怖猎杀指南": "斯坦哈德",
+    "吸血鬼：避世潜藏": "吸血鬼",
+}
+
+
+# ============================================================
+# Profile 定义
+# ============================================================
+
+@dataclass(frozen=True)
+class BackgroundProfile:
+    key: str
+    display_name: str
+    background_files: list[str]
+    source_tag: dict[str, str]
+    sub_book_roots: tuple[str, ...]
+    template_path: str
+    output_path: str
+
+
+OFFICIAL_PROFILE = BackgroundProfile(
+    key="official",
+    display_name="原有背景速查（官方/扩展）",
+    background_files=OFFICIAL_BACKGROUND_FILES,
+    source_tag=OFFICIAL_SOURCE_TAG,
+    sub_book_roots=("被遗忘的国度",),
+    template_path="../空白页模板/背景大速查模板.htm",
+    output_path="../速查/5E背景大全.htm",
+)
+
+THIRD_PROFILE = BackgroundProfile(
+    key="third",
+    display_name="第三方背景速查（合作方）",
+    background_files=THIRD_BACKGROUND_FILES,
+    source_tag=THIRD_SOURCE_TAG,
+    sub_book_roots=("第三方",),
+    template_path="../空白页模板/合作方背景大速查模板.htm",
+    output_path="../速查/合作背景大全.htm",
+)
+
+
+# ============================================================
+# 解析辅助工具（与原有规则保持 100% 一致）
+# ============================================================
+
+def clean_text(text: str) -> str:
     if not text:
         return ""
-
     text = text.replace("\u3000", " ")
     text = text.replace("\xa0", " ")
     text = re.sub(r"\s+", " ", text)
-
     return text.strip()
 
 
-def html_escape(text):
+def html_escape(text: str) -> str:
     return (
-        text
-        .replace("&", "&amp;")
+        text.replace("&", "&amp;")
         .replace('"', "&quot;")
         .replace("<", "&lt;")
         .replace(">", "&gt;")
     )
 
 
-def normalize_id(text):
+def normalize_id(text: str) -> str:
     text = clean_text(text)
-
     text = re.sub(r"\s+", "_", text)
     text = re.sub(r"[^A-Za-z0-9_'’-]", "_", text)
     text = re.sub(r"_+", "_", text)
-
     return text.strip("_")
 
 
-def get_source(file_path):
-
-    path = file_path.replace("\\", "/")
-
-    if "DND5e_chm/" in path:
-        path = path.split("DND5e_chm/", 1)[1]
-
-    parts = path.split("/")
-
-    if not parts:
+def resolve_source(chm_path: str, profile: BackgroundProfile) -> str:
+    parts = chm_path.split("/")
+    if not parts or not parts[0]:
         return "未知"
-
     book = parts[0]
-
-    if book in ["被遗忘的国度"]:
-        if len(parts) > 1:
-            book = parts[1]
-
-    return source_tag.get(book, book)
+    if book in profile.sub_book_roots and len(parts) > 1:
+        book = parts[1]
+    return profile.source_tag.get(book, book)
 
 
-def get_chm_path(file_path):
-
-    chm_path = file_path.replace("\\", "/")
-
-    if "DND5e_chm/" in chm_path:
-        chm_path = chm_path.split("DND5e_chm/", 1)[1]
-
-    return chm_path
-
-
-# ============================================================
-# 名称
-# ============================================================
-
-def get_background_title(h3):
-
-    title = clean_text(
-        h3.get_text(" ", strip=True)
-    )
-
-    # 兼容：
-    #
-    # 流浪者Wayfarer
-    # 水手 Sailor
-    # 艺人 Entertainer
-    #
-    # 英文名从第一个英文字符开始
-
-    match = re.search(
-        r"([A-Za-z][A-Za-z0-9 &'’'_-]*)$",
-        title
-    )
-
+def get_background_title(h3) -> tuple[str, str]:
+    title = clean_text(h3.get_text(" ", strip=True))
+    match = re.search(r"([A-Za-z][A-Za-z0-9 &'’'_-]*)$", title)
     if match:
         name_en = clean_text(match.group(1))
         name = clean_text(title[:match.start()])
     else:
         name = title
         name_en = ""
-
     return name, name_en
 
 
-def get_id(h3, name_en):
-
+def get_id(h3, name_en: str) -> str:
     background_id = h3.get("id")
-
     if background_id:
         return background_id
-
     return normalize_id(name_en)
 
 
-# ============================================================
-# 提取背景字段
-# ============================================================
-
-def get_background_fields(h3):
-
-    fields = {}
-
+def get_background_fields(h3) -> dict[str, str]:
+    fields: dict[str, str] = {}
     pattern = re.compile(
         r"<(?:b|strong)\s*>\s*"
         r"(属性值|专长|技能熟练|工具熟练|语言|装备)"
@@ -202,42 +217,25 @@ def get_background_fields(h3):
         r"(?=<(?:b|strong)\s*>\s*"
         r"(?:属性值|专长|技能熟练|工具熟练|语言|装备)"
         r"\s*[：:]?\s*</(?:b|strong)>|$)",
-        re.I | re.S
+        re.I | re.S,
     )
 
-    # 遍历 H3 后面的 P，直到遇到下一个 H3
     for tag in h3.find_all_next(["h3", "p"]):
-
         if tag.name == "h3":
             break
-
         html = str(tag)
-
         if not re.search(
-            r"<(?:b|strong)\s*>\s*"
-            r"(?:属性值|专长|技能熟练|工具熟练|语言|装备)",
+            r"<(?:b|strong)\s*>\s*(?:属性值|专长|技能熟练|工具熟练|语言|装备)",
             html,
-            re.I
+            re.I,
         ):
             continue
 
         for match in pattern.finditer(html):
-
             label = match.group(1)
             value = match.group(2)
-
-            value = re.sub(
-                r"<br\s*/?>",
-                "\n",
-                value,
-                flags=re.I
-            )
-
-            value = BeautifulSoup(
-                value,
-                "html.parser"
-            ).get_text(" ", strip=True)
-
+            value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+            value = BeautifulSoup(value, "html.parser").get_text(" ", strip=True)
             fields[label] = clean_text(value)
 
         if fields:
@@ -246,18 +244,11 @@ def get_background_fields(h3):
     return fields
 
 
-# ============================================================
-# 属性
-# ============================================================
-
-def get_ability(text):
-
+def get_ability(text: str) -> str:
     if not text:
         return "任意"
-
     text = clean_text(text)
 
-    # 任意属性
     choice_patterns = [
         r"任意",
         r"一项属性",
@@ -267,203 +258,89 @@ def get_ability(text):
         r"选择.*属性",
         r"自行选择.*属性",
     ]
-
     for pattern in choice_patterns:
-
         if re.search(pattern, text):
             return "任意"
 
-    result = []
+    result: list[str] = []
+    for ability in ABILITY_LIST:
+        if ability in text and ability not in result:
+            result.append(ability)
 
-    for ability in ability_list:
-
-        if ability in text:
-            if ability not in result:
-                result.append(ability)
-
-    if result:
-        return "、".join(result)
-
-    return "任意"
+    return "、".join(result) if result else "任意"
 
 
-# ============================================================
-# 专长
-# ============================================================
-
-def get_feat(text):
-
+def get_feat(text: str) -> str:
     text = clean_text(text)
-
     if not text:
         return "无"
 
-    # 如果最后一个括号内容以“见”开头，则删除这个最后的括号
     match = re.search(r"[（(]([^（）()]*)[）)]\s*$", text)
-
     if match:
         inside = match.group(1).strip()
-
         if inside.startswith("见"):
             text = text[:match.start()].rstrip()
 
-    # --------------------------------------------------------
-    # 固定专长 + 自选专长
-    # --------------------------------------------------------
-
-    match = re.fullmatch(
-        r"(?:(.+?)或)?一项由你选择的(.+?)专长",
-        text
-    )
-
+    match = re.fullmatch(r"(?:(.+?)或)?一项由你选择的(.+?)专长", text)
     if match:
-
         fixed_feat = match.group(1)
         choice_feat = match.group(2)
-
         if fixed_feat:
             return f"{fixed_feat}/{choice_feat}（任意）"
-
         return f"{choice_feat}（任意）"
 
-    # --------------------------------------------------------
-    # 选择指定类别的专长
-    # --------------------------------------------------------
-
-    match = re.fullmatch(
-        r"选择任意(.+?)专长",
-        text
-    )
-
+    match = re.fullmatch(r"选择任意(.+?)专长", text)
     if match:
         return f"{match.group(1)}专长（任意）"
 
-    # --------------------------------------------------------
-    # 其他选择型专长
-    # --------------------------------------------------------
-
-    if re.search(
-        r"选择任意一种|任选一种|选择一项|任选一项",
-        text
-    ):
+    if re.search(r"选择任意一种|任选一种|选择一项|任选一项", text):
         return "任意"
 
     return text
 
 
-# ============================================================
-# 技能
-# ============================================================
-
-def get_skill(text):
-
+def get_skill(text: str) -> str:
     text = clean_text(text)
-
-    # 删除末尾的括号说明
-    text = re.sub(
-        r"[（(].*?[）)]\s*$",
-        "",
-        text
-    ).strip()
-
+    text = re.sub(r"[（(].*?[）)]\s*$", "", text).strip()
     if not text:
         return "无"
 
-    # 固定技能 + 自选技能
-    match = re.fullmatch(
-        r"(.+?)，选择一项(?:（.*?）)?",
-        text
-    )
+    match = re.fullmatch(r"(.+?)，选择一项(?:（.*?）)?", text)
+    if match:
+        return f"{match.group(1)}、任意"
 
+    match = re.fullmatch(r"(.+?)，以及如下列表中你选择的另一项：(.+)", text)
     if match:
         fixed_skill = match.group(1)
-        return f"{fixed_skill}、任意"
+        choices = re.split(r"[、，,]", match.group(2))
+        choices_str = "/".join(c.strip() for c in choices if c.strip())
+        return f"{fixed_skill}、{choices_str}"
 
-    # 固定技能 + 从指定列表中选择一项
-    match = re.fullmatch(
-        r"(.+?)，以及如下列表中你选择的另一项：(.+)",
-        text
-    )
-
-    if match:
-        fixed_skill = match.group(1)
-        choices = match.group(2)
-
-        choices = re.split(r"[、，,]", choices)
-        choices = "/".join(
-            choice.strip()
-            for choice in choices
-            if choice.strip()
-        )
-
-        return f"{fixed_skill}、{choices}"
-    
-    # 纯自选技能
-    if re.search(
-        r"任意|任选|选择(?:两项|一项)(?:$|（)|两项|一项",
-        text
-    ):
+    if re.search(r"任意|任选|选择(?:两项|一项)(?:$|（)|两项|一项", text):
         return "任意"
 
-    # 固定技能
-    matched = [
-        skill
-        for skill in skill_list
-        if skill in text
-    ]
-
+    matched = [skill for skill in SKILL_LIST if skill in text]
     return "、".join(matched) if matched else "无"
 
-# ============================================================
-# 工具
-# ============================================================
 
-def get_tool(text):
+def get_tool(text: str) -> str:
     text = clean_text(text)
-
     if not text:
         return "无"
 
-    # 删除末尾的括号说明
-    text = re.sub(
-        r"[（(](?:见|推荐使用).*?[）)]\s*$",
-        "",
-        text
-    ).strip()
+    text = re.sub(r"[（(](?:见|推荐使用).*?[）)]\s*$", "", text).strip()
 
-    # 多种工具任选其一
-    match = re.fullmatch(
-        r"选择(.+)",
-        text.rstrip("。")
-    )
-
+    match = re.fullmatch(r"选择(.+)", text.rstrip("。"))
     if match:
         choices = match.group(1).strip()
-
-        # 只处理明确列出工具名称的情况
-        if "工具" in choices and not re.fullmatch(
-            r"一项|一种|任意一项|任意一种",
-            choices
-        ):
-            tools = re.split(r"\s*(?:、|，|,|或)\s*", choices)
-
-            # 确认拆分后至少有两个有效选项
-            tools = [
-                tool.strip()
-                for tool in tools
-                if tool.strip()
-            ]
-
+        if "工具" in choices and not re.fullmatch(r"一项|一种|任意一项|任意一种", choices):
+            tools = [t.strip() for t in re.split(r"\s*(?:、|，|,|或)\s*", choices) if t.strip()]
             if len(tools) >= 2:
                 return "/".join(tools)
 
-    # “选择一种XXX”统一改为“任意一种XXX”
     text = re.sub(r"选择一种", "任意一种", text)
-
-    # “选择一项XXX”统一改为“任意一项XXX”
     text = re.sub(r"选择一项", "任意一项", text)
 
-    # 自选工具熟练
     if re.search(r"自选的工具熟练", text):
         return "任意一种工具"
 
@@ -475,272 +352,232 @@ def get_tool(text):
 # ============================================================
 
 class Background:
-
-    def __init__(
-        self,
-        h3,
-        chm_path,
-        source,
-        fields
-    ):
-
-        self.name = ""
-        self.name_en = ""
-        self.background_id = ""
-
-        self.ability = "无"
-        self.feat = "无"
-        self.skill = "无"
-        self.tool = "无"
-
+    def __init__(self, h3, chm_path: str, source: str, fields: dict[str, str]) -> None:
+        self.name, self.name_en = get_background_title(h3)
+        self.background_id = get_id(h3, self.name_en)
+        self.ability = get_ability(fields.get("属性值", ""))
+        self.feat = get_feat(fields.get("专长", ""))
+        self.skill = get_skill(fields.get("技能熟练", ""))
+        self.tool = get_tool(fields.get("工具熟练", ""))
         self.source = source
         self.chm_path = chm_path
 
-        # ====================================================
-        # 名称
-        # ====================================================
-
-        self.name, self.name_en = get_background_title(h3)
-
-        self.background_id = get_id(
-            h3,
-            self.name_en
-        )
-
-        # ====================================================
-        # 属性
-        # ====================================================
-
-        self.ability = get_ability(
-            fields.get("属性值", "")
-        )
-
-        self.feat = get_feat(
-            fields.get("专长", "")
-        )
-
-        self.skill = get_skill(
-            fields.get("技能熟练", "")
-        )
-
-        self.tool = get_tool(
-            fields.get("工具熟练", "")
-        )
-
-    # ========================================================
-    # HTML
-    # ========================================================
-
-    def to_row(self):
-
-        # 工具筛选标签
-        if self.tool == "无":
-            tool_tag = "无工"
-        else:
-            tool_tag = "有工"
-
-        tags = [
-            self.ability,
-            self.skill,
-            tool_tag,
-            self.source,
-        ]
-
+    def to_row(self) -> str:
+        tool_tag = "无工" if self.tool == "无" else "有工"
+        tags = [self.ability, self.skill, tool_tag, self.source]
         name_display = self.name + self.name_en
-
         tags_text = " ".join(tags)
 
         return (
             f'<TR tags="{html_escape(tags_text)}" '
             f'background="{html_escape(name_display)}">\n'
-
             f'<TD>'
             f'<a href="{html_escape(self.chm_path)}'
             f'#{html_escape(self.background_id)}">'
             f'{html_escape(name_display)}'
             f'</a>'
             f'</TD>\n'
-
             f'<TD>{html_escape(self.ability)}</TD>\n'
-
             f'<TD>{html_escape(self.feat)}</TD>\n'
-
             f'<TD>{html_escape(self.skill)}</TD>\n'
-
             f'<TD>{html_escape(self.tool)}</TD>\n'
-
             f'<TD>{html_escape(self.source)}</TD>\n'
-
             f'</TR>'
         )
 
 
 # ============================================================
-# 数据
+# 核心执行流程（隔离状态）
 # ============================================================
 
-big_background_dict = {}
+def run_profile(
+    profile: BackgroundProfile,
+    base_dir: str | None = None,
+    quiet: bool = False,
+    dry_run: bool = False,
+    walker: Callable = walk_through_files,
+) -> GeneratorReport:
+    """在完全隔离的局部状态中执行单个背景速查生成流程。"""
+    work_dir = base_dir if base_dir is not None else os.path.dirname(os.path.abspath(__file__))
 
+    big_background_dict: dict[str, Background] = {}
+    parsed_count = 0
+    parse_errors = 0
+    duplicate_warnings: list[DuplicateWarning] = []
 
-# ============================================================
-# 处理文件
-# ============================================================
+    def process_file(file_path: str, file_name: str) -> None:
+        nonlocal parsed_count, parse_errors
+        if not quiet:
+            print("读取:", file_path)
 
-def process_file(file_path, file_name):
+        with open(file_path, "r", encoding="gbk") as f:
+            data = f.read()
 
-    print("读取:", file_path)
+        soup = BeautifulSoup(data, "html.parser")
+        chm_path = resolve_chm_path(file_path)
+        source = resolve_source(chm_path, profile)
+        if not quiet:
+            print("来源:", source)
 
-    with open(
-        file_path,
-        "r",
-        encoding="gbk"
-    ) as f:
-
-        data = f.read()
-
-    soup = BeautifulSoup(
-        data,
-        "html.parser"
-    )
-
-    chm_path = get_chm_path(
-        file_path
-    )
-
-    source = get_source(
-        file_path
-    )
-
-    print("来源:", source)
-
-    # ========================================================
-    # 找 H3
-    # ========================================================
-
-    h3_list = soup.find_all("h3")
-
-    for h3 in h3_list:
-
-        try:
-
-            fields = get_background_fields(h3)
-
-            # 没有背景字段则跳过
-            if not fields:
-                continue
-
-            print("背景：", h3.get_text(strip=True))
-            print("提取字段：", fields)
-            print("技能结果：", get_skill(fields.get("技能熟练", "")))
-
-            background = Background(
-                h3,
-                chm_path,
-                source,
-                fields
-            )
-
-            big_background_dict[
-                background.background_id
-            ] = background
-
-            print(
-                "  背景:",
-                background.name,
-                background.name_en,
-                "| 属性:",
-                background.ability,
-                "| 专长:",
-                background.feat,
-                "| 技能:",
-                background.skill,
-                "| 工具:",
-                background.tool
-            )
-
-        except Exception as e:
-
+        for h3 in soup.find_all("h3"):
             try:
-                title = h3.get_text(
-                    " ",
-                    strip=True
-                )
-            except:
-                title = "未知"
+                fields = get_background_fields(h3)
+                if not fields:
+                    continue
 
-            print(
-                f"解析失败: {title} "
-                f"({type(e).__name__}: {e})"
-            )
+                background = Background(h3, chm_path, source, fields)
+                parsed_count += 1
 
+                if background.background_id in big_background_dict:
+                    prev = big_background_dict[background.background_id]
+                    duplicate_warnings.append(
+                        DuplicateWarning(
+                            item_id=background.background_id,
+                            first_name=prev.name,
+                            first_source=prev.source,
+                            second_name=background.name,
+                            second_source=background.source,
+                            chm_path=chm_path,
+                            kept_as_legacy=False,
+                        )
+                    )
 
-# ============================================================
-# 主流程
-# ============================================================
+                big_background_dict[background.background_id] = background
 
-if __name__ == "__main__":
+                if not quiet:
+                    print(
+                        "  背景:",
+                        background.name,
+                        background.name_en,
+                        "| 属性:",
+                        background.ability,
+                        "| 专长:",
+                        background.feat,
+                        "| 技能:",
+                        background.skill,
+                        "| 工具:",
+                        background.tool,
+                    )
+            except Exception as e:
+                parse_errors += 1
+                if not quiet:
+                    try:
+                        title = h3.get_text(" ", strip=True)
+                    except Exception:
+                        title = "未知"
+                    print(f"解析失败: {title} ({type(e).__name__}: {e})")
 
-    print("开始扫描背景文件……")
+    for target in profile.background_files:
+        if not quiet:
+            print("\n扫描:", target)
+        walker(process_file, target)
 
-    for f in background_file_list:
+    # 基于最终去重字典统计来源（保证各来源之和 == 输出总数，无重复计数）
+    stat_map: dict[str, SourceStat] = {}
+    for bg in big_background_dict.values():
+        st = stat_map.setdefault(bg.source, SourceStat(source_tag=bg.source))
+        st.total += 1
+        st.current += 1
 
-        print("\n扫描:", f)
+    ordered_tags = sort_sources_for_report(
+        list(stat_map.keys()),
+        list(profile.source_tag.values()),
+    )
+    source_stats = [stat_map[tag] for tag in ordered_tags]
 
-        walk_through_files(
-            process_file,
-            f
-        )
-
-    print(
-        "\n总计:",
-        len(big_background_dict)
+    report = GeneratorReport(
+        category="background",
+        profile_key=profile.key,
+        profile_name=profile.display_name,
+        parsed_count=parsed_count,
+        output_total=len(big_background_dict),
+        unique_count=len(big_background_dict),
+        legacy_entries=0,
+        parse_errors=parse_errors,
+        supports_legacy=False,
+        source_stats=source_stats,
+        duplicate_warnings=duplicate_warnings,
     )
 
-    # ========================================================
-    # 模板
-    # ========================================================
+    if dry_run:
+        return report
 
-    with open(
-        template_path,
-        "r",
-        encoding="gbk"
-    ) as f:
-
+    tpl_path = os.path.normpath(os.path.join(work_dir, profile.template_path))
+    with open(tpl_path, "r", encoding="gbk") as f:
         tpl = f.read()
 
-    # ========================================================
-    # 生成
-    # ========================================================
+    rows = [
+        bg.to_row()
+        for bg in sorted(big_background_dict.values(), key=lambda x: x.name_en.lower())
+    ]
+    html = tpl.replace("{{内容}}", "\n".join(rows))
 
-    rows = []
-
-    for background in sorted(
-        big_background_dict.values(),
-        key=lambda x: x.name_en.lower()
-    ):
-
-        rows.append(
-            background.to_row()
-        )
-
-    html = tpl.replace(
-        "{{内容}}",
-        "\n".join(rows)
-    )
-
-    # ========================================================
-    # 输出
-    # ========================================================
-
-    with open(
-        output_path,
-        "w",
-        encoding="gbk"
-    ) as f:
-
+    out_path = os.path.normpath(os.path.join(work_dir, profile.output_path))
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="gbk") as f:
         f.write(html)
+    report.written_files.append(out_path)
 
-    print(
-        "\n输出完成:",
-        output_path
+    return report
+
+
+def format_report(reports: list[GeneratorReport], dry_run: bool = False) -> str:
+    return format_generator_report(
+        title="背景速查生成报告",
+        item_noun="背景",
+        reports=reports,
+        dry_run=dry_run,
     )
+
+
+def get_profiles_for_mode(mode: str) -> list[BackgroundProfile]:
+    profiles: list[BackgroundProfile] = []
+    if mode in ("official", "both"):
+        profiles.append(OFFICIAL_PROFILE)
+    if mode in ("third", "both"):
+        profiles.append(THIRD_PROFILE)
+    return profiles
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_mode_arg_parser(
+        description=(
+            "DND5e 不全书 - 统一背景速查生成器（支持仅原有 / 仅第三方 / 同时生成）\n"
+            "默认只输出最终统计报告；需要查看逐条解析过程时加 -v/--verbose。"
+        ),
+        item_label="背景",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="显示逐文件、逐条背景的解析过程（默认关闭，只输出最终统计报告）",
+    )
+    args = parser.parse_args(argv)
+
+    # 默认安静：不刷逐条解析日志，只保留最终统计报告
+    if not args.verbose:
+        args.quiet = True
+
+    if args.mode is not None:
+        mode = normalize_mode(args.mode)
+    elif sys.stdin is not None and sys.stdin.isatty():
+        mode = prompt_mode_interactive(
+            subject_name="背景速查",
+            official_label="仅生成原有背景速查（5E背景大全.htm）",
+            third_label="仅生成第三方背景速查（合作背景大全.htm）",
+            both_label="同时生成两张表",
+        )
+    else:
+        mode = "official"
+
+    reports = [
+        run_profile(profile, quiet=args.quiet, dry_run=args.dry_run)
+        for profile in get_profiles_for_mode(mode)
+    ]
+    print(format_report(reports, dry_run=args.dry_run))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
