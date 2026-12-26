@@ -1,0 +1,441 @@
+/* 速查页面统一样式 - 兼容 CHM (MSHTML/IE) 与现代浏览器 */
+* {
+	box-sizing: border-box;
+}
+html {
+	background-color: #f4efe6;
+}
+body {
+	font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	line-height: 1.55;
+	color: #2c241d;
+	background-color: #f4efe6;
+	width: 100%;
+	margin: 0;
+	padding: 16px 24px 40px 24px;
+}
+
+/* 顶部标题区 */
+h1 {
+	font-size: 1.55em;
+	font-weight: 700;
+	margin: 0 0 14px 0;
+	padding: 12px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-left: 6px solid #8b1a1a;
+	border-radius: 6px;
+	letter-spacing: 0.3px;
+	color: #8b1a1a;
+}
+h1 font {
+	color: inherit;
+}
+
+/* 搜索工具栏 */
+.search-bar {
+	margin: 0 0 12px 0;
+	padding: 12px 16px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.search-bar input#input {
+	width: 340px;
+	max-width: 45%;
+	height: 2.35em;
+	padding: 4px 12px;
+	font-family: inherit;
+	font-size: 1em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 4px;
+	vertical-align: middle;
+	outline: none;
+}
+.search-bar input#input:focus {
+	background-color: #ffffff;
+	border-color: #8b1a1a;
+}
+.search-bar button {
+	height: 2.35em;
+	padding: 0 14px;
+	margin-left: 6px;
+	font-family: inherit;
+	font-size: 0.94em;
+	font-weight: 600;
+	color: #4a3f35;
+	background-color: #f3ede3;
+	border: 1px solid #d5c8b4;
+	border-radius: 4px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.search-bar button:hover {
+	background-color: #e8dfd0;
+}
+.search-bar button.btn-primary {
+	color: #ffffff;
+	background-color: #8b1a1a;
+	border-color: #751515;
+}
+.search-bar button.btn-primary:hover {
+	background-color: #a32626;
+}
+span.result-badge {
+	display: inline-block;
+	margin-left: 12px;
+	padding: 4px 12px;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #e2d7c5;
+	border-radius: 12px;
+	vertical-align: middle;
+}
+
+/* 筛选面板（三列对齐：标题列 | 全选按钮列 | 选项自动换行区） */
+.filter-panel {
+	display: block;
+	margin: 0 0 16px 0;
+	padding: 6px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.filter-grid {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+}
+.filter-row {
+	display: table-row;
+}
+.filter-label,
+.filter-all,
+.filter-opts {
+	display: table-cell;
+	padding: 7px 0;
+	border-bottom: 1px dashed #ebe3d5;
+	vertical-align: top;
+	line-height: 1.9;
+}
+.filter-row:last-child .filter-label,
+.filter-row:last-child .filter-all,
+.filter-row:last-child .filter-opts {
+	border-bottom: none;
+}
+.filter-label {
+	white-space: nowrap;
+	padding-right: 8px;
+	width: 1%;
+}
+.filter-all {
+	white-space: nowrap;
+	padding-right: 10px;
+	width: 1%;
+}
+.filter-opts {
+	width: 98%;
+}
+.filter-opts font {
+	color: #7a6b5b;
+	font-size: 0.85em;
+}
+.filter-panel b {
+	display: inline-block;
+	min-width: 5.2em;
+	font-size: 0.95em;
+	color: #4a3f35;
+	vertical-align: middle;
+}
+.filter-panel button {
+	padding: 2px 10px;
+	margin-right: 0;
+	font-family: inherit;
+	font-size: 0.88em;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #d5c8b4;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.filter-panel button:hover {
+	background-color: #e8dfd0;
+}
+.filter-panel input[type="checkbox"] {
+	width: 1em;
+	height: 1em;
+	margin: 0 4px 0 8px;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.filter-panel label {
+	display: inline-block;
+	padding: 1px 6px 1px 2px;
+	margin-right: 4px;
+	font-size: 0.95em;
+	color: #3a3128;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+.filter-panel label:hover {
+	background-color: #f3ece1;
+}
+.cr-select {
+	height: 1.95em;
+	margin: 0 10px 0 2px;
+	padding: 2px 8px;
+	font-family: inherit;
+	font-size: 0.95em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 3px;
+	vertical-align: middle;
+}
+
+hr.divider {
+	display: none;
+}
+
+/* 数据表格 */
+table.data-table {
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	background-color: #ffffff;
+	border: 1px solid #dfd4c3;
+	font-size: 1em;
+	text-align: center;
+}
+table.data-table tr.table-head td,
+table.data-table tr:first-child td {
+	padding: 11px 10px;
+	font-size: 1em;
+	font-weight: 700;
+	color: #3d3126;
+	background-color: #efe7da;
+	border-bottom: 2px solid #8b1a1a;
+	white-space: nowrap;
+}
+table.data-table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #efe9df;
+	vertical-align: middle;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+table.data-table td:first-child {
+	text-align: left;
+	padding-left: 14px;
+}
+table.data-table tr:nth-child(even) {
+	background-color: #fcfaf6;
+}
+table.data-table tr:hover td {
+	background-color: #f4ede1;
+}
+table.data-table tr.table-head:hover td,
+table.data-table tr:first-child:hover td {
+	background-color: #efe7da;
+}
+table.data-table a {
+	color: #8b1a1a;
+	text-decoration: none;
+	font-weight: 600;
+	margin-left: 0;
+}
+table.data-table a:hover {
+	text-decoration: underline;
+}
+
+/* 保留辅助类（高优先级确保旧版链接始终灰显删除线） */
+span {
+	display: block;
+}
+table.data-table a.legacy,
+.legacy {
+	color: #888888;
+	text-decoration: line-through;
+}
+p {
+	line-height: 150%;
+}
+sup {
+	line-height: 0;
+	margin-left: 0.2rem;
+}
+
+/* 主题配色与列宽：怪物（深红） */
+body.theme-monster h1 {
+	color: #8b1a1a;
+	border-left-color: #8b1a1a;
+}
+body.theme-monster table.data-table td:nth-child(2),
+body.theme-monster table.data-table td:nth-child(3),
+body.theme-monster table.data-table td:nth-child(4),
+body.theme-monster table.data-table td:nth-child(5),
+body.theme-monster table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：魔法物品（皇家蓝） */
+body.theme-item h1 {
+	color: #1d4ed8;
+	border-left-color: #1d4ed8;
+}
+body.theme-item .search-bar input#input:focus {
+	border-color: #1d4ed8;
+}
+body.theme-item .search-bar button.btn-primary {
+	background-color: #1d4ed8;
+	border-color: #1e40af;
+}
+body.theme-item .search-bar button.btn-primary:hover {
+	background-color: #2563eb;
+}
+body.theme-item table.data-table tr.table-head td,
+body.theme-item table.data-table tr:first-child td {
+	background-color: #eaeff8;
+	border-bottom-color: #1d4ed8;
+}
+body.theme-item table.data-table tr.table-head:hover td,
+body.theme-item table.data-table tr:first-child:hover td {
+	background-color: #eaeff8;
+}
+body.theme-item table.data-table a {
+	color: #1d4ed8;
+}
+body.theme-item table.data-table td:nth-child(2),
+body.theme-item table.data-table td:nth-child(3),
+body.theme-item table.data-table td:nth-child(5),
+body.theme-item table.data-table td:nth-child(7) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：法术（奥术紫） */
+body.theme-spell h1 {
+	color: #6d28d9;
+	border-left-color: #6d28d9;
+}
+body.theme-spell .search-bar input#input:focus {
+	border-color: #6d28d9;
+}
+body.theme-spell .search-bar button.btn-primary {
+	background-color: #6d28d9;
+	border-color: #5b21b6;
+}
+body.theme-spell .search-bar button.btn-primary:hover {
+	background-color: #7c3aed;
+}
+body.theme-spell table.data-table tr.table-head td,
+body.theme-spell table.data-table tr:first-child td {
+	background-color: #f1ecf9;
+	border-bottom-color: #6d28d9;
+}
+body.theme-spell table.data-table tr.table-head:hover td,
+body.theme-spell table.data-table tr:first-child:hover td {
+	background-color: #f1ecf9;
+}
+body.theme-spell table.data-table a {
+	color: #6d28d9;
+	font-style: italic;
+}
+body.theme-spell table.data-table td:nth-child(2),
+body.theme-spell table.data-table td:nth-child(3),
+body.theme-spell table.data-table td:nth-child(5),
+body.theme-spell table.data-table td:nth-child(6),
+body.theme-spell table.data-table td:nth-child(7),
+body.theme-spell table.data-table td:nth-child(8),
+body.theme-spell table.data-table td:nth-child(9),
+body.theme-spell table.data-table td:nth-child(10),
+body.theme-spell table.data-table td:nth-child(11) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：专长（森林绿） */
+body.theme-feat h1 {
+	color: #1f6f50;
+	border-left-color: #1f6f50;
+}
+body.theme-feat .search-bar input#input:focus {
+	border-color: #1f6f50;
+}
+body.theme-feat .search-bar button.btn-primary {
+	background-color: #1f6f50;
+	border-color: #17593f;
+}
+body.theme-feat .search-bar button.btn-primary:hover {
+	background-color: #288561;
+}
+body.theme-feat table.data-table tr.table-head td,
+body.theme-feat table.data-table tr:first-child td {
+	background-color: #e8f3ee;
+	border-bottom-color: #1f6f50;
+}
+body.theme-feat table.data-table tr.table-head:hover td,
+body.theme-feat table.data-table tr:first-child:hover td {
+	background-color: #e8f3ee;
+}
+body.theme-feat table.data-table a {
+	color: #1f6f50;
+}
+body.theme-feat table.data-table td:nth-child(2),
+body.theme-feat table.data-table td:nth-child(3),
+body.theme-feat table.data-table td:nth-child(5),
+body.theme-feat table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：背景（古铜棕） */
+body.theme-bg h1 {
+	color: #92400e;
+	border-left-color: #92400e;
+}
+body.theme-bg .search-bar input#input:focus {
+	border-color: #92400e;
+}
+body.theme-bg .search-bar button.btn-primary {
+	background-color: #92400e;
+	border-color: #78350f;
+}
+body.theme-bg .search-bar button.btn-primary:hover {
+	background-color: #b45309;
+}
+body.theme-bg table.data-table tr.table-head td,
+body.theme-bg table.data-table tr:first-child td {
+	background-color: #f5ede2;
+	border-bottom-color: #92400e;
+}
+body.theme-bg table.data-table tr.table-head:hover td,
+body.theme-bg table.data-table tr:first-child:hover td {
+	background-color: #f5ede2;
+}
+body.theme-bg table.data-table a {
+	color: #92400e;
+}
+body.theme-bg table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 确保旧版链接在各主题下均保持灰显删除线 */
+body.theme-monster table.data-table a.legacy,
+body.theme-item table.data-table a.legacy,
+body.theme-spell table.data-table a.legacy,
+body.theme-feat table.data-table a.legacy,
+body.theme-bg table.data-table a.legacy {
+	color: #888888;
+	text-decoration: line-through;
+}

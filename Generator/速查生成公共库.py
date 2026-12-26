@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import html
 from dataclasses import dataclass, field
+import os
 import re
 import unicodedata
 
@@ -121,6 +122,31 @@ def render_checkbox_options(values, name: str, id_prefix: str) -> str:
     return "\n".join(lines)
 
 
+_DEFAULT_TEMPLATE_DIR = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "空白页模板")
+)
+
+
+def _read_shared_asset(filename: str, template_dir: str | None = None) -> str:
+    """从模板目录读取公共样式或公共脚本，供大速查模板统一内联注入。"""
+    search_dirs: list[str] = []
+    if template_dir:
+        search_dirs.append(template_dir)
+    if _DEFAULT_TEMPLATE_DIR not in search_dirs:
+        search_dirs.append(_DEFAULT_TEMPLATE_DIR)
+
+    for directory in search_dirs:
+        asset_path = os.path.join(directory, filename)
+        if os.path.isfile(asset_path):
+            for encoding in ("utf-8", "gbk", "gb2312"):
+                try:
+                    with open(asset_path, mode="r", encoding=encoding) as f:
+                        return f.read()
+                except UnicodeDecodeError:
+                    continue
+    raise FileNotFoundError(f"找不到公共模板资源文件: {filename}")
+
+
 def render_big_template(
     tpl: str,
     *,
@@ -132,16 +158,26 @@ def render_big_template(
     rarity_options: list[tuple[str, str]] | None = None,
     category_values: list[str] | None = None,
     special_note: str = "",
+    template_dir: str | None = None,
 ) -> str:
-    """统一替换大速查模板中的标题、筛选项与内容占位符。
+    """统一替换大速查模板中的公共样式/脚本、标题、筛选项与内容占位符。
 
     special_note 是原样插入的 HTML 片段（不转义）；只有法术大表模板含该占位符。
     """
     # 来源去重但保序：同一来源（如官方物品表里 "费伦英雄"/"费伦冒险" 都映射到 "FR"）
     # 只生成一个勾选框，顺序沿用 source_tag 字典里第一次出现的顺序。
     unique_sources = list(dict.fromkeys(source_tags))
+    result = tpl
+    if "{{公共样式}}" in result:
+        result = result.replace(
+            "{{公共样式}}", _read_shared_asset("速查公共样式.css", template_dir).strip()
+        )
+    if "{{公共脚本}}" in result:
+        result = result.replace(
+            "{{公共脚本}}", _read_shared_asset("速查公共脚本.js", template_dir).strip()
+        )
     result = (
-        tpl.replace("{{页面标题}}", html.escape(page_title))
+        result.replace("{{页面标题}}", html.escape(page_title))
            .replace("{{页眉标题}}", html.escape(header_title))
            .replace("{{来源选项}}", render_checkbox_options(unique_sources, "book", "bk"))
            .replace("{{特殊说明}}", special_note)

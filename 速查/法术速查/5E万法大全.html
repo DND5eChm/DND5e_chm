@@ -1,202 +1,778 @@
 <!-- coding: gbk -->
+<!DOCTYPE html>
 <html>
 <head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>万法大全速查表</title>
 <meta content="text/html; charset=gb2312">
 <style>
-html,body { 
-	font-family: Arial, Helvetica, sans-serif;
+/* 速查页面统一样式 - 兼容 CHM (MSHTML/IE) 与现代浏览器 */
+* {
+	box-sizing: border-box;
 }
-a {
-	color: #704cd9;
-	text-decoration:none;
-	font-weight: bold;
-	font-style: italic;
-	margin-left: 20px;
+html {
+	background-color: #f4efe6;
 }
+body {
+	font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	line-height: 1.55;
+	color: #2c241d;
+	background-color: #f4efe6;
+	width: 100%;
+	margin: 0;
+	padding: 16px 24px 40px 24px;
+}
+
+/* 顶部标题区 */
+h1 {
+	font-size: 1.55em;
+	font-weight: 700;
+	margin: 0 0 14px 0;
+	padding: 12px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-left: 6px solid #8b1a1a;
+	border-radius: 6px;
+	letter-spacing: 0.3px;
+	color: #8b1a1a;
+}
+h1 font {
+	color: inherit;
+}
+
+/* 搜索工具栏 */
+.search-bar {
+	margin: 0 0 12px 0;
+	padding: 12px 16px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.search-bar input#input {
+	width: 340px;
+	max-width: 45%;
+	height: 2.35em;
+	padding: 4px 12px;
+	font-family: inherit;
+	font-size: 1em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 4px;
+	vertical-align: middle;
+	outline: none;
+}
+.search-bar input#input:focus {
+	background-color: #ffffff;
+	border-color: #8b1a1a;
+}
+.search-bar button {
+	height: 2.35em;
+	padding: 0 14px;
+	margin-left: 6px;
+	font-family: inherit;
+	font-size: 0.94em;
+	font-weight: 600;
+	color: #4a3f35;
+	background-color: #f3ede3;
+	border: 1px solid #d5c8b4;
+	border-radius: 4px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.search-bar button:hover {
+	background-color: #e8dfd0;
+}
+.search-bar button.btn-primary {
+	color: #ffffff;
+	background-color: #8b1a1a;
+	border-color: #751515;
+}
+.search-bar button.btn-primary:hover {
+	background-color: #a32626;
+}
+span.result-badge {
+	display: inline-block;
+	margin-left: 12px;
+	padding: 4px 12px;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #e2d7c5;
+	border-radius: 12px;
+	vertical-align: middle;
+}
+
+/* 筛选面板（三列对齐：标题列 | 全选按钮列 | 选项自动换行区） */
+.filter-panel {
+	display: block;
+	margin: 0 0 16px 0;
+	padding: 6px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.filter-grid {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+}
+.filter-row {
+	display: table-row;
+}
+.filter-label,
+.filter-all,
+.filter-opts {
+	display: table-cell;
+	padding: 7px 0;
+	border-bottom: 1px dashed #ebe3d5;
+	vertical-align: top;
+	line-height: 1.9;
+}
+.filter-row:last-child .filter-label,
+.filter-row:last-child .filter-all,
+.filter-row:last-child .filter-opts {
+	border-bottom: none;
+}
+.filter-label {
+	white-space: nowrap;
+	padding-right: 8px;
+	width: 1%;
+}
+.filter-all {
+	white-space: nowrap;
+	padding-right: 10px;
+	width: 1%;
+}
+.filter-opts {
+	width: 98%;
+}
+.filter-opts font {
+	color: #7a6b5b;
+	font-size: 0.85em;
+}
+.filter-panel b {
+	display: inline-block;
+	min-width: 5.2em;
+	font-size: 0.95em;
+	color: #4a3f35;
+	vertical-align: middle;
+}
+.filter-panel button {
+	padding: 2px 10px;
+	margin-right: 0;
+	font-family: inherit;
+	font-size: 0.88em;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #d5c8b4;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.filter-panel button:hover {
+	background-color: #e8dfd0;
+}
+.filter-panel input[type="checkbox"] {
+	width: 1em;
+	height: 1em;
+	margin: 0 4px 0 8px;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.filter-panel label {
+	display: inline-block;
+	padding: 1px 6px 1px 2px;
+	margin-right: 4px;
+	font-size: 0.95em;
+	color: #3a3128;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+.filter-panel label:hover {
+	background-color: #f3ece1;
+}
+.cr-select {
+	height: 1.95em;
+	margin: 0 10px 0 2px;
+	padding: 2px 8px;
+	font-family: inherit;
+	font-size: 0.95em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 3px;
+	vertical-align: middle;
+}
+
+hr.divider {
+	display: none;
+}
+
+/* 数据表格 */
+table.data-table {
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	background-color: #ffffff;
+	border: 1px solid #dfd4c3;
+	font-size: 1em;
+	text-align: center;
+}
+table.data-table tr.table-head td,
+table.data-table tr:first-child td {
+	padding: 11px 10px;
+	font-size: 1em;
+	font-weight: 700;
+	color: #3d3126;
+	background-color: #efe7da;
+	border-bottom: 2px solid #8b1a1a;
+	white-space: nowrap;
+}
+table.data-table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #efe9df;
+	vertical-align: middle;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+table.data-table td:first-child {
+	text-align: left;
+	padding-left: 14px;
+}
+table.data-table tr:nth-child(even) {
+	background-color: #fcfaf6;
+}
+table.data-table tr:hover td {
+	background-color: #f4ede1;
+}
+table.data-table tr.table-head:hover td,
+table.data-table tr:first-child:hover td {
+	background-color: #efe7da;
+}
+table.data-table a {
+	color: #8b1a1a;
+	text-decoration: none;
+	font-weight: 600;
+	margin-left: 0;
+}
+table.data-table a:hover {
+	text-decoration: underline;
+}
+
+/* 保留辅助类（高优先级确保旧版链接始终灰显删除线） */
 span {
 	display: block;
 }
+table.data-table a.legacy,
 .legacy {
-	color: #777777;
+	color: #888888;
 	text-decoration: line-through;
 }
 p {
 	line-height: 150%;
 }
-
 sup {
 	line-height: 0;
 	margin-left: 0.2rem;
 }
-#filterDiv {
-	display: block;
+
+/* 主题配色与列宽：怪物（深红） */
+body.theme-monster h1 {
+	color: #8b1a1a;
+	border-left-color: #8b1a1a;
+}
+body.theme-monster table.data-table td:nth-child(2),
+body.theme-monster table.data-table td:nth-child(3),
+body.theme-monster table.data-table td:nth-child(4),
+body.theme-monster table.data-table td:nth-child(5),
+body.theme-monster table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：魔法物品（皇家蓝） */
+body.theme-item h1 {
+	color: #1d4ed8;
+	border-left-color: #1d4ed8;
+}
+body.theme-item .search-bar input#input:focus {
+	border-color: #1d4ed8;
+}
+body.theme-item .search-bar button.btn-primary {
+	background-color: #1d4ed8;
+	border-color: #1e40af;
+}
+body.theme-item .search-bar button.btn-primary:hover {
+	background-color: #2563eb;
+}
+body.theme-item table.data-table tr.table-head td,
+body.theme-item table.data-table tr:first-child td {
+	background-color: #eaeff8;
+	border-bottom-color: #1d4ed8;
+}
+body.theme-item table.data-table tr.table-head:hover td,
+body.theme-item table.data-table tr:first-child:hover td {
+	background-color: #eaeff8;
+}
+body.theme-item table.data-table a {
+	color: #1d4ed8;
+}
+body.theme-item table.data-table td:nth-child(2),
+body.theme-item table.data-table td:nth-child(3),
+body.theme-item table.data-table td:nth-child(5),
+body.theme-item table.data-table td:nth-child(7) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：法术（奥术紫） */
+body.theme-spell h1 {
+	color: #6d28d9;
+	border-left-color: #6d28d9;
+}
+body.theme-spell .search-bar input#input:focus {
+	border-color: #6d28d9;
+}
+body.theme-spell .search-bar button.btn-primary {
+	background-color: #6d28d9;
+	border-color: #5b21b6;
+}
+body.theme-spell .search-bar button.btn-primary:hover {
+	background-color: #7c3aed;
+}
+body.theme-spell table.data-table tr.table-head td,
+body.theme-spell table.data-table tr:first-child td {
+	background-color: #f1ecf9;
+	border-bottom-color: #6d28d9;
+}
+body.theme-spell table.data-table tr.table-head:hover td,
+body.theme-spell table.data-table tr:first-child:hover td {
+	background-color: #f1ecf9;
+}
+body.theme-spell table.data-table a {
+	color: #6d28d9;
+	font-style: italic;
+}
+body.theme-spell table.data-table td:nth-child(2),
+body.theme-spell table.data-table td:nth-child(3),
+body.theme-spell table.data-table td:nth-child(5),
+body.theme-spell table.data-table td:nth-child(6),
+body.theme-spell table.data-table td:nth-child(7),
+body.theme-spell table.data-table td:nth-child(8),
+body.theme-spell table.data-table td:nth-child(9),
+body.theme-spell table.data-table td:nth-child(10),
+body.theme-spell table.data-table td:nth-child(11) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：专长（森林绿） */
+body.theme-feat h1 {
+	color: #1f6f50;
+	border-left-color: #1f6f50;
+}
+body.theme-feat .search-bar input#input:focus {
+	border-color: #1f6f50;
+}
+body.theme-feat .search-bar button.btn-primary {
+	background-color: #1f6f50;
+	border-color: #17593f;
+}
+body.theme-feat .search-bar button.btn-primary:hover {
+	background-color: #288561;
+}
+body.theme-feat table.data-table tr.table-head td,
+body.theme-feat table.data-table tr:first-child td {
+	background-color: #e8f3ee;
+	border-bottom-color: #1f6f50;
+}
+body.theme-feat table.data-table tr.table-head:hover td,
+body.theme-feat table.data-table tr:first-child:hover td {
+	background-color: #e8f3ee;
+}
+body.theme-feat table.data-table a {
+	color: #1f6f50;
+}
+body.theme-feat table.data-table td:nth-child(2),
+body.theme-feat table.data-table td:nth-child(3),
+body.theme-feat table.data-table td:nth-child(5),
+body.theme-feat table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：背景（古铜棕） */
+body.theme-bg h1 {
+	color: #92400e;
+	border-left-color: #92400e;
+}
+body.theme-bg .search-bar input#input:focus {
+	border-color: #92400e;
+}
+body.theme-bg .search-bar button.btn-primary {
+	background-color: #92400e;
+	border-color: #78350f;
+}
+body.theme-bg .search-bar button.btn-primary:hover {
+	background-color: #b45309;
+}
+body.theme-bg table.data-table tr.table-head td,
+body.theme-bg table.data-table tr:first-child td {
+	background-color: #f5ede2;
+	border-bottom-color: #92400e;
+}
+body.theme-bg table.data-table tr.table-head:hover td,
+body.theme-bg table.data-table tr:first-child:hover td {
+	background-color: #f5ede2;
+}
+body.theme-bg table.data-table a {
+	color: #92400e;
+}
+body.theme-bg table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 确保旧版链接在各主题下均保持灰显删除线 */
+body.theme-monster table.data-table a.legacy,
+body.theme-item table.data-table a.legacy,
+body.theme-spell table.data-table a.legacy,
+body.theme-feat table.data-table a.legacy,
+body.theme-bg table.data-table a.legacy {
+	color: #888888;
+	text-decoration: line-through;
 }
 </style>
-<script>
-function search() {
-    var keyword = document.getElementById("input").value.toLowerCase();
-	var cb_school = document.getElementsByName("school");
-	var cb_action = document.getElementsByName("action");
-	var cb_class = document.getElementsByName("class");
-	var cb_level = document.getElementsByName("level");
-	var cb_book = document.getElementsByName("book");
-	var cb_special = document.getElementsByName("special");
-	var choosen_school = [];
-	var choosen_action = [];
-	var choosen_class = [];
-	var choosen_level = [];
-	var choosen_book = [];
-	var choosen_special = [];
-	for (var i = 0; i < cb_school.length; i++) {
-		if (cb_school[i].checked) {
-			choosen_school.push(cb_school[i].value)
-		}
+<script type="text/javascript">
+/* 速查公共检索引擎 - ES5 兼容 (CHM MSHTML & 现代浏览器) */
+(function (win, doc) {
+	var CR_VALUES = [
+		"0", "1/8", "1/4", "1/2", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+		"10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21",
+		"22", "23", "24", "25", "26", "27", "28", "29", "30"
+	];
+	var CR_MAP = {};
+	for (var c = 0; c < CR_VALUES.length; c++) {
+		CR_MAP[CR_VALUES[c]] = c;
 	}
-	for (var i = 0; i < cb_action.length; i++) {
-		if (cb_action[i].checked) {
-			choosen_action.push(cb_action[i].value)
-		}
+
+	function trimStr(s) {
+		return (s || "").replace(/^\s+|\s+$/g, "");
 	}
-	for (var i = 0; i < cb_class.length; i++) {
-		if (cb_class[i].checked) {
-			choosen_class.push(cb_class[i].value)
-		}
-	}
-	for (var i = 0; i < cb_level.length; i++) {
-		if (cb_level[i].checked) {
-			choosen_level.push(cb_level[i].value)
-		}
-	}
-	for (var i = 0; i < cb_book.length; i++) {
-		if (cb_book[i].checked) {
-			choosen_book.push(cb_book[i].value)
-		}
-	}
-	for (var i = 0; i < cb_special.length; i++) {
-		if (cb_special[i].checked) {
-			choosen_special.push(cb_special[i].value)
-		}
-	}
-    var elements = document.getElementsByTagName("tr");
-	for (var i = 1; i < elements.length; i++) {
-		var has_word = false;
-		if (keyword != '') {
-			var content = elements[i].getAttribute("spell");
-			if (content.toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
-				has_word = true
-			}
+
+	win.toggleVisibility = function () {
+		var div = doc.getElementById("filterDiv");
+		var btn = doc.getElementById("toggleBtn");
+		if (!div || !btn) return;
+		var isHidden = (div.style.display === "none") ||
+			(div.currentStyle && div.currentStyle.display === "none") ||
+			(div.offsetHeight === 0);
+		if (isHidden) {
+			div.style.display = "block";
+			btn.innerText = "隐藏筛选";
 		} else {
-			has_word = true
+			div.style.display = "none";
+			btn.innerText = "显示筛选";
 		}
-		var tags = elements[i].getAttribute("tags");
-		if (tags != null) {
-			var has_school = false;
-			for (var j = 0; j < choosen_school.length && !has_school; j++) {
-				if (tags.indexOf(choosen_school[j]) != -1) {
-					has_school = true;
-				}
-			}
-			var has_action = false;
-			for (var j = 0; j < choosen_action.length && !has_action; j++) {
-				if (tags.indexOf(choosen_action[j]) != -1) {
-					has_action = true;
-				}
-			}
-			var has_class = false;
-			for (var j = 0; j < choosen_class.length && !has_class; j++) {
-				if (tags.indexOf(choosen_class[j]) != -1) {
-					has_class = true;
-				}
-			}
-			var has_level = false;
-			for (var j = 0; j < choosen_level.length && !has_level; j++) {
-				if (tags.indexOf(choosen_level[j]) != -1) {
-					has_level = true;
-				}
-			}
-			var has_book = false;
-			for (var j = 0; j < choosen_book.length && !has_book; j++) {
-				if (tags.indexOf(choosen_book[j]) != -1) {
-					has_book = true;
-				}
-			}
-			var has_special = true;
-			for (var j = 0; j < choosen_special.length && has_special; j++) {
-				if (tags.indexOf(choosen_special[j]) == -1) {
-					has_special = false;
-				}
-			}
-			if (has_word && has_school && has_action && has_class && has_level && has_book && has_special) {
-				elements[i].style.display = "";
-			} else {
-				elements[i].style.display = "none";
-			}
-		}
+	};
+
+	var currentFontPx = 18;
+	function applyFontSize(px) {
+		if (px < 14) px = 14;
+		if (px > 30) px = 30;
+		currentFontPx = px;
+		if (doc.body) doc.body.style.fontSize = px + "px";
+		try {
+			if (win.localStorage) win.localStorage.setItem("sucha_font_px", String(px));
+		} catch (e) {}
 	}
-}
-function select_all(type_name){
-	var cb = document.getElementsByName(type_name);
-	var all_selected = true;
-	for (var i = 0; i < cb.length && all_selected; i++) {
-		if (all_selected && !(cb[i].checked)) {
-			all_selected = false;
+	win.changeFontSize = function (delta) {
+		applyFontSize(currentFontPx + delta);
+	};
+	try {
+		if (win.localStorage) {
+			var savedPx = parseInt(win.localStorage.getItem("sucha_font_px"), 10);
+			if (savedPx >= 14 && savedPx <= 30) currentFontPx = savedPx;
 		}
-	}
-	if (all_selected) {
-		for (var i = 0; i < cb.length; i++) {
-			cb[i].checked = false;
+	} catch (e) {}
+
+	win.createTableSearcher = function (cfg) {
+		applyFontSize(currentFontPx);
+		var table = doc.getElementById(cfg.tableId) || doc.getElementsByTagName("table")[0];
+		if (!table) return;
+		var rows = table.getElementsByTagName("tr");
+		var items = [];
+		var i, j, row, tagsAttr, tagArr, tagMap, crIdx;
+
+		for (i = 1; i < rows.length; i++) {
+			row = rows[i];
+			tagsAttr = row.getAttribute("tags");
+			if (tagsAttr === null) continue;
+
+			tagArr = trimStr(tagsAttr).split(/[\s\/、]+/);
+			tagMap = {};
+			crIdx = -1;
+			for (j = 0; j < tagArr.length; j++) {
+				if (!tagArr[j]) continue;
+				tagMap[tagArr[j]] = true;
+				if (cfg.hasCR && CR_MAP.hasOwnProperty(tagArr[j])) {
+					crIdx = CR_MAP[tagArr[j]];
+				}
+			}
+
+			items.push({
+				el: row,
+				nameLower: (row.getAttribute(cfg.nameAttr) || "").toLowerCase(),
+				tagMap: tagMap,
+				crIdx: crIdx,
+				visible: true
+			});
 		}
-	} else {
-		for (var i = 0; i < cb.length; i++) {
-			cb[i].checked = true;
+
+		function getGroupState(name) {
+			var cbs = doc.getElementsByName(name);
+			var res = [];
+			for (var k = 0; k < cbs.length; k++) {
+				if (cbs[k].checked) res.push(trimStr(cbs[k].value));
+			}
+			return { selected: res, total: cbs.length };
 		}
-	}
-}
-function toggleVisibility() {
-			var div = document.getElementById("filterDiv");
-			var btn = document.getElementById("toggleBtn");
-			var isHidden = (div.style.display === "none") || 
-                  (div.currentStyle && div.currentStyle.display === "none") || // IE专属方法
-                  (div.offsetHeight === 0); // 通过实际渲染高度判断
-			if (isHidden) {
-				div.style.display = "block";
-				btn.innerText = "隐藏筛选";
-			} else {
-				div.style.display = "none";
-				btn.innerText = "显示筛选";
+
+		function getChecked(name) {
+			return getGroupState(name).selected;
+		}
+
+		function matchAny(tagMap, selected) {
+			for (var k = 0; k < selected.length; k++) {
+				if (tagMap[selected[k]]) return true;
+			}
+			return false;
+		}
+
+		function matchAll(tagMap, selected) {
+			for (var k = 0; k < selected.length; k++) {
+				if (!tagMap[selected[k]]) return false;
+			}
+			return true;
+		}
+
+		function runSearch() {
+			var inputEl = doc.getElementById("input");
+			var kw = trimStr(inputEl ? inputEl.value : "").toLowerCase();
+			var anyGroups = cfg.anyGroups || [];
+			var allGroups = cfg.allGroups || [];
+
+			var anySelected = [];
+			var emptyGroup = false;
+			var g, st;
+			for (g = 0; g < anyGroups.length; g++) {
+				st = getGroupState(anyGroups[g]);
+				if (st.total > 0 && st.selected.length === 0) {
+					emptyGroup = true;
+					break;
+				}
+				// 某组全选时跳过该组限制，避免少数缺字段数据（如 2014 无属性背景）被误隐藏
+				if (st.selected.length < st.total) {
+					anySelected.push(st.selected);
+				}
+			}
+
+			var allSelected = [];
+			for (g = 0; g < allGroups.length; g++) {
+				allSelected.push(getChecked(allGroups[g]));
+			}
+
+			var minCR = 0, maxCR = 33;
+			if (cfg.hasCR) {
+				var minSel = doc.getElementById("crMinSelect");
+				var maxSel = doc.getElementById("crMaxSelect");
+				if (minSel && maxSel) {
+					minCR = parseInt(minSel.value, 10);
+					maxCR = parseInt(maxSel.value, 10);
+				}
+			}
+
+			var matchCount = 0;
+			var changes = [];
+
+			for (i = 0; i < items.length; i++) {
+				var it = items[i];
+				var ok = !emptyGroup;
+				if (ok && kw !== "" && it.nameLower.indexOf(kw) === -1) ok = false;
+				if (ok && cfg.hasCR && (it.crIdx < minCR || it.crIdx > maxCR)) ok = false;
+
+				if (ok) {
+					for (g = 0; g < anySelected.length; g++) {
+						if (!matchAny(it.tagMap, anySelected[g])) {
+							ok = false;
+							break;
+						}
+					}
+				}
+				if (ok) {
+					for (g = 0; g < allSelected.length; g++) {
+						if (allSelected[g].length && !matchAll(it.tagMap, allSelected[g])) {
+							ok = false;
+							break;
+						}
+					}
+				}
+
+				if (ok) matchCount++;
+				if (ok !== it.visible) {
+					it.visible = ok;
+					changes.push(it);
+				}
+			}
+
+			var batch = changes.length > 20;
+			if (batch) table.style.display = "none";
+			for (i = 0; i < changes.length; i++) {
+				changes[i].el.style.display = changes[i].visible ? "" : "none";
+			}
+			if (batch) table.style.display = "";
+
+			var counter = doc.getElementById("resultCount");
+			if (counter) {
+				counter.innerText = "匹配 " + matchCount + " / " + items.length + " 条" +
+					(emptyGroup ? "（提示：存在未勾选任何项的筛选组）" : "");
 			}
 		}
+
+		win.search = runSearch;
+
+		win.select_all = function (typeName) {
+			var cb = doc.getElementsByName(typeName);
+			var allSelected = true;
+			for (var k = 0; k < cb.length; k++) {
+				if (!cb[k].checked) {
+					allSelected = false;
+					break;
+				}
+			}
+			for (k = 0; k < cb.length; k++) {
+				cb[k].checked = !allSelected;
+			}
+			runSearch();
+		};
+
+		win.updateCRValues = function () {
+			var minSelect = doc.getElementById("crMinSelect");
+			var maxSelect = doc.getElementById("crMaxSelect");
+			if (!minSelect || !maxSelect) return;
+			var minIndex = parseInt(minSelect.value, 10);
+			var maxIndex = parseInt(maxSelect.value, 10);
+			if (minIndex > maxIndex) {
+				if (minSelect === doc.activeElement) {
+					maxSelect.value = minIndex;
+				} else {
+					minSelect.value = maxIndex;
+				}
+			}
+			runSearch();
+		};
+
+		win.resetFilters = function () {
+			var inputEl = doc.getElementById("input");
+			if (inputEl) inputEl.value = "";
+			var anyGroups = cfg.anyGroups || [];
+			var allGroups = cfg.allGroups || [];
+			var g, k, cbs;
+			for (g = 0; g < anyGroups.length; g++) {
+				cbs = doc.getElementsByName(anyGroups[g]);
+				for (k = 0; k < cbs.length; k++) cbs[k].checked = true;
+			}
+			for (g = 0; g < allGroups.length; g++) {
+				cbs = doc.getElementsByName(allGroups[g]);
+				for (k = 0; k < cbs.length; k++) cbs[k].checked = false;
+			}
+			if (cfg.hasCR) {
+				var minSel = doc.getElementById("crMinSelect");
+				var maxSel = doc.getElementById("crMaxSelect");
+				if (minSel) minSel.value = "0";
+				if (maxSel) maxSel.value = "33";
+			}
+			runSearch();
+		};
+
+		var inputEl = doc.getElementById("input");
+		var timer = null;
+		if (inputEl) {
+			inputEl.onkeydown = function (e) {
+				e = e || win.event;
+				if (e.keyCode === 13) {
+					if (timer) clearTimeout(timer);
+					runSearch();
+					return false;
+				}
+			};
+			inputEl.onkeyup = function () {
+				if (timer) clearTimeout(timer);
+				timer = setTimeout(runSearch, 180);
+			};
+		}
+
+		var filterDiv = doc.getElementById("filterDiv");
+		if (filterDiv) {
+			var allInputs = filterDiv.getElementsByTagName("input");
+			for (i = 0; i < allInputs.length; i++) {
+				if (allInputs[i].type === "checkbox") {
+					allInputs[i].onclick = runSearch;
+				}
+			}
+		}
+
+		runSearch();
+	};
+})(window, document);
 </script>
 </head>
-<body>
-<h1><FONT color=#704cd9>Elminster&#x27;s All-Around Spell Book</FONT></h1>
-<div style="MARGIN: 20px">
-<input id="input" name="q" placeholder="搜索..." ><button onclick="search()">搜索</button><button style="MARGIN-LEFT: 5px" onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button></div>
-<div id="filterDiv" style="MARGIN-LEFT: 20px">
-<b>特殊：</b>
-<input type="checkbox" id="sp0" name="special" value="专注"><label for="sp0">专注</label>
+
+<body class="theme-spell">
+<h1>Elminster&#x27;s All-Around Spell Book</h1>
+<div class="search-bar">
+<input id="input" name="q" placeholder="搜索..."><button class="btn-primary" onclick="search()">搜索</button><button onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button><button onclick="resetFilters()">重置</button><button onclick="changeFontSize(-2)" title="缩小字号">A-</button><button onclick="changeFontSize(2)" title="放大字号">A+</button><span id="resultCount" class="result-badge"></span>
+</div>
+
+<div id="filterDiv" class="filter-panel">
+<div class="filter-grid">
+<div class="filter-row">
+<div class="filter-label"><b>特殊：</b></div>
+<div class="filter-all"></div>
+<div class="filter-opts"><input type="checkbox" id="sp0" name="special" value="专注"><label for="sp0">专注</label>
 <input type="checkbox" id="sp1" name="special" value="仪式"><label for="sp1">仪式</label>
 <input type="checkbox" id="sp2" name="special" value="言语"><label for="sp2">言语成分</label>
 <input type="checkbox" id="sp3" name="special" value="姿势"><label for="sp3">姿势成分</label>
 <input type="checkbox" id="sp4" name="special" value="材料"><label for="sp4">材料成分</label>
-<input type="checkbox" id="sp5" name="special" value="价耗"><label for="sp5">有价值/会消耗的材料成分</label>
-<br><b>凡骨：</b>
-<input type="checkbox" id="sp0" name="special" value="非专"><label for="sp0">无专注</label>
-<input type="checkbox" id="sp1" name="special" value="非仪"><label for="sp1">非仪式</label>
-<input type="checkbox" id="sp2" name="special" value="非言"><label for="sp2">无言语</label>
-<input type="checkbox" id="sp3" name="special" value="非姿"><label for="sp3">无姿势</label>
-<input type="checkbox" id="sp4" name="special" value="非材"><label for="sp4">无材料</label>
-<input type="checkbox" id="sp5" name="special" value="无价"><label for="sp5">无价值/不消耗的材料成分</label>
-<br><b>时间：</b>
-<button onclick="select_all('action')">全选</button>
-<input type="checkbox" id="ac0" name="action" value="动作" checked><label for="ac0">动作</label>
+<input type="checkbox" id="sp5" name="special" value="价耗"><label for="sp5">有价值/会消耗的材料成分</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>凡骨：</b></div>
+<div class="filter-all"></div>
+<div class="filter-opts"><input type="checkbox" id="sp6" name="special" value="非专"><label for="sp6">无专注</label>
+<input type="checkbox" id="sp7" name="special" value="非仪"><label for="sp7">非仪式</label>
+<input type="checkbox" id="sp8" name="special" value="非言"><label for="sp8">无言语</label>
+<input type="checkbox" id="sp9" name="special" value="非姿"><label for="sp9">无姿势</label>
+<input type="checkbox" id="sp10" name="special" value="非材"><label for="sp10">无材料</label>
+<input type="checkbox" id="sp11" name="special" value="无价"><label for="sp11">无价值/不消耗的材料成分</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>时间：</b></div>
+<div class="filter-all"><button onclick="select_all('action')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="ac0" name="action" value="动作" checked><label for="ac0">动作</label>
 <input type="checkbox" id="ac1" name="action" value="附赠" checked><label for="ac1">附赠</label>
 <input type="checkbox" id="ac2" name="action" value="反应" checked><label for="ac2">反应</label>
-<input type="checkbox" id="ac3" name="action" value="其他" checked><label for="ac3">其他</label>
-<br><b>环阶：</b>
-<button onclick="select_all('level')">全选</button>
-<input type="checkbox" id="le0" name="level" value="戏法" checked><label for="le0">零</label>
+<input type="checkbox" id="ac3" name="action" value="其他" checked><label for="ac3">其他</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>环阶：</b></div>
+<div class="filter-all"><button onclick="select_all('level')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="le0" name="level" value="戏法" checked><label for="le0">零</label>
 <input type="checkbox" id="le1" name="level" value="一环" checked><label for="le1">一</label>
 <input type="checkbox" id="le2" name="level" value="二环" checked><label for="le2">二</label>
 <input type="checkbox" id="le3" name="level" value="三环" checked><label for="le3">三</label>
@@ -205,20 +781,24 @@ function toggleVisibility() {
 <input type="checkbox" id="le6" name="level" value="六环" checked><label for="le6">六</label>
 <input type="checkbox" id="le7" name="level" value="七环" checked><label for="le7">七</label>
 <input type="checkbox" id="le8" name="level" value="八环" checked><label for="le8">八</label>
-<input type="checkbox" id="le9" name="level" value="九环" checked><label for="le9">九</label>
-<br><b>学派：</b>
-<button onclick="select_all('school')">全选</button>
-<input type="checkbox" id="sc1" name="school" value="防护" checked><label for="sc1">防护</label>
+<input type="checkbox" id="le9" name="level" value="九环" checked><label for="le9">九</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>学派：</b></div>
+<div class="filter-all"><button onclick="select_all('school')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="sc1" name="school" value="防护" checked><label for="sc1">防护</label>
 <input type="checkbox" id="sc2" name="school" value="咒法" checked><label for="sc2">咒法</label>
 <input type="checkbox" id="sc3" name="school" value="预言" checked><label for="sc3">预言</label>
 <input type="checkbox" id="sc4" name="school" value="惑控" checked><label for="sc4">惑控</label>
 <input type="checkbox" id="sc5" name="school" value="塑能" checked><label for="sc5">塑能</label>
 <input type="checkbox" id="sc6" name="school" value="幻术" checked><label for="sc6">幻术</label>
 <input type="checkbox" id="sc7" name="school" value="死灵" checked><label for="sc7">死灵</label>
-<input type="checkbox" id="sc8" name="school" value="变化" checked><label for="sc8">变化</label>
-<br><b>职业：</b>
-<button onclick="select_all('class')">全选</button>
-<input type="checkbox" id="cl1" name="class" value="吟游诗人" checked><label for="cl1">吟游诗人</label>
+<input type="checkbox" id="sc8" name="school" value="变化" checked><label for="sc8">变化</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>职业：</b></div>
+<div class="filter-all"><button onclick="select_all('class')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="cl1" name="class" value="吟游诗人" checked><label for="cl1">吟游诗人</label>
 <input type="checkbox" id="cl2" name="class" value="牧师" checked><label for="cl2">牧师</label>
 <input type="checkbox" id="cl3" name="class" value="德鲁伊" checked><label for="cl3">德鲁伊</label>
 <input type="checkbox" id="cl4" name="class" value="圣武士" checked><label for="cl4">圣武士</label>
@@ -227,10 +807,12 @@ function toggleVisibility() {
 <input type="checkbox" id="cl7" name="class" value="法师" checked><label for="cl7">法师</label>
 <input type="checkbox" id="cl8" name="class" value="魔契师" checked><label for="cl8">魔契师</label>
 <input type="checkbox" id="cl9" name="class" value="奇械师" checked><label for="cl9">奇械师</label>
-<input type="checkbox" id="cl10" name="class" value="特殊" checked><label for="cl10">特殊</label>
-<BR><b>来源：</b>
-<button onclick="select_all('book')">全选</button>
-<input type="checkbox" id="bk1" name="book" value="PHB24" checked><label for="bk1">PHB24</label>
+<input type="checkbox" id="cl10" name="class" value="特殊" checked><label for="cl10">特殊</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>来源：</b></div>
+<div class="filter-all"><button onclick="select_all('book')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="bk1" name="book" value="PHB24" checked><label for="bk1">PHB24</label>
 <input type="checkbox" id="bk2" name="book" value="PHB14" checked><label for="bk2">PHB14</label>
 <input type="checkbox" id="bk3" name="book" value="XGE" checked><label for="bk3">XGE</label>
 <input type="checkbox" id="bk4" name="book" value="TCE" checked><label for="bk4">TCE</label>
@@ -247,12 +829,27 @@ function toggleVisibility() {
 <input type="checkbox" id="bk15" name="book" value="EFA" checked><label for="bk15">EFA</label>
 <input type="checkbox" id="bk16" name="book" value="WOW" checked><label for="bk16">WOW</label>
 <input type="checkbox" id="bk17" name="book" value="夸力许" checked><label for="bk17">夸力许</label>
-<input type="checkbox" id="bk18" name="book" value="冰风谷" checked><label for="bk18">冰风谷</label>
-<BR><FONT color=#808080 size=2>（职业筛选中的特殊包括荒州秘迹学法术、魔兽子职专属法术等难以归类于某一特定主职的法术）</FONT>
+<input type="checkbox" id="bk18" name="book" value="冰风谷" checked><label for="bk18">冰风谷</label><BR><FONT color=#808080 size=2>（职业筛选中的特殊包括荒州秘迹学法术、魔兽子职专属法术等难以归类于某一特定主职的法术）</FONT></div>
 </div>
-<HR style="HEIGHT: 2px; COLOR: #b79c61">
-<table style="TEXT-ALIGN: center;BORDER-COLLAPSE: collapse" cellSpacing=0 cellPadding=2 border=0>
-<tr><td><b>法术名</b></td><td width=60><b>环阶</b></td><td width=60><b>学派</b></td><td><b>职业</b></td><td width=60><b>时间</b></td><td width=40><b>言语</b></td><td width=40><b>姿势</b></td><td width=40><b>材料</b></td><td width=40><b>仪式</b></td><td width=40><b>专注</b></td><td width=120><b>来源</b></td></tr>
+</div>
+</div>
+
+<hr class="divider">
+
+<table id="spellTable" class="data-table">
+<tr class="table-head">
+<td>法术名</td>
+<td>环阶</td>
+<td>学派</td>
+<td>职业</td>
+<td>时间</td>
+<td>言语</td>
+<td>姿势</td>
+<td>材料</td>
+<td>仪式</td>
+<td>专注</td>
+<td>来源</td>
+</tr>
 <TR tags="死灵 动作 术士 法师 八环 XGE 言语 姿势 材料 无价 非仪 非专" spell="亚比达奇凋死术Abi-Dalzim's Horrid Wilting">
 <TD><a href="珊娜萨的万事指南/法术/法术详述/八环.html#Abi-Dalzim's_Horrid_Wilting">亚比达奇凋死术Abi-Dalzim's Horrid Wilting</a></TD>
 <TD>八环</TD>
@@ -13592,5 +14189,9 @@ function toggleVisibility() {
 <TD>PHB14</TD>
 </TR>
 </table>
+
+<script type="text/javascript">
+createTableSearcher({ tableId: "spellTable", nameAttr: "spell", anyGroups: ["school", "action", "class", "level", "book"], allGroups: ["special"], hasCR: false });
+</script>
 </body>
 </html>
