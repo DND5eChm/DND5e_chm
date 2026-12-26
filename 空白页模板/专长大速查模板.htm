@@ -1,0 +1,84 @@
+<!-- coding: gbk -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{页面标题}}</title>
+<meta content="text/html; charset=gb2312">
+<style>
+{{公共样式}}
+</style>
+<script type="text/javascript">
+{{公共脚本}}
+</script>
+</head>
+
+<body class="theme-feat">
+<h1>{{页眉标题}}</h1>
+<div class="search-bar">
+<input id="input" name="q" placeholder="搜索..."><button class="btn-primary" onclick="search()">搜索</button><button onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button><button onclick="resetFilters()">重置</button><button onclick="changeFontSize(-2)" title="缩小字号">A-</button><button onclick="changeFontSize(2)" title="放大字号">A+</button><span id="resultCount" class="result-badge"></span>
+</div>
+
+<div id="filterDiv" class="filter-panel">
+<div class="filter-grid">
+<div class="filter-row">
+<div class="filter-label"><b>分类：</b></div>
+<div class="filter-all"><button onclick="select_all('category')">全选</button></div>
+<div class="filter-opts">{{类别选项}}</div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>属性提升：</b></div>
+<div class="filter-all"><button onclick="select_all('ability')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="ab1" name="ability" value="力量" checked><label for="ab1">力量</label>
+<input type="checkbox" id="ab2" name="ability" value="敏捷" checked><label for="ab2">敏捷</label>
+<input type="checkbox" id="ab3" name="ability" value="体质" checked><label for="ab3">体质</label>
+<input type="checkbox" id="ab4" name="ability" value="智力" checked><label for="ab4">智力</label>
+<input type="checkbox" id="ab5" name="ability" value="感知" checked><label for="ab5">感知</label>
+<input type="checkbox" id="ab6" name="ability" value="魅力" checked><label for="ab6">魅力</label>
+<input type="checkbox" id="ab7" name="ability" value="任意属" checked><label for="ab7">任意</label>
+<input type="checkbox" id="ab8" name="ability" value="无属" checked><label for="ab8">无</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>先决条件：</b></div>
+<div class="filter-all"><button onclick="select_all('prereq')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="pr1" name="prereq" value="无先决" checked><label for="pr1">无</label>
+<input type="checkbox" id="pr2" name="prereq" value="等级4+" checked><label for="pr2">等级4+</label>
+<input type="checkbox" id="pr3" name="prereq" value="等级19+" checked><label for="pr3">等级19+</label>
+<input type="checkbox" id="pr4" name="prereq" value="属性要求" checked><label for="pr4">属性要求</label>
+<input type="checkbox" id="pr5" name="prereq" value="施法要求" checked><label for="pr5">施法特性</label>
+<input type="checkbox" id="pr6" name="prereq" value="战斗风格先决" checked><label for="pr6">战斗风格</label>
+<input type="checkbox" id="pr7" name="prereq" value="其他先决" checked><label for="pr7">战役/前置/其他</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>可复选：</b></div>
+<div class="filter-all"><button onclick="select_all('repeatable')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="rp1" name="repeatable" value="可复选" checked><label for="rp1">是</label>
+<input type="checkbox" id="rp2" name="repeatable" value="单选" checked><label for="rp2">否</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>来源：</b></div>
+<div class="filter-all"><button onclick="select_all('book')">全选</button></div>
+<div class="filter-opts">{{来源选项}}</div>
+</div>
+</div>
+</div>
+
+<hr class="divider">
+
+<table id="featTable" class="data-table">
+<tr class="table-head">
+<td>专长名</td>
+<td>分类</td>
+<td>属性值提升</td>
+<td>先决条件</td>
+<td>复选</td>
+<td>来源</td>
+</tr>
+{{内容}}
+</table>
+
+<script type="text/javascript">
+createTableSearcher({ tableId: "featTable", nameAttr: "feat", anyGroups: ["category", "ability", "prereq", "repeatable", "book"], hasCR: false });
+</script>
+</body>
+</html>

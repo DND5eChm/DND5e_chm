@@ -1,0 +1,3389 @@
+<!-- coding: gbk -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>5E专长速查表</title>
+<meta content="text/html; charset=gb2312">
+<style>
+/* 速查页面统一样式 - 兼容 CHM (MSHTML/IE) 与现代浏览器 */
+* {
+	box-sizing: border-box;
+}
+html {
+	background-color: #f4efe6;
+}
+body {
+	font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	line-height: 1.55;
+	color: #2c241d;
+	background-color: #f4efe6;
+	width: 100%;
+	margin: 0;
+	padding: 16px 24px 40px 24px;
+}
+
+/* 顶部标题区 */
+h1 {
+	font-size: 1.55em;
+	font-weight: 700;
+	margin: 0 0 14px 0;
+	padding: 12px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-left: 6px solid #8b1a1a;
+	border-radius: 6px;
+	letter-spacing: 0.3px;
+	color: #8b1a1a;
+}
+h1 font {
+	color: inherit;
+}
+
+/* 搜索工具栏 */
+.search-bar {
+	margin: 0 0 12px 0;
+	padding: 12px 16px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.search-bar input#input {
+	width: 340px;
+	max-width: 45%;
+	height: 2.35em;
+	padding: 4px 12px;
+	font-family: inherit;
+	font-size: 1em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 4px;
+	vertical-align: middle;
+	outline: none;
+}
+.search-bar input#input:focus {
+	background-color: #ffffff;
+	border-color: #8b1a1a;
+}
+.search-bar button {
+	height: 2.35em;
+	padding: 0 14px;
+	margin-left: 6px;
+	font-family: inherit;
+	font-size: 0.94em;
+	font-weight: 600;
+	color: #4a3f35;
+	background-color: #f3ede3;
+	border: 1px solid #d5c8b4;
+	border-radius: 4px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.search-bar button:hover {
+	background-color: #e8dfd0;
+}
+.search-bar button.btn-primary {
+	color: #ffffff;
+	background-color: #8b1a1a;
+	border-color: #751515;
+}
+.search-bar button.btn-primary:hover {
+	background-color: #a32626;
+}
+span.result-badge {
+	display: inline-block;
+	margin-left: 12px;
+	padding: 4px 12px;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #e2d7c5;
+	border-radius: 12px;
+	vertical-align: middle;
+}
+
+/* 筛选面板（三列对齐：标题列 | 全选按钮列 | 选项自动换行区） */
+.filter-panel {
+	display: block;
+	margin: 0 0 16px 0;
+	padding: 6px 18px;
+	background-color: #ffffff;
+	border: 1px solid #e2d7c5;
+	border-radius: 6px;
+}
+.filter-grid {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+}
+.filter-row {
+	display: table-row;
+}
+.filter-label,
+.filter-all,
+.filter-opts {
+	display: table-cell;
+	padding: 7px 0;
+	border-bottom: 1px dashed #ebe3d5;
+	vertical-align: top;
+	line-height: 1.9;
+}
+.filter-row:last-child .filter-label,
+.filter-row:last-child .filter-all,
+.filter-row:last-child .filter-opts {
+	border-bottom: none;
+}
+.filter-label {
+	white-space: nowrap;
+	padding-right: 8px;
+	width: 1%;
+}
+.filter-all {
+	white-space: nowrap;
+	padding-right: 10px;
+	width: 1%;
+}
+.filter-opts {
+	width: 98%;
+}
+.filter-opts font {
+	color: #7a6b5b;
+	font-size: 0.85em;
+}
+.filter-panel b {
+	display: inline-block;
+	min-width: 5.2em;
+	font-size: 0.95em;
+	color: #4a3f35;
+	vertical-align: middle;
+}
+.filter-panel button {
+	padding: 2px 10px;
+	margin-right: 0;
+	font-family: inherit;
+	font-size: 0.88em;
+	color: #5c4d3c;
+	background-color: #f5efe6;
+	border: 1px solid #d5c8b4;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.filter-panel button:hover {
+	background-color: #e8dfd0;
+}
+.filter-panel input[type="checkbox"] {
+	width: 1em;
+	height: 1em;
+	margin: 0 4px 0 8px;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.filter-panel label {
+	display: inline-block;
+	padding: 1px 6px 1px 2px;
+	margin-right: 4px;
+	font-size: 0.95em;
+	color: #3a3128;
+	border-radius: 3px;
+	cursor: pointer;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+.filter-panel label:hover {
+	background-color: #f3ece1;
+}
+.cr-select {
+	height: 1.95em;
+	margin: 0 10px 0 2px;
+	padding: 2px 8px;
+	font-family: inherit;
+	font-size: 0.95em;
+	color: #2c241d;
+	background-color: #fdfbf7;
+	border: 1px solid #cbbba3;
+	border-radius: 3px;
+	vertical-align: middle;
+}
+
+hr.divider {
+	display: none;
+}
+
+/* 数据表格 */
+table.data-table {
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	background-color: #ffffff;
+	border: 1px solid #dfd4c3;
+	font-size: 1em;
+	text-align: center;
+}
+table.data-table tr.table-head td,
+table.data-table tr:first-child td {
+	padding: 11px 10px;
+	font-size: 1em;
+	font-weight: 700;
+	color: #3d3126;
+	background-color: #efe7da;
+	border-bottom: 2px solid #8b1a1a;
+	white-space: nowrap;
+}
+table.data-table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #efe9df;
+	vertical-align: middle;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+table.data-table td:first-child {
+	text-align: left;
+	padding-left: 14px;
+}
+table.data-table tr:nth-child(even) {
+	background-color: #fcfaf6;
+}
+table.data-table tr:hover td {
+	background-color: #f4ede1;
+}
+table.data-table tr.table-head:hover td,
+table.data-table tr:first-child:hover td {
+	background-color: #efe7da;
+}
+table.data-table a {
+	color: #8b1a1a;
+	text-decoration: none;
+	font-weight: 600;
+	margin-left: 0;
+}
+table.data-table a:hover {
+	text-decoration: underline;
+}
+
+/* 保留辅助类（高优先级确保旧版链接始终灰显删除线） */
+span {
+	display: block;
+}
+table.data-table a.legacy,
+.legacy {
+	color: #888888;
+	text-decoration: line-through;
+}
+p {
+	line-height: 150%;
+}
+sup {
+	line-height: 0;
+	margin-left: 0.2rem;
+}
+
+/* 主题配色与列宽：怪物（深红） */
+body.theme-monster h1 {
+	color: #8b1a1a;
+	border-left-color: #8b1a1a;
+}
+body.theme-monster table.data-table td:nth-child(2),
+body.theme-monster table.data-table td:nth-child(3),
+body.theme-monster table.data-table td:nth-child(4),
+body.theme-monster table.data-table td:nth-child(5),
+body.theme-monster table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：魔法物品（皇家蓝） */
+body.theme-item h1 {
+	color: #1d4ed8;
+	border-left-color: #1d4ed8;
+}
+body.theme-item .search-bar input#input:focus {
+	border-color: #1d4ed8;
+}
+body.theme-item .search-bar button.btn-primary {
+	background-color: #1d4ed8;
+	border-color: #1e40af;
+}
+body.theme-item .search-bar button.btn-primary:hover {
+	background-color: #2563eb;
+}
+body.theme-item table.data-table tr.table-head td,
+body.theme-item table.data-table tr:first-child td {
+	background-color: #eaeff8;
+	border-bottom-color: #1d4ed8;
+}
+body.theme-item table.data-table tr.table-head:hover td,
+body.theme-item table.data-table tr:first-child:hover td {
+	background-color: #eaeff8;
+}
+body.theme-item table.data-table a {
+	color: #1d4ed8;
+}
+body.theme-item table.data-table td:nth-child(2),
+body.theme-item table.data-table td:nth-child(3),
+body.theme-item table.data-table td:nth-child(5),
+body.theme-item table.data-table td:nth-child(7) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：法术（奥术紫） */
+body.theme-spell h1 {
+	color: #6d28d9;
+	border-left-color: #6d28d9;
+}
+body.theme-spell .search-bar input#input:focus {
+	border-color: #6d28d9;
+}
+body.theme-spell .search-bar button.btn-primary {
+	background-color: #6d28d9;
+	border-color: #5b21b6;
+}
+body.theme-spell .search-bar button.btn-primary:hover {
+	background-color: #7c3aed;
+}
+body.theme-spell table.data-table tr.table-head td,
+body.theme-spell table.data-table tr:first-child td {
+	background-color: #f1ecf9;
+	border-bottom-color: #6d28d9;
+}
+body.theme-spell table.data-table tr.table-head:hover td,
+body.theme-spell table.data-table tr:first-child:hover td {
+	background-color: #f1ecf9;
+}
+body.theme-spell table.data-table a {
+	color: #6d28d9;
+	font-style: italic;
+}
+body.theme-spell table.data-table td:nth-child(2),
+body.theme-spell table.data-table td:nth-child(3),
+body.theme-spell table.data-table td:nth-child(5),
+body.theme-spell table.data-table td:nth-child(6),
+body.theme-spell table.data-table td:nth-child(7),
+body.theme-spell table.data-table td:nth-child(8),
+body.theme-spell table.data-table td:nth-child(9),
+body.theme-spell table.data-table td:nth-child(10),
+body.theme-spell table.data-table td:nth-child(11) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：专长（森林绿） */
+body.theme-feat h1 {
+	color: #1f6f50;
+	border-left-color: #1f6f50;
+}
+body.theme-feat .search-bar input#input:focus {
+	border-color: #1f6f50;
+}
+body.theme-feat .search-bar button.btn-primary {
+	background-color: #1f6f50;
+	border-color: #17593f;
+}
+body.theme-feat .search-bar button.btn-primary:hover {
+	background-color: #288561;
+}
+body.theme-feat table.data-table tr.table-head td,
+body.theme-feat table.data-table tr:first-child td {
+	background-color: #e8f3ee;
+	border-bottom-color: #1f6f50;
+}
+body.theme-feat table.data-table tr.table-head:hover td,
+body.theme-feat table.data-table tr:first-child:hover td {
+	background-color: #e8f3ee;
+}
+body.theme-feat table.data-table a {
+	color: #1f6f50;
+}
+body.theme-feat table.data-table td:nth-child(2),
+body.theme-feat table.data-table td:nth-child(3),
+body.theme-feat table.data-table td:nth-child(5),
+body.theme-feat table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 主题配色与列宽：背景（古铜棕） */
+body.theme-bg h1 {
+	color: #92400e;
+	border-left-color: #92400e;
+}
+body.theme-bg .search-bar input#input:focus {
+	border-color: #92400e;
+}
+body.theme-bg .search-bar button.btn-primary {
+	background-color: #92400e;
+	border-color: #78350f;
+}
+body.theme-bg .search-bar button.btn-primary:hover {
+	background-color: #b45309;
+}
+body.theme-bg table.data-table tr.table-head td,
+body.theme-bg table.data-table tr:first-child td {
+	background-color: #f5ede2;
+	border-bottom-color: #92400e;
+}
+body.theme-bg table.data-table tr.table-head:hover td,
+body.theme-bg table.data-table tr:first-child:hover td {
+	background-color: #f5ede2;
+}
+body.theme-bg table.data-table a {
+	color: #92400e;
+}
+body.theme-bg table.data-table td:nth-child(6) {
+	white-space: nowrap;
+	width: 1%;
+}
+
+/* 确保旧版链接在各主题下均保持灰显删除线 */
+body.theme-monster table.data-table a.legacy,
+body.theme-item table.data-table a.legacy,
+body.theme-spell table.data-table a.legacy,
+body.theme-feat table.data-table a.legacy,
+body.theme-bg table.data-table a.legacy {
+	color: #888888;
+	text-decoration: line-through;
+}
+</style>
+<script type="text/javascript">
+/* 速查公共检索引擎 - ES5 兼容 (CHM MSHTML & 现代浏览器) */
+(function (win, doc) {
+	var CR_VALUES = [
+		"0", "1/8", "1/4", "1/2", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+		"10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21",
+		"22", "23", "24", "25", "26", "27", "28", "29", "30"
+	];
+	var CR_MAP = {};
+	for (var c = 0; c < CR_VALUES.length; c++) {
+		CR_MAP[CR_VALUES[c]] = c;
+	}
+
+	function trimStr(s) {
+		return (s || "").replace(/^\s+|\s+$/g, "");
+	}
+
+	win.toggleVisibility = function () {
+		var div = doc.getElementById("filterDiv");
+		var btn = doc.getElementById("toggleBtn");
+		if (!div || !btn) return;
+		var isHidden = (div.style.display === "none") ||
+			(div.currentStyle && div.currentStyle.display === "none") ||
+			(div.offsetHeight === 0);
+		if (isHidden) {
+			div.style.display = "block";
+			btn.innerText = "隐藏筛选";
+		} else {
+			div.style.display = "none";
+			btn.innerText = "显示筛选";
+		}
+	};
+
+	var currentFontPx = 18;
+	function applyFontSize(px) {
+		if (px < 14) px = 14;
+		if (px > 30) px = 30;
+		currentFontPx = px;
+		if (doc.body) doc.body.style.fontSize = px + "px";
+		try {
+			if (win.localStorage) win.localStorage.setItem("sucha_font_px", String(px));
+		} catch (e) {}
+	}
+	win.changeFontSize = function (delta) {
+		applyFontSize(currentFontPx + delta);
+	};
+	try {
+		if (win.localStorage) {
+			var savedPx = parseInt(win.localStorage.getItem("sucha_font_px"), 10);
+			if (savedPx >= 14 && savedPx <= 30) currentFontPx = savedPx;
+		}
+	} catch (e) {}
+
+	win.createTableSearcher = function (cfg) {
+		applyFontSize(currentFontPx);
+		var table = doc.getElementById(cfg.tableId) || doc.getElementsByTagName("table")[0];
+		if (!table) return;
+		var rows = table.getElementsByTagName("tr");
+		var items = [];
+		var i, j, row, tagsAttr, tagArr, tagMap, crIdx;
+
+		for (i = 1; i < rows.length; i++) {
+			row = rows[i];
+			tagsAttr = row.getAttribute("tags");
+			if (tagsAttr === null) continue;
+
+			tagArr = trimStr(tagsAttr).split(/[\s\/、]+/);
+			tagMap = {};
+			crIdx = -1;
+			for (j = 0; j < tagArr.length; j++) {
+				if (!tagArr[j]) continue;
+				tagMap[tagArr[j]] = true;
+				if (cfg.hasCR && CR_MAP.hasOwnProperty(tagArr[j])) {
+					crIdx = CR_MAP[tagArr[j]];
+				}
+			}
+
+			items.push({
+				el: row,
+				nameLower: (row.getAttribute(cfg.nameAttr) || "").toLowerCase(),
+				tagMap: tagMap,
+				crIdx: crIdx,
+				visible: true
+			});
+		}
+
+		function getGroupState(name) {
+			var cbs = doc.getElementsByName(name);
+			var res = [];
+			for (var k = 0; k < cbs.length; k++) {
+				if (cbs[k].checked) res.push(trimStr(cbs[k].value));
+			}
+			return { selected: res, total: cbs.length };
+		}
+
+		function getChecked(name) {
+			return getGroupState(name).selected;
+		}
+
+		function matchAny(tagMap, selected) {
+			for (var k = 0; k < selected.length; k++) {
+				if (tagMap[selected[k]]) return true;
+			}
+			return false;
+		}
+
+		function matchAll(tagMap, selected) {
+			for (var k = 0; k < selected.length; k++) {
+				if (!tagMap[selected[k]]) return false;
+			}
+			return true;
+		}
+
+		function runSearch() {
+			var inputEl = doc.getElementById("input");
+			var kw = trimStr(inputEl ? inputEl.value : "").toLowerCase();
+			var anyGroups = cfg.anyGroups || [];
+			var allGroups = cfg.allGroups || [];
+
+			var anySelected = [];
+			var emptyGroup = false;
+			var g, st;
+			for (g = 0; g < anyGroups.length; g++) {
+				st = getGroupState(anyGroups[g]);
+				if (st.total > 0 && st.selected.length === 0) {
+					emptyGroup = true;
+					break;
+				}
+				// 某组全选时跳过该组限制，避免少数缺字段数据（如 2014 无属性背景）被误隐藏
+				if (st.selected.length < st.total) {
+					anySelected.push(st.selected);
+				}
+			}
+
+			var allSelected = [];
+			for (g = 0; g < allGroups.length; g++) {
+				allSelected.push(getChecked(allGroups[g]));
+			}
+
+			var minCR = 0, maxCR = 33;
+			if (cfg.hasCR) {
+				var minSel = doc.getElementById("crMinSelect");
+				var maxSel = doc.getElementById("crMaxSelect");
+				if (minSel && maxSel) {
+					minCR = parseInt(minSel.value, 10);
+					maxCR = parseInt(maxSel.value, 10);
+				}
+			}
+
+			var matchCount = 0;
+			var changes = [];
+
+			for (i = 0; i < items.length; i++) {
+				var it = items[i];
+				var ok = !emptyGroup;
+				if (ok && kw !== "" && it.nameLower.indexOf(kw) === -1) ok = false;
+				if (ok && cfg.hasCR && (it.crIdx < minCR || it.crIdx > maxCR)) ok = false;
+
+				if (ok) {
+					for (g = 0; g < anySelected.length; g++) {
+						if (!matchAny(it.tagMap, anySelected[g])) {
+							ok = false;
+							break;
+						}
+					}
+				}
+				if (ok) {
+					for (g = 0; g < allSelected.length; g++) {
+						if (allSelected[g].length && !matchAll(it.tagMap, allSelected[g])) {
+							ok = false;
+							break;
+						}
+					}
+				}
+
+				if (ok) matchCount++;
+				if (ok !== it.visible) {
+					it.visible = ok;
+					changes.push(it);
+				}
+			}
+
+			var batch = changes.length > 20;
+			if (batch) table.style.display = "none";
+			for (i = 0; i < changes.length; i++) {
+				changes[i].el.style.display = changes[i].visible ? "" : "none";
+			}
+			if (batch) table.style.display = "";
+
+			var counter = doc.getElementById("resultCount");
+			if (counter) {
+				counter.innerText = "匹配 " + matchCount + " / " + items.length + " 条" +
+					(emptyGroup ? "（提示：存在未勾选任何项的筛选组）" : "");
+			}
+		}
+
+		win.search = runSearch;
+
+		win.select_all = function (typeName) {
+			var cb = doc.getElementsByName(typeName);
+			var allSelected = true;
+			for (var k = 0; k < cb.length; k++) {
+				if (!cb[k].checked) {
+					allSelected = false;
+					break;
+				}
+			}
+			for (k = 0; k < cb.length; k++) {
+				cb[k].checked = !allSelected;
+			}
+			runSearch();
+		};
+
+		win.updateCRValues = function () {
+			var minSelect = doc.getElementById("crMinSelect");
+			var maxSelect = doc.getElementById("crMaxSelect");
+			if (!minSelect || !maxSelect) return;
+			var minIndex = parseInt(minSelect.value, 10);
+			var maxIndex = parseInt(maxSelect.value, 10);
+			if (minIndex > maxIndex) {
+				if (minSelect === doc.activeElement) {
+					maxSelect.value = minIndex;
+				} else {
+					minSelect.value = maxIndex;
+				}
+			}
+			runSearch();
+		};
+
+		win.resetFilters = function () {
+			var inputEl = doc.getElementById("input");
+			if (inputEl) inputEl.value = "";
+			var anyGroups = cfg.anyGroups || [];
+			var allGroups = cfg.allGroups || [];
+			var g, k, cbs;
+			for (g = 0; g < anyGroups.length; g++) {
+				cbs = doc.getElementsByName(anyGroups[g]);
+				for (k = 0; k < cbs.length; k++) cbs[k].checked = true;
+			}
+			for (g = 0; g < allGroups.length; g++) {
+				cbs = doc.getElementsByName(allGroups[g]);
+				for (k = 0; k < cbs.length; k++) cbs[k].checked = false;
+			}
+			if (cfg.hasCR) {
+				var minSel = doc.getElementById("crMinSelect");
+				var maxSel = doc.getElementById("crMaxSelect");
+				if (minSel) minSel.value = "0";
+				if (maxSel) maxSel.value = "33";
+			}
+			runSearch();
+		};
+
+		var inputEl = doc.getElementById("input");
+		var timer = null;
+		if (inputEl) {
+			inputEl.onkeydown = function (e) {
+				e = e || win.event;
+				if (e.keyCode === 13) {
+					if (timer) clearTimeout(timer);
+					runSearch();
+					return false;
+				}
+			};
+			inputEl.onkeyup = function () {
+				if (timer) clearTimeout(timer);
+				timer = setTimeout(runSearch, 180);
+			};
+		}
+
+		var filterDiv = doc.getElementById("filterDiv");
+		if (filterDiv) {
+			var allInputs = filterDiv.getElementsByTagName("input");
+			for (i = 0; i < allInputs.length; i++) {
+				if (allInputs[i].type === "checkbox") {
+					allInputs[i].onclick = runSearch;
+				}
+			}
+		}
+
+		runSearch();
+	};
+})(window, document);
+</script>
+</head>
+
+<body class="theme-feat">
+<h1>Tasha&#x27;s Talents &amp; Techniques</h1>
+<div class="search-bar">
+<input id="input" name="q" placeholder="搜索..."><button class="btn-primary" onclick="search()">搜索</button><button onclick="toggleVisibility()" id="toggleBtn">隐藏筛选</button><button onclick="resetFilters()">重置</button><button onclick="changeFontSize(-2)" title="缩小字号">A-</button><button onclick="changeFontSize(2)" title="放大字号">A+</button><span id="resultCount" class="result-badge"></span>
+</div>
+
+<div id="filterDiv" class="filter-panel">
+<div class="filter-grid">
+<div class="filter-row">
+<div class="filter-label"><b>分类：</b></div>
+<div class="filter-all"><button onclick="select_all('category')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="ct1" name="category" value="起源" checked><label for="ct1">起源</label>
+<input type="checkbox" id="ct2" name="category" value="通用" checked><label for="ct2">通用</label>
+<input type="checkbox" id="ct3" name="category" value="战斗风格" checked><label for="ct3">战斗风格</label>
+<input type="checkbox" id="ct4" name="category" value="传奇恩惠" checked><label for="ct4">传奇恩惠</label>
+<input type="checkbox" id="ct5" name="category" value="龙纹" checked><label for="ct5">龙纹</label>
+<input type="checkbox" id="ct6" name="category" value="黑暗赠礼" checked><label for="ct6">黑暗赠礼</label>
+<input type="checkbox" id="ct7" name="category" value="位面契约" checked><label for="ct7">位面契约</label>
+<input type="checkbox" id="ct8" name="category" value="2014" checked><label for="ct8">2014</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>属性提升：</b></div>
+<div class="filter-all"><button onclick="select_all('ability')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="ab1" name="ability" value="力量" checked><label for="ab1">力量</label>
+<input type="checkbox" id="ab2" name="ability" value="敏捷" checked><label for="ab2">敏捷</label>
+<input type="checkbox" id="ab3" name="ability" value="体质" checked><label for="ab3">体质</label>
+<input type="checkbox" id="ab4" name="ability" value="智力" checked><label for="ab4">智力</label>
+<input type="checkbox" id="ab5" name="ability" value="感知" checked><label for="ab5">感知</label>
+<input type="checkbox" id="ab6" name="ability" value="魅力" checked><label for="ab6">魅力</label>
+<input type="checkbox" id="ab7" name="ability" value="任意属" checked><label for="ab7">任意</label>
+<input type="checkbox" id="ab8" name="ability" value="无属" checked><label for="ab8">无</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>先决条件：</b></div>
+<div class="filter-all"><button onclick="select_all('prereq')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="pr1" name="prereq" value="无先决" checked><label for="pr1">无</label>
+<input type="checkbox" id="pr2" name="prereq" value="等级4+" checked><label for="pr2">等级4+</label>
+<input type="checkbox" id="pr3" name="prereq" value="等级19+" checked><label for="pr3">等级19+</label>
+<input type="checkbox" id="pr4" name="prereq" value="属性要求" checked><label for="pr4">属性要求</label>
+<input type="checkbox" id="pr5" name="prereq" value="施法要求" checked><label for="pr5">施法特性</label>
+<input type="checkbox" id="pr6" name="prereq" value="战斗风格先决" checked><label for="pr6">战斗风格</label>
+<input type="checkbox" id="pr7" name="prereq" value="其他先决" checked><label for="pr7">战役/前置/其他</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>可复选：</b></div>
+<div class="filter-all"><button onclick="select_all('repeatable')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="rp1" name="repeatable" value="可复选" checked><label for="rp1">是</label>
+<input type="checkbox" id="rp2" name="repeatable" value="单选" checked><label for="rp2">否</label></div>
+</div>
+<div class="filter-row">
+<div class="filter-label"><b>来源：</b></div>
+<div class="filter-all"><button onclick="select_all('book')">全选</button></div>
+<div class="filter-opts"><input type="checkbox" id="bk1" name="book" value="PHB24" checked><label for="bk1">PHB24</label>
+<input type="checkbox" id="bk2" name="book" value="PHB14" checked><label for="bk2">PHB14</label>
+<input type="checkbox" id="bk3" name="book" value="XGE" checked><label for="bk3">XGE</label>
+<input type="checkbox" id="bk4" name="book" value="MTF" checked><label for="bk4">MTF</label>
+<input type="checkbox" id="bk5" name="book" value="ERLW" checked><label for="bk5">ERLW</label>
+<input type="checkbox" id="bk6" name="book" value="TCE" checked><label for="bk6">TCE</label>
+<input type="checkbox" id="bk7" name="book" value="FTD" checked><label for="bk7">FTD</label>
+<input type="checkbox" id="bk8" name="book" value="SCC" checked><label for="bk8">SCC</label>
+<input type="checkbox" id="bk9" name="book" value="DSDQ" checked><label for="bk9">DSDQ</label>
+<input type="checkbox" id="bk10" name="book" value="BGG" checked><label for="bk10">BGG</label>
+<input type="checkbox" id="bk11" name="book" value="SO" checked><label for="bk11">SO</label>
+<input type="checkbox" id="bk12" name="book" value="BMT" checked><label for="bk12">BMT</label>
+<input type="checkbox" id="bk13" name="book" value="AU" checked><label for="bk13">AU</label>
+<input type="checkbox" id="bk14" name="book" value="FR" checked><label for="bk14">FR</label>
+<input type="checkbox" id="bk15" name="book" value="LFL" checked><label for="bk15">LFL</label>
+<input type="checkbox" id="bk16" name="book" value="ABH" checked><label for="bk16">ABH</label>
+<input type="checkbox" id="bk17" name="book" value="EFA" checked><label for="bk17">EFA</label>
+<input type="checkbox" id="bk18" name="book" value="RHW" checked><label for="bk18">RHW</label>
+<input type="checkbox" id="bk19" name="book" value="WOW" checked><label for="bk19">WOW</label>
+<input type="checkbox" id="bk20" name="book" value="Drops" checked><label for="bk20">Drops</label></div>
+</div>
+</div>
+</div>
+
+<hr class="divider">
+
+<table id="featTable" class="data-table">
+<tr class="table-head">
+<td>专长名</td>
+<td>分类</td>
+<td>属性值提升</td>
+<td>先决条件</td>
+<td>复选</td>
+<td>来源</td>
+</tr>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="异变内构Aberrant Anatomy">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Aberrant_Anatomy">异变内构Aberrant Anatomy</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="异种龙纹Aberrant Dragonmark">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Aberrant_Dragonmark">异种龙纹Aberrant Dragonmark</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 可复选 PHB24" feat="属性值提升Ability Score Improvement">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Ability_Score_Improvement">属性值提升Ability Score Improvement</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>是</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="防护专家Abjuration Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Abjuration_Adept">防护专家Abjuration Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 魅力 等级4+ 属性要求 单选 PHB24" feat="演员Actor">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Actor">演员Actor</a></TD>
+<TD>通用</TD>
+<TD>魅力</TD>
+<TD>等级4+，魅力13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 DSDQ" feat="黑袍入道Adept of the Black Robes">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Adept_of_the_Black_Robes">黑袍入道Adept of the Black Robes</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+，高等术法入门（努塔瑞）专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 DSDQ" feat="红袍入道Adept of The Red Robes">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Adept_of_The_Red_Robes">红袍入道Adept of The Red Robes</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+，高等术法入门（努林塔瑞）专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 DSDQ" feat="白袍入道Adept of The White Robes">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Adept_of_The_White_Robes">白袍入道Adept of The White Robes</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+，高等术法入门（索林那瑞）专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 任意属 等级4+ 其他先决 单选 SO" feat="秩序代行者Agent of Order">
+<TD><a href="印记城与外域/第一章/专长.htm#Agent_of_Order">秩序代行者Agent of Order</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>等级4+，外层位面后裔（守序外层位面）专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="警戒Alert">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Alert">警戒Alert</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法艺术家Arcane Artist">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Artist">奥法艺术家Arcane Artist</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法雄辩家Arcane Eloquence">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Eloquence">奥法雄辩家Arcane Eloquence</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法渗透者Arcane Infiltrator">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Infiltrator">奥法渗透者Arcane Infiltrator</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法预言家Arcane Omens">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Omens">奥法预言家Arcane Omens</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法超负荷Arcane Overload">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Overload">奥法超负荷Arcane Overload</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法护佑者Arcane Safeguard">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Safeguard">奥法护佑者Arcane Safeguard</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="奥法殡葬师Arcane Undertaker">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Arcane_Undertaker">奥法殡葬师Arcane Undertaker</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 AU" feat="奥法武斗家Arcane Warrior">
+<TD><a href="启封奥秘/第一章/专长/战斗风格专长.htm#Arcane_Warrior">奥法武斗家Arcane Warrior</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="箭术Archery">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Archery">箭术Archery</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 TCE" feat="奇械学徒Artificer Initiate">
+<TD><a href="塔莎的万事坩埚/玩家选项/专长.html#Artificer_Initiate">奇械学徒Artificer Initiate</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="运动精英Athlete">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Athlete">运动精英Athlete</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 任意属 等级4+ 其他先决 单选 SO" feat="恶意后继者Baleful Scion">
+<TD><a href="印记城与外域/第一章/专长.htm#Baleful_Scion">恶意后继者Baleful Scion</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>等级4+，外层位面后裔（邪恶外层位面）专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="盲斗Blind Fighting">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Blind_Fighting">盲斗Blind Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 体质 等级4+ 单选 ABH" feat="嗜血Bloodlust">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Bloodlust">嗜血Bloodlust</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷、体质</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 敏捷 等级4+ 单选 ABH" feat="爆破手Bomber">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Bomber">爆破手Bomber</a></TD>
+<TD>通用</TD>
+<TD>敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 ABH" feat="炽耀黎明之恩惠Boon of Blazing Dawn">
+<TD><a href="被遗忘的国度/阿斯代伦/传奇恩惠专长.htm#Boon_of_Blazing_Dawn">炽耀黎明之恩惠Boon of Blazing Dawn</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="血海漂橹之恩惠Boon of Bloodshed">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Bloodshed">血海漂橹之恩惠Boon of Bloodshed</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="生机勃发之恩惠Boon of Bountiful Health">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Bountiful_Health">生机勃发之恩惠Boon of Bountiful Health</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="英勇战斗之恩惠Boon of Combat Prowess">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Combat_Prowess">英勇战斗之恩惠Boon of Combat Prowess</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 单选 FR" feat="八面玲珑之恩惠Boon of Communication">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Communication">八面玲珑之恩惠Boon of Communication</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 力量 体质 等级19+ 单选 FR" feat="绝境逢生之恩惠Boon of Desperate Resilience">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Desperate_Resilience">绝境逢生之恩惠Boon of Desperate Resilience</a></TD>
+<TD>传奇恩惠</TD>
+<TD>力量、体质</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="次元旅行之恩惠Boon of Dimensional Travel">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Dimensional_Travel">次元旅行之恩惠Boon of Dimensional Travel</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="能量抗性之恩惠Boon of Energy Resistance">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Energy_Resistance">能量抗性之恩惠Boon of Energy Resistance</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 施法要求 单选 AU" feat="咒能爆发之恩惠Boon of Erupting Spellpower">
+<TD><a href="启封奥秘/第一章/专长/传奇恩惠专长.htm#Boon_of_Erupting_Spellpower">咒能爆发之恩惠Boon of Erupting Spellpower</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="熠熠生辉之恩惠Boon of Exquisite Radiance">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Exquisite_Radiance">熠熠生辉之恩惠Boon of Exquisite Radiance</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="扭曲命运之恩惠Boon of Fate">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Fate">扭曲命运之恩惠Boon of Fate</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 单选 FR" feat="变幻无常之恩惠Boon of Fluid Forms">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Fluid_Forms">变幻无常之恩惠Boon of Fluid Forms</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="超凡强韧之恩惠Boon of Fortitude">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Fortitude">超凡强韧之恩惠Boon of Fortitude</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="命运眷顾之恩惠Boon of Fortune's Favor">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Fortunes_Favor">命运眷顾之恩惠Boon of Fortune's Favor</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 力量 敏捷 等级19+ 单选 PHB24" feat="无敌攻势之恩惠Boon of Irresistible Offense">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Irresistible_Offense">无敌攻势之恩惠Boon of Irresistible Offense</a></TD>
+<TD>传奇恩惠</TD>
+<TD>力量、敏捷</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 ABH" feat="厄影迫现之恩惠Boon of Looming Shadows">
+<TD><a href="被遗忘的国度/阿斯代伦/传奇恩惠专长.htm#Boon_of_Looming_Shadows">厄影迫现之恩惠Boon of Looming Shadows</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 施法要求 可复选 AU" feat="学派宗师之恩惠Boon of Magic School Mastery">
+<TD><a href="启封奥秘/第一章/专长/传奇恩惠专长.htm#Boon_of_Magic_School_Mastery">学派宗师之恩惠Boon of Magic School Mastery</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+，施法或契约魔法特性</TD>
+<TD>是</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 单选 ABH" feat="雾影遁形之恩惠Boon of Misty Escape">
+<TD><a href="被遗忘的国度/阿斯代伦/传奇恩惠专长.htm#Boon_of_Misty_Escape">雾影遁形之恩惠Boon of Misty Escape</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="毒手殁心之恩惠Boon of Poison Mastery">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Poison_Mastery">毒手殁心之恩惠Boon of Poison Mastery</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="强力恢复之恩惠Boon of Recovery">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Recovery">强力恢复之恩惠Boon of Recovery</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 单选 FR" feat="夜宴狂欢之恩惠Boon of Revelry">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Revelry">夜宴狂欢之恩惠Boon of Revelry</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 其他先决 单选 EFA" feat="西伯瑞斯之恩惠Boon of Siberys">
+<TD><a href="艾伯伦：奇械锻炉/第二章/传奇恩惠.htm#Boon_of_Siberys">西伯瑞斯之恩惠Boon of Siberys</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+，艾伯伦战役</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="博学多才之恩惠Boon of Skill">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Skill">博学多才之恩惠Boon of Skill</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="神行无拘之恩惠Boon of Speed">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Speed">神行无拘之恩惠Boon of Speed</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 单选 PHB24" feat="法术溯回之恩惠Boon of Spell Recall">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Spell_Recall">法术溯回之恩惠Boon of Spell Recall</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 魅力 等级19+ 单选 FR" feat="惊魂落魄之恩惠Boon of Terror">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_Terror">惊魂落魄之恩惠Boon of Terror</a></TD>
+<TD>传奇恩惠</TD>
+<TD>魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 体质 感知 魅力 等级19+ 单选 FR" feat="旭日骄阳之恩惠Boon of the Bright Sun">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_the_Bright_Sun">旭日骄阳之恩惠Boon of the Bright Sun</a></TD>
+<TD>传奇恩惠</TD>
+<TD>体质、感知、魅力</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 智力 感知 魅力 等级19+ 施法要求 单选 FR" feat="暴风骤岚之恩惠Boon of the Furious Storm">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_the_Furious_Storm">暴风骤岚之恩惠Boon of the Furious Storm</a></TD>
+<TD>传奇恩惠</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级19+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 AU" feat="钢铁意志之恩惠Boon of the Iron Mind">
+<TD><a href="启封奥秘/第一章/专长/传奇恩惠专长.htm#Boon_of_the_Iron_Mind">钢铁意志之恩惠Boon of the Iron Mind</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="暗夜精魂之恩惠Boon of the Night Spirit">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_the_Night_Spirit">暗夜精魂之恩惠Boon of the Night Spirit</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 FR" feat="汲魂饮魄之恩惠Boon of the Soul Drinker">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/传奇恩惠.htm#Boon_of_the_Soul_Drinker">汲魂饮魄之恩惠Boon of the Soul Drinker</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="传奇恩惠 任意属 等级19+ 单选 PHB24" feat="真实视觉之恩惠Boon of Truesight">
+<TD><a href="玩家手册2024/专长/传奇恩惠专长.htm#Boon_of_Truesight">真实视觉之恩惠Boon of Truesight</a></TD>
+<TD>传奇恩惠</TD>
+<TD>任意</TD>
+<TD>等级19+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 XGE" feat="慷慨吉运Bountiful Luck">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Bountiful_Luck">慷慨吉运Bountiful Luck</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>半身人</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 施法要求 单选 BMT" feat="卡牌占卜师Cartomancer">
+<TD><a href="万象无常书/贤者/专长：卡牌占卜师.htm#Cartomancer">卡牌占卜师Cartomancer</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+，施法特性</TD>
+<TD>否</TD>
+<TD>BMT</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="冲锋手Charger">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Charger">冲锋手Charger</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 体质 感知 等级4+ 单选 PHB24" feat="大厨Chef">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Chef">大厨Chef</a></TD>
+<TD>通用</TD>
+<TD>体质、感知</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 LFL" feat="骄阳之子Child of the Sun">
+<TD><a href="被遗忘的国度/洛温初光/专长.htm#Child_of_the_Sun">骄阳之子Child of the Sun</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>LFL</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 ABH" feat="黏滞迷雾Cloying Mists">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Cloying_Mists">黏滞迷雾Cloying Mists</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="2014 任意属 等级4+ 其他先决 单选 SO" feat="混乱与共者Cohort of Chaos">
+<TD><a href="印记城与外域/第一章/专长.htm#Cohort_of_Chaos">混乱与共者Cohort of Chaos</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>等级4+，外层位面后裔（混乱外层位面）专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 FR" feat="寒地施法者Cold Caster">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Cold_Caster">寒地施法者Cold Caster</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="咒法专家Conjuration Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Conjuration_Adept">咒法专家Conjuration Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="巧匠Crafter">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Crafter">巧匠Crafter</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 敏捷 等级4+ 属性要求 单选 PHB24" feat="强弩专家Crossbow Expert">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Crossbow_Expert">强弩专家Crossbow Expert</a></TD>
+<TD>通用</TD>
+<TD>敏捷</TD>
+<TD>等级4+，敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 体质 等级4+ 单选 PHB24" feat="粉碎者Crusher">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Crusher">粉碎者Crusher</a></TD>
+<TD>通用</TD>
+<TD>力量、体质</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="新晋龙巫教徒Cult of the Dragon Initiate">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Cult_of_the_Dragon_Initiate">新晋龙巫教徒Cult of the Dragon Initiate</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="防御Defense">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Defense">防御Defense</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 敏捷 等级4+ 属性要求 单选 PHB24" feat="防御式决斗Defensive Duelist">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Defensive_Duelist">防御式决斗Defensive Duelist</a></TD>
+<TD>通用</TD>
+<TD>敏捷</TD>
+<TD>等级4+，敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 ABH" feat="沉溺痛苦Delicious Pain">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Delicious_Pain">沉溺痛苦Delicious Pain</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="预言专家Divination Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Divination_Adept">预言专家Divination Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 DSDQ" feat="神恩眷顾Divinely Favored">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Divinely_Favored">神恩眷顾Divinely Favored</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+，龙枪战役</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 力量 体质 魅力 其他先决 单选 XGE" feat="龙之威怖Dragon Fear">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Dragon_Fear">龙之威怖Dragon Fear</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、魅力</TD>
+<TD>龙裔</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="2014 力量 体质 魅力 其他先决 单选 XGE" feat="龙之鳞爪Dragon Hide">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Dragon_Hide">龙之鳞爪Dragon Hide</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、魅力</TD>
+<TD>龙裔</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 体质 魅力 等级4+ 其他先决 单选 FR" feat="龙之瘢Dragonscarred">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Dragonscarred">龙之瘢Dragonscarred</a></TD>
+<TD>通用</TD>
+<TD>体质、魅力</TD>
+<TD>等级4+，新晋龙巫教徒专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 XGE" feat="高等卓尔魔法Drow High Magic">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Drow_High_Magic">高等卓尔魔法Drow High Magic</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>精灵（卓尔）</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="双持客Dual Wielder">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Dual_Wielder">双持客Dual Wielder</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="对决Dueling">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Dueling">对决Dueling</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="地城探索者Dungeon Delver">
+<TD><a href="玩家手册/自定义选项/专长.html#Dungeon_Delver">地城探索者Dungeon Delver</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="通用 体质 等级4+ 单选 PHB24" feat="耐性Durable">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Durable">耐性Durable</a></TD>
+<TD>通用</TD>
+<TD>体质</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 体质 其他先决 单选 XGE" feat="矮人坚毅Dwarven Fortitude">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Dwarven_Fortitude">矮人坚毅Dwarven Fortitude</a></TD>
+<TD>2014</TD>
+<TD>体质</TD>
+<TD>矮人</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="灵魂回响Echoing Soul">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Echoing_Soul">灵魂回响Echoing Soul</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="2014 无属 施法要求 单选 TCE" feat="魔能导师Eldritch Adept">
+<TD><a href="塔莎的万事坩埚/玩家选项/专长.html#Eldritch_Adept">魔能导师Eldritch Adept</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 可复选 PHB24" feat="元素掌控Elemental Adept">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Elemental_Adept">元素掌控Elemental Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>是</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 AU" feat="元素魔宠Elemental Familiar">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Elemental_Familiar">元素魔宠Elemental Familiar</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，魔宠密友专长</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 敏捷 感知 等级4+ 属性要求 其他先决 单选 WOW" feat="醉拳大师Elusive Brawler">
+<TD><a href="魔兽世界/第一章/专长/武僧专长.htm#Elusive_Brawler">醉拳大师Elusive Brawler</a></TD>
+<TD>通用</TD>
+<TD>敏捷、感知</TD>
+<TD>等级4+，敏捷13+且感知13+</TD>
+<TD>否</TD>
+<TD>WOW</TD>
+</TR>
+<TR tags="2014 敏捷 智力 感知 魅力 其他先决 单选 XGE" feat="精灵之准Elven Accuracy">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Elven_Accuracy">精灵之准Elven Accuracy</a></TD>
+<TD>2014</TD>
+<TD>敏捷、智力、感知、魅力</TD>
+<TD>精灵或半精灵</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 Drops" feat="极乐境外交官Elysium Diplomat">
+<TD><a href="其他/beyond drops/26.11/专长.htm#Elysium_Diplomat">极乐境外交官Elysium Diplomat</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，上层位面契约</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="2014 力量 体质 感知 等级4+ 其他先决 单选 BGG" feat="火巨人之余烬Ember of the Fire Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Ember_of_the_Fire_Giant">火巨人之余烬Ember of the Fire Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、感知</TD>
+<TD>等级4+，巨人打击（火焰打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="翠绿闲庭新羽Emerald Enclave Fledgling">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Emerald_Enclave_Fledgling">翠绿闲庭新羽Emerald Enclave Fledgling</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="惑控专家Enchantment Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Enchantment_Adept">惑控专家Enchantment Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 FR" feat="翠色魔法Enclave Magic">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Enclave_Magic">翠色魔法Enclave Magic</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，翠绿闲庭新羽专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 敏捷 感知 等级4+ 属性要求 其他先决 单选 WOW" feat="氤氲之雾Enveloping Mist">
+<TD><a href="魔兽世界/第一章/专长/武僧专长.htm#Enveloping_Mist">氤氲之雾Enveloping Mist</a></TD>
+<TD>通用</TD>
+<TD>敏捷、感知</TD>
+<TD>等级4+，敏捷13+且感知13+</TD>
+<TD>否</TD>
+<TD>WOW</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="塑能专家Evocation Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Evocation_Adept">塑能专家Evocation Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="2014 敏捷 智力 其他先决 单选 XGE" feat="匿影无踪Fade Away">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Fade_Away">匿影无踪Fade Away</a></TD>
+<TD>2014</TD>
+<TD>敏捷、智力</TD>
+<TD>侏儒</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 敏捷 魅力 等级4+ 单选 FR" feat="妖精诡术Fairy Trickster">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Fairy_Trickster">妖精诡术Fairy Trickster</a></TD>
+<TD>通用</TD>
+<TD>敏捷、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="魔宠密友Familiar Friend">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Familiar_Friend">魔宠密友Familiar Friend</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="位面契约 无属 其他先决 单选 Drops" feat="妖精契约Fey Pact">
+<TD><a href="其他/beyond drops/26.5/专长.htm#Fey_Pact">妖精契约Fey Pact</a></TD>
+<TD>位面契约</TD>
+<TD>无</TD>
+<TD>不具有其他位面契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 Drops" feat="妖精哨卫Fey Sentinel">
+<TD><a href="其他/beyond drops/26.5/专长.htm#Fey_Sentinel">妖精哨卫Fey Sentinel</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，妖精契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="2014 智力 魅力 其他先决 单选 XGE" feat="妖精传送Fey Teleportation">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Fey_Teleportation">妖精传送Fey Teleportation</a></TD>
+<TD>2014</TD>
+<TD>智力、魅力</TD>
+<TD>精灵（高等精灵）</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 Drops" feat="妖精咒虐者Fey Tormentor">
+<TD><a href="其他/beyond drops/26.8/专长.htm#Fey_Tormentor">妖精咒虐者Fey Tormentor</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，妖精契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 PHB24" feat="妖精触碰Fey-Touched">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Fey_Touched">妖精触碰Fey-Touched</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 TCE" feat="战斗学徒Fighting Initiate">
+<TD><a href="塔莎的万事坩埚/玩家选项/专长.html#Fighting_Initiate">战斗学徒Fighting Initiate</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>熟练于一种军用武器</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="通用 敏捷 感知 等级4+ 属性要求 其他先决 单选 WOW" feat="怒雷破Fists of Fury">
+<TD><a href="魔兽世界/第一章/专长/武僧专长.htm#Fists_of_Fury">怒雷破Fists of Fury</a></TD>
+<TD>通用</TD>
+<TD>敏捷、感知</TD>
+<TD>等级4+，敏捷13+且感知13+</TD>
+<TD>否</TD>
+<TD>WOW</TD>
+</TR>
+<TR tags="2014 智力 魅力 其他先决 单选 XGE" feat="弗莱格索斯之焰Flames of Phlegethos">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Flames_of_Phlegethos">弗莱格索斯之焰Flames of Phlegethos</a></TD>
+<TD>2014</TD>
+<TD>智力、魅力</TD>
+<TD>提夫林</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="2014 力量 体质 感知 等级4+ 其他先决 单选 BGG" feat="霜巨人之狂怒Fury of the Frost Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Fury_of_the_Frost_Giant">霜巨人之狂怒Fury of the Frost Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、感知</TD>
+<TD>等级4+ ，巨人打击（寒霜打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="汇灵低语Gathered Whispers">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Gathered_Whispers">汇灵低语Gathered Whispers</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 FR" feat="巨灵魔法Genie Magic">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Genie_Magic">巨灵魔法Genie Magic</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 FTD" feat="色彩龙赋礼Gift of the Chromatic Dragon">
+<TD><a href="费资本的巨龙宝库/玩家选项/龙类专长.html#Gift_of_the_Chromatic_Dragon">色彩龙赋礼Gift of the Chromatic Dragon</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FTD</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 无先决 单选 FTD" feat="宝石龙赋礼Gift of the Gem Dragon">
+<TD><a href="费资本的巨龙宝库/玩家选项/龙类专长.html#Gift_of_the_Gem_Dragon">宝石龙赋礼Gift of the Gem Dragon</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FTD</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 FTD" feat="金属龙赋礼Gift of the Metallic Dragon">
+<TD><a href="费资本的巨龙宝库/玩家选项/龙类专长.html#Gift_of_the_Metallic_Dragon">金属龙赋礼Gift of the Metallic Dragon</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FTD</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="擒抱者Grappler">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Grappler">擒抱者Grappler</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="巨武器战斗Great Weapon Fighting">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Great_Weapon_Fighting">巨武器战斗Great Weapon Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 等级4+ 属性要求 单选 PHB24" feat="巨武器大师Great Weapon Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Great_Weapon_Master">巨武器大师Great Weapon Master</a></TD>
+<TD>通用</TD>
+<TD>力量</TD>
+<TD>等级4+，力量13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 体质 等级4+ 其他先决 单选 EFA" feat="高等异种龙纹Greater Aberrant Mark">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Aberrant_Mark">高等异种龙纹Greater Aberrant Mark</a></TD>
+<TD>通用</TD>
+<TD>体质</TD>
+<TD>等级4+，异种龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等侦测龙纹Greater Mark of Detection">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Detection">高等侦测龙纹Greater Mark of Detection</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，侦测龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等探寻龙纹Greater Mark of Finding">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Finding">高等探寻龙纹Greater Mark of Finding</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，探寻龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等畜牧龙纹Greater Mark of Handiling">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Handiling">高等畜牧龙纹Greater Mark of Handiling</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，畜牧龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等医疗龙纹Greater Mark of Healing">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Healing">高等医疗龙纹Greater Mark of Healing</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，医疗龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等招待龙纹Greater Mark of Hospitality">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Hospitality">高等招待龙纹Greater Mark of Hospitality</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，招待龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等创造龙纹Greater Mark of Making">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Making">高等创造龙纹Greater Mark of Making</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，创造龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等通行龙纹Greater Mark of Passage">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Passage">高等通行龙纹Greater Mark of Passage</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，通行龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等抄录龙纹Greater Mark of Scribing">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Scribing">高等抄录龙纹Greater Mark of Scribing</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，抄录龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等哨戒龙纹Greater Mark of Sentinel">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Sentinel">高等哨戒龙纹Greater Mark of Sentinel</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，哨戒龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等阴影龙纹Greater Mark of Shadow">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Shadow">高等阴影龙纹Greater Mark of Shadow</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，阴影龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等暴风龙纹Greater Mark of Storm">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Storm">高等暴风龙纹Greater Mark of Storm</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，暴风龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="高等守御龙纹Greater Mark of Warding">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Greater_Mark_of_Warding">高等守御龙纹Greater Mark of Warding</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，守御龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="2014 力量 体质 魅力 等级4+ 其他先决 单选 BGG" feat="云巨人之诡诈Guile of the Cloud Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Guile_of_the_Cloud_Giant">云巨人之诡诈Guile of the Cloud Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、魅力</TD>
+<TD>等级4+，巨人打击（云雾打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="2014 敏捷 无先决 单选 TCE" feat="枪手Gunner">
+<TD><a href="塔莎的万事坩埚/玩家选项/专长.html#Gunner">枪手Gunner</a></TD>
+<TD>2014</TD>
+<TD>敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="竖琴手特工Harper Agent">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Harper_Agent">竖琴手特工Harper Agent</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 敏捷 魅力 等级4+ 其他先决 单选 FR" feat="竖琴手协同Harper Teamwork">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Harper_Teamwork">竖琴手协同Harper Teamwork</a></TD>
+<TD>通用</TD>
+<TD>敏捷、魅力</TD>
+<TD>等级4+，竖琴手特工专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="医疗师Healer">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Healer">医疗师Healer</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 体质 等级4+ 其他先决 单选 PHB24" feat="重甲运用Heavily Armored">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Heavily_Armored">重甲运用Heavily Armored</a></TD>
+<TD>通用</TD>
+<TD>力量、体质</TD>
+<TD>等级4+，中甲受训</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 体质 等级4+ 其他先决 单选 PHB24" feat="重甲大师Heavy Armor Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Heavy_Armor_Master">重甲大师Heavy Armor Master</a></TD>
+<TD>通用</TD>
+<TD>力量、体质</TD>
+<TD>等级4+，重甲受训</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="幻术专家Illusion Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Illusion_Adept">幻术专家Illusion Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 体质 魅力 等级4+ 其他先决 单选 Drops" feat="地狱守卫Infernal Bulwark">
+<TD><a href="其他/beyond drops/26.5/专长.htm#Infernal_Bulwark">地狱守卫Infernal Bulwark</a></TD>
+<TD>通用</TD>
+<TD>体质、魅力</TD>
+<TD>等级4+，地狱契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="2014 体质 其他先决 单选 XGE" feat="炼狱体质Infernal Constitution">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Infernal_Constitution">炼狱体质Infernal Constitution</a></TD>
+<TD>2014</TD>
+<TD>体质</TD>
+<TD>提夫林</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 体质 魅力 等级4+ 其他先决 单选 Drops" feat="地狱怖兵Infernal Dragoon">
+<TD><a href="其他/beyond drops/26.5/专长.htm#Infernal_Dragoon">地狱怖兵Infernal Dragoon</a></TD>
+<TD>通用</TD>
+<TD>体质、魅力</TD>
+<TD>等级4+，地狱契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="位面契约 无属 其他先决 单选 Drops" feat="地狱契约Infernal Pact">
+<TD><a href="其他/beyond drops/26.5/专长.htm#Infernal_Pact">地狱契约Infernal Pact</a></TD>
+<TD>位面契约</TD>
+<TD>无</TD>
+<TD>不具有其他位面契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 DSDQ" feat="高等术法入门Initiate of High Sorcery">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Initiate_of_High_Sorcery">高等术法入门Initiate of High Sorcery</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>龙枪战役，并且是术士、法师或高等术法会大法师背景</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="通用 感知 魅力 等级4+ 属性要求 单选 PHB24" feat="领袖之证Inspiring Leader">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Inspiring_Leader">领袖之证Inspiring Leader</a></TD>
+<TD>通用</TD>
+<TD>感知、魅力</TD>
+<TD>等级4+，感知或魅力13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="拦截Interception">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Interception">拦截Interception</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 等级4+ 属性要求 单选 PHB24" feat="敏锐心灵Keen Mind">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Keen_Mind">敏锐心灵Keen Mind</a></TD>
+<TD>通用</TD>
+<TD>智力</TD>
+<TD>等级4+，智力13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 力量 体质 感知 等级4+ 其他先决 单选 BGG" feat="石巨人之敏锐Keenness of the Stone Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Keenness_of_the_Stone_Giant">石巨人之敏锐Keenness of the Stone Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、感知</TD>
+<TD>等级4+，巨人打击（岩石打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="2014 力量 敏捷 体质 等级4+ 其他先决 单选 DSDQ" feat="皇冠骑士Knight of The Crown">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Knight_of_The_Crown">皇冠骑士Knight of The Crown</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷、体质</TD>
+<TD>等级4+，索兰尼亚扈从专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 体质 感知 魅力 等级4+ 其他先决 单选 DSDQ" feat="玫瑰骑士Knight of The Rose">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Knight_of_The_Rose">玫瑰骑士Knight of The Rose</a></TD>
+<TD>2014</TD>
+<TD>体质、感知、魅力</TD>
+<TD>等级4+，索兰尼亚扈从专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 等级4+ 其他先决 单选 DSDQ" feat="圣剑骑士Knight of The Sword">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Knight_of_The_Sword">圣剑骑士Knight of The Sword</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，索兰尼亚扈从专长</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 ABH" feat="光明使者Light Bringer">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Light_Bringer">光明使者Light Bringer</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="轻甲运用Lightly Armored">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Lightly_Armored">轻甲运用Lightly Armored</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 智力 无先决 单选 PHB14" feat="语言学家Linguist">
+<TD><a href="玩家手册/自定义选项/专长.html#Linguist">语言学家Linguist</a></TD>
+<TD>2014</TD>
+<TD>智力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="活体阴影Living Shadow">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Living_Shadow">活体阴影Living Shadow</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 力量 魅力 等级4+ 其他先决 单选 FR" feat="贵族信念Lordly Resolve">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Lordly_Resolve">贵族信念Lordly Resolve</a></TD>
+<TD>通用</TD>
+<TD>力量、魅力</TD>
+<TD>等级4+，领主联盟特工专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="领主联盟特工Lords’ Alliance Agent">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Lords_Alliance_Agent">领主联盟特工Lords’ Alliance Agent</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 ABH" feat="吻痕Love Bites">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Love_Bites">吻痕Love Bites</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="幸运Lucky">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Lucky">幸运Lucky</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="巫师杀手Mage Slayer">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Mage_Slayer">巫师杀手Mage Slayer</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 AU" feat="魔法行家Magic Connoisseur">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Magic_Connoisseur">魔法行家Magic Connoisseur</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，魔法学徒专长</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 可复选 PHB24" feat="魔法学徒Magic Initiate">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Magic_Initiate">魔法学徒Magic Initiate</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>是</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="侦测龙纹Mark of Detection">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Detection">侦测龙纹Mark of Detection</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="探寻龙纹Mark of Finding">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Finding">探寻龙纹Mark of Finding</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="畜牧龙纹Mark of Handling">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Handling">畜牧龙纹Mark of Handling</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="医疗龙纹Mark of Healing">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Healing">医疗龙纹Mark of Healing</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="招待龙纹Mark of Hospitality">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Hospitality">招待龙纹Mark of Hospitality</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="创造龙纹Mark of Making">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Making">创造龙纹Mark of Making</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="通行龙纹Mark of Passage">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Passage">通行龙纹Mark of Passage</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="抄录龙纹Mark of Scribing">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Scribing">抄录龙纹Mark of Scribing</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="哨戒龙纹Mark of Sentinel">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Sentinel">哨戒龙纹Mark of Sentinel</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="阴影龙纹Mark of Shadow">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Shadow">阴影龙纹Mark of Shadow</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="暴风龙纹Mark of Storm">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Storm">暴风龙纹Mark of Storm</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="龙纹 无属 其他先决 单选 EFA" feat="守御龙纹Mark of Warding">
+<TD><a href="艾伯伦：奇械锻炉/第二章/龙纹专长.htm#Mark_of_Warding">守御龙纹Mark of Warding</a></TD>
+<TD>龙纹</TD>
+<TD>无</TD>
+<TD>艾伯伦战役，不具有其他龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="战技专家Martial Adept">
+<TD><a href="玩家手册/自定义选项/专长.html#Martial_Adept">战技专家Martial Adept</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="军用武器训练Martial Weapon Training">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Martial_Weapon_Training">军用武器训练Martial Weapon Training</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 其他先决 单选 PHB24" feat="中甲大师Medium Armor Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Medium_Armor_Master">中甲大师Medium Armor Master</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，中甲受训</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 施法要求 单选 TCE" feat="超魔法导师Metamagic Adept">
+<TD><a href="塔莎的万事坩埚/玩家选项/专长.html#Metamagic_Adept">超魔法导师Metamagic Adept</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="迷雾行者Mist Walker">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Mist_Walker">迷雾行者Mist Walker</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 其他先决 单选 PHB24" feat="中甲运用Moderately Armored">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Moderately_Armored">中甲运用Moderately Armored</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，轻甲受训</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 感知 等级4+ 单选 PHB24" feat="骑乘战斗Mounted Combatant">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Mounted_Combatant">骑乘战斗Mounted Combatant</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷、感知</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="音乐家Musician">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Musician">音乐家Musician</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 FR" feat="迷锁触碰Mythal Touched">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Mythal_Touched">迷锁触碰Mythal Touched</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="死灵专家Necromancy Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Necromancy_Adept">死灵专家Necromancy Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 智力 感知 等级4+ 属性要求 单选 PHB24" feat="观察力Observant">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Observant">观察力Observant</a></TD>
+<TD>通用</TD>
+<TD>智力、感知</TD>
+<TD>等级4+，智力或感知13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 力量 体质 其他先决 单选 XGE" feat="兽人狂怒Orcish Fury">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Orcish_Fury">兽人狂怒Orcish Fury</a></TD>
+<TD>2014</TD>
+<TD>力量、体质</TD>
+<TD>半兽人</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 力量 感知 魅力 等级4+ 其他先决 单选 FR" feat="教团韧性Order's Resilience">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Orders_Resilience">教团韧性Order's Resilience</a></TD>
+<TD>通用</TD>
+<TD>力量、感知、魅力</TD>
+<TD>等级4+，新锻臂铠专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 AU" feat="异界魔宠Otherworldly Familiar">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Otherworldly_Familiar">异界魔宠Otherworldly Familiar</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，魔宠密友专长</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="2014 任意属 等级4+ 其他先决 单选 SO" feat="外域使节Outlands Envoy">
+<TD><a href="印记城与外域/第一章/专长.htm#Outlands_Envoy">外域使节Outlands Envoy</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>等级4+ ，外层位面后裔（外域）专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 Drops" feat="集群战斗Pack Fighting">
+<TD><a href="其他/beyond drops/26.7/战斗风格专长.htm#Pack_Fighting">集群战斗Pack Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="穿刺者Piercer">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Piercer">穿刺者Piercer</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 SO" feat="位面漫游者Planar Wanderer">
+<TD><a href="印记城与外域/第一章/专长.htm#Planar_Wanderer">位面漫游者Planar Wanderer</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+ ，外层位面后裔专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="通用 敏捷 智力 等级4+ 单选 PHB24" feat="毒师Poisoner">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Poisoner">毒师Poisoner</a></TD>
+<TD>通用</TD>
+<TD>敏捷、智力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="长柄武器大师Polearm Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Polearm_Master">长柄武器大师Polearm Master</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="穿界者Portal Jumper">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Portal_Jumper">穿界者Portal Jumper</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 EFA" feat="强效龙纹Potent Dragonmark">
+<TD><a href="艾伯伦：奇械锻炉/第二章/通用专长.htm#Potent_Dragonmark">强效龙纹Potent Dragonmark</a></TD>
+<TD>通用</TD>
+<TD>施法属性</TD>
+<TD>等级4+，任意龙纹专长</TD>
+<TD>否</TD>
+<TD>EFA</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 XGE" feat="天赋异禀Prodigy">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Prodigy">天赋异禀Prodigy</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>半精灵、半兽人、或人类</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 Drops" feat="俯卧战斗Prone Fighting">
+<TD><a href="其他/beyond drops/26.7/战斗风格专长.htm#Prone_Fighting">俯卧战斗Prone Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="守护Protection">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Protection">守护Protection</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 其他先决 单选 FR" feat="紫龙指挥官Purple Dragon Commandant">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Purple_Dragon_Commandant">紫龙指挥官Purple Dragon Commandant</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，紫龙新兵专长或军用武器熟练</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="紫龙新兵Purple Dragon Rook">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Purple_Dragon_Rook">紫龙新兵Purple Dragon Rook</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 ABH" feat="残尸败蜕Putrefy">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Putrefy">残尸败蜕Putrefy</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 ABH" feat="咎罪责难Rebuke">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Rebuke">咎罪责难Rebuke</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 PHB24" feat="强健身心Resilient">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Resilient">强健身心Resilient</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 力量 敏捷 其他先决 单选 ERLW" feat="英魂之刃Revenant Blade">
+<TD><a href="艾伯伦：从终末战争中崛起/第一章/种族/精灵.htm#Revenant_Blade">英魂之刃Revenant Blade</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>精灵</TD>
+<TD>否</TD>
+<TD>ERLW</TD>
+</TR>
+<TR tags="2014 任意属 等级4+ 其他先决 单选 SO" feat="公义传承者Righteous Heritor">
+<TD><a href="印记城与外域/第一章/专长.htm#Righteous_Heritor">公义传承者Righteous Heritor</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>等级4+ ，外层位面后裔（善良外层位面）专长</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 属性要求 单选 PHB24" feat="仪式施法者Ritual Caster">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Ritual_Caster">仪式施法者Ritual Caster</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，智力、感知或魅力13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 施法要求 其他先决 单选 BGG" feat="符文塑形者Rune Shaper">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Rune_Shaper">符文塑形者Rune Shaper</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>施法特性或符文雕刻者背景</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="凶蛮打手Savage Attacker">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Savage_Attacker">凶蛮打手Savage Attacker</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 SO" feat="外层位面后裔Scion of the Outer Planes">
+<TD><a href="印记城与外域/第一章/专长.htm#Scion_of_the_Outer_Planes">外层位面后裔Scion of the Outer Planes</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>异度风景战役</TD>
+<TD>否</TD>
+<TD>SO</TD>
+</TR>
+<TR tags="2014 敏捷 体质 魅力 其他先决 单选 XGE" feat="花开二度Second Chance">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Second_Chance">花开二度Second Chance</a></TD>
+<TD>2014</TD>
+<TD>敏捷、体质、魅力</TD>
+<TD>半身人</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="第二面目Second Skin">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Second_Skin">第二面目Second Skin</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 PHB24" feat="哨兵Sentinel">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Sentinel">哨兵Sentinel</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="位面契约 无属 其他先决 单选 Drops" feat="暗影契约Shadow Pact">
+<TD><a href="其他/beyond drops/26.10/专长.htm#Shadow_Pact">暗影契约Shadow Pact</a></TD>
+<TD>位面契约</TD>
+<TD>无</TD>
+<TD>不具有其他位面契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 PHB24" feat="影界触碰Shadow Touched">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Shadow_Touched">影界触碰Shadow Touched</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 感知 等级4+ 其他先决 单选 Drops" feat="暗影诱捕者Shadow Trapper">
+<TD><a href="其他/beyond drops/26.10/专长.htm#Shadow_Trapper">暗影诱捕者Shadow Trapper</a></TD>
+<TD>通用</TD>
+<TD>力量、感知</TD>
+<TD>等级4+，暗影契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 其他先决 单选 Drops" feat="暗影编织者Shadow Weaver">
+<TD><a href="其他/beyond drops/26.10/专长.htm#Shadow_Weaver">暗影编织者Shadow Weaver</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，暗影契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 LFL" feat="影原咒者Shadowmoor Hexer">
+<TD><a href="被遗忘的国度/洛温初光/专长.htm#Shadowmoor_Hexer">影原咒者Shadowmoor Hexer</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>LFL</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 RHW" feat="锐眼Sharp Eye">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/起源专长.htm#Sharp_Eye">锐眼Sharp Eye</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 敏捷 等级4+ 属性要求 单选 PHB24" feat="神射手Sharpshooter">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Sharpshooter">神射手Sharpshooter</a></TD>
+<TD>通用</TD>
+<TD>敏捷</TD>
+<TD>等级4+，敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 等级4+ 其他先决 单选 PHB24" feat="盾牌大师Shield Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Shield_Master">盾牌大师Shield Master</a></TD>
+<TD>通用</TD>
+<TD>力量</TD>
+<TD>等级4+，盾牌受训</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 其他先决 单选 Drops" feat="移形斗士Shifting Combatant">
+<TD><a href="其他/beyond drops/26.7/通用专长.htm#Shifting_Combatant">移形斗士Shifting Combatant</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，武器精通特性</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 单选 PHB24" feat="技艺专家Skill Expert">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Skill_Expert">技艺专家Skill Expert</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 可复选 PHB24" feat="熟习Skilled">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Skilled">熟习Skilled</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>是</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 敏捷 等级4+ 属性要求 单选 PHB24" feat="隐伏者Skulker">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Skulker">隐伏者Skulker</a></TD>
+<TD>通用</TD>
+<TD>敏捷</TD>
+<TD>等级4+，敏捷13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="劈砍者Slasher">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Slasher">劈砍者Slasher</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 AU" feat="慰疗魔宠Soothing Familiar">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Soothing_Familiar">慰疗魔宠Soothing Familiar</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，魔宠密友专长</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="2014 力量 感知 魅力 等级4+ 其他先决 单选 BGG" feat="风暴巨人之灵魂Soul of the Storm Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Soul_of_the_Storm_Giant">风暴巨人之灵魂Soul of the Storm Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、感知、魅力</TD>
+<TD>等级4+，巨人打击（风暴打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="通用 敏捷 体质 等级4+ 属性要求 单选 PHB24" feat="飙速跑者Speedy">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Speedy">飙速跑者Speedy</a></TD>
+<TD>通用</TD>
+<TD>敏捷、体质</TD>
+<TD>等级4+，敏捷或体质13+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 敏捷 体质 等级4+ 单选 AU" feat="法术抗性Spell Resistant">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Spell_Resistant">法术抗性Spell Resistant</a></TD>
+<TD>通用</TD>
+<TD>敏捷、体质</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 PHB24" feat="法术射手Spell Sniper">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Spell_Sniper">法术射手Spell Sniper</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="法术诡计Spell Subterfuge">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Spell_Subterfuge">法术诡计Spell Subterfuge</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 其他先决 单选 FR" feat="咒火专家Spellfire Adept">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Spellfire_Adept">咒火专家Spellfire Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，咒火火花专长或施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="咒火火花Spellfire Spark">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Spellfire_Spark">咒火火花Spellfire Spark</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="2014 力量 敏捷 其他先决 单选 XGE" feat="低身机敏Squat Nimbleness">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Squat_Nimbleness">低身机敏Squat Nimbleness</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>矮人或小型种族</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 DSDQ" feat="索兰尼亚扈从Squire of Solamnia">
+<TD><a href="龙枪：龙后之影/创立角色/新专长.htm#Squire_of_Solamnia">索兰尼亚扈从Squire of Solamnia</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>龙枪战役，并且是战士、圣武士或索兰尼亚骑士背景</TD>
+<TD>否</TD>
+<TD>DSDQ</TD>
+</TR>
+<TR tags="通用 敏捷 感知 等级4+ 属性要求 其他先决 单选 WOW" feat="醉八仙Stragger and Sway">
+<TD><a href="魔兽世界/第一章/专长/武僧专长.htm#Stragger_and_Sway">醉八仙Stragger and Sway</a></TD>
+<TD>通用</TD>
+<TD>敏捷、感知</TD>
+<TD>等级4+，敏捷13+且感知13+</TD>
+<TD>否</TD>
+<TD>WOW</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 FR" feat="街头正义Street Justice">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Street_Justice">街头正义Street Justice</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 BGG" feat="巨人打击Strike of the Giants">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Strike_of_the_Giants">巨人打击Strike of the Giants</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>军用武器熟练或巨人养子背景</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 SCC" feat="斯翠海文学徒Strixhaven Initiate">
+<TD><a href="斯翠海文：混沌研习/玩家选项/专长.html#Strixhaven_Initiate">斯翠海文学徒Strixhaven Initiate</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>SCC</TD>
+</TR>
+<TR tags="2014 无属 等级4+ 其他先决 单选 SCC" feat="斯翠海文苑像Strixhaven Mascot">
+<TD><a href="斯翠海文：混沌研习/玩家选项/专长.html#Strixhaven_Mascot">斯翠海文苑像Strixhaven Mascot</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>等级4+， 斯翠海文学徒专长</TD>
+<TD>否</TD>
+<TD>SCC</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 RHW" feat="幸存者Survivor">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/起源专长.htm#Survivor">幸存者Survivor</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 MTF" feat="斯涅布力魔法Svirfneblin Magic">
+<TD><a href="魔邓肯的众敌卷册/玩家可用种族/侏儒亚种（玩家可选）.html#Svirfneblin_Magic">斯涅布力魔法Svirfneblin Magic</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>侏儒（地底侏儒）</TD>
+<TD>否</TD>
+<TD>MTF</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="共生存在Symbiotic Being">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Symbiotic_Being">共生存在Symbiotic Being</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 属性要求 单选 Drops" feat="战术斗士Tactical Combatant">
+<TD><a href="其他/beyond drops/26.7/通用专长.htm#Tactical_Combatant">战术斗士Tactical Combatant</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+，力量或敏捷13+</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="酒馆斗殴者Tavern Brawler">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Tavern_Brawler">酒馆斗殴者Tavern Brawler</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 PHB24" feat="念动力Telekinetic">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Telekinetic">念动力Telekinetic</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 PHB24" feat="心灵感应Telepathic">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Telepathic">心灵感应Telepathic</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="投掷武器战斗Thrown Weapon Fighting">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Thrown_Weapon_Fighting">投掷武器战斗Thrown Weapon Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 ABH" feat="无休狂宴Tireless Reveler">
+<TD><a href="被遗忘的国度/阿斯代伦/起源专长.htm#Tireless_Reveler">无休狂宴Tireless Reveler</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="死亡之触Touch of Death">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Touch_of_Death">死亡之触Touch of Death</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 PHB24" feat="健壮Tough">
+<TD><a href="玩家手册2024/专长/起源专长.htm#Tough">健壮Tough</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 AU" feat="变化专家Transmutation Adept">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Transmutation_Adept">变化专家Transmutation Adept</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 AU" feat="万化本质Transmuted Anatomy">
+<TD><a href="启封奥秘/第一章/专长/起源专长.htm#Transmuted_Anatomy">万化本质Transmuted Anatomy</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 ABH" feat="祸国叛心Treacherous Allure">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Treacherous_Allure">祸国叛心Treacherous Allure</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="双武器战斗Two-Weapon Fighting">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Two_Weapon_Fighting">双武器战斗Two-Weapon Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="新锻臂铠Tyro of the Gauntlet">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Tyro_of_the_Gauntlet">新锻臂铠Tyro of the Gauntlet</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="战斗风格 无属 战斗风格先决 单选 PHB24" feat="徒手战斗Unarmed Fighting">
+<TD><a href="玩家手册2024/专长/战斗风格专长.htm#Unarmed_Fighting">徒手战斗Unarmed Fighting</a></TD>
+<TD>战斗风格</TD>
+<TD>无</TD>
+<TD>战斗风格特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="位面契约 无属 其他先决 单选 Drops" feat="上层位面契约Upper Planes Pact">
+<TD><a href="其他/beyond drops/26.11/专长.htm#Upper_Planes_Pact">上层位面契约Upper Planes Pact</a></TD>
+<TD>位面契约</TD>
+<TD>无</TD>
+<TD>不具有其他位面契约专长</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 ABH" feat="吸血鬼猎人Vampire Hunter">
+<TD><a href="被遗忘的国度/阿斯代伦/起源专长.htm#Vampire_Hunter">吸血鬼猎人Vampire Hunter</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 单选 ABH" feat="吸血鬼触碰Vampire Touched">
+<TD><a href="被遗忘的国度/阿斯代伦/通用专长.htm#Vampire_Touched">吸血鬼触碰Vampire Touched</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 ABH" feat="吸血鬼玩物Vampire's Plaything">
+<TD><a href="被遗忘的国度/阿斯代伦/起源专长.htm#Vampires_Plaything">吸血鬼玩物Vampire's Plaything</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>ABH</TD>
+</TR>
+<TR tags="2014 力量 体质 感知 等级4+ 其他先决 单选 BGG" feat="山丘巨人之健强Vigor of the Hill Giant">
+<TD><a href="巨人之荣耀/角色选项/专长.htm#Vigor_of_the_Hill_Giant">山丘巨人之健强Vigor of the Hill Giant</a></TD>
+<TD>2014</TD>
+<TD>力量、体质、感知</TD>
+<TD>等级4+，巨人打击（山丘打击）专长</TD>
+<TD>否</TD>
+<TD>BGG</TD>
+</TR>
+<TR tags="通用 智力 感知 魅力 等级4+ 施法要求 单选 PHB24" feat="战地施法者War Caster">
+<TD><a href="玩家手册2024/专长/通用专长.htm#War_Caster">战地施法者War Caster</a></TD>
+<TD>通用</TD>
+<TD>智力、感知、魅力</TD>
+<TD>等级4+，施法或契约魔法特性</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="通用 任意属 等级4+ 其他先决 单选 AU" feat="尚武魔宠Warlike Familiar">
+<TD><a href="启封奥秘/第一章/专长/通用专长.htm#Warlike_Familiar">尚武魔宠Warlike Familiar</a></TD>
+<TD>通用</TD>
+<TD>任意</TD>
+<TD>等级4+，魔宠密友专长</TD>
+<TD>否</TD>
+<TD>AU</TD>
+</TR>
+<TR tags="黑暗赠礼 无属 其他先决 单选 RHW" feat="监视者Watchers">
+<TD><a href="鸦阁魔域：魔障深藏/第一章/专长/黑暗赠礼.htm#Watchers">监视者Watchers</a></TD>
+<TD>黑暗赠礼</TD>
+<TD>无</TD>
+<TD>鸦阁魔域战役</TD>
+<TD>否</TD>
+<TD>RHW</TD>
+</TR>
+<TR tags="通用 力量 敏捷 等级4+ 单选 PHB24" feat="武器大师Weapon Master">
+<TD><a href="玩家手册2024/专长/通用专长.htm#Weapon_Master">武器大师Weapon Master</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷</TD>
+<TD>等级4+</TD>
+<TD>否</TD>
+<TD>PHB24</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 XGE" feat="木精灵魔法Wood Elf Magic">
+<TD><a href="珊娜萨的万事指南/角色选项/种族专长.html#Wood_Elf_Magic">木精灵魔法Wood Elf Magic</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>精灵（木精灵）</TD>
+<TD>否</TD>
+<TD>XGE</TD>
+</TR>
+<TR tags="通用 力量 敏捷 体质 等级4+ 其他先决 单选 Drops" feat="伊斯加德武者Ysgardian Warrior">
+<TD><a href="其他/beyond drops/26.11/专长.htm#Ysgardian_Warrior">伊斯加德武者Ysgardian Warrior</a></TD>
+<TD>通用</TD>
+<TD>力量、敏捷、体质</TD>
+<TD>等级4+，上层位面契约</TD>
+<TD>否</TD>
+<TD>Drops</TD>
+</TR>
+<TR tags="起源 无属 无先决 单选 FR" feat="散塔林会暴徒Zhentarim Ruffian">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/起源专长.htm#Zhentarim_Ruffian">散塔林会暴徒Zhentarim Ruffian</a></TD>
+<TD>起源</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="通用 敏捷 魅力 等级4+ 其他先决 单选 FR" feat="散塔林会战术Zhentarim Tactics">
+<TD><a href="被遗忘的国度/费伦英雄/第一章/专长/通用专长.htm#Zhentarim_Tactics">散塔林会战术Zhentarim Tactics</a></TD>
+<TD>通用</TD>
+<TD>敏捷、魅力</TD>
+<TD>等级4+，散塔林会暴徒专长</TD>
+<TD>否</TD>
+<TD>FR</TD>
+</TR>
+<TR tags="2014 体质 其他先决 单选 ERLW" feat="异种龙纹Aberrant Dragonmark">
+<TD><a class="legacy" href="艾伯伦：从终末战争中崛起/第一章/龙纹/异种龙纹.htm#Aberrant_Dragonmark">异种龙纹Aberrant Dragonmark</a></TD>
+<TD>2014</TD>
+<TD>体质</TD>
+<TD>没有其他龙纹</TD>
+<TD>否</TD>
+<TD>ERLW</TD>
+</TR>
+<TR tags="2014 魅力 无先决 单选 PHB14" feat="演员Actor">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Actor">演员Actor</a></TD>
+<TD>2014</TD>
+<TD>魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="警觉Alert">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Alert">警觉Alert</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 无先决 单选 PHB14" feat="运动员Athlete">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Athlete">运动员Athlete</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="冲锋手Charger">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Charger">冲锋手Charger</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 体质 感知 无先决 单选 TCE" feat="大厨Chef">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Chef">大厨Chef</a></TD>
+<TD>2014</TD>
+<TD>体质、感知</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="强弩专家Crossbow Expert">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Crossbow_Expert">强弩专家Crossbow Expert</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 体质 无先决 单选 TCE" feat="粉碎者Crusher">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Crusher">粉碎者Crusher</a></TD>
+<TD>2014</TD>
+<TD>力量、体质</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 属性要求 其他先决 单选 PHB14" feat="防御式决斗Defensive Duelist">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Defensive_Duelist">防御式决斗Defensive Duelist</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>敏捷 13 或更高</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="双持客Dual Wielder">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Dual_Wielder">双持客Dual Wielder</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 体质 无先决 单选 PHB14" feat="耐性Durable">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Durable">耐性Durable</a></TD>
+<TD>2014</TD>
+<TD>体质</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 其他先决 可复选 PHB14" feat="元素导师Elemental Adept">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Elemental_Adept">元素导师Elemental Adept</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>至少可以施展一个法术</TD>
+<TD>是</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 无先决 单选 TCE" feat="妖精触碰Fey Touched">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Fey_Touched">妖精触碰Fey Touched</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 属性要求 其他先决 单选 PHB14" feat="擒抱者Grappler">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Grappler">擒抱者Grappler</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>力量 13 或更高</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="巨武器大师Great Weapon Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Great_Weapon_Master">巨武器大师Great Weapon Master</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="医疗师Healer">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Healer">医疗师Healer</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 其他先决 单选 PHB14" feat="重甲运用Heavily Armored">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Heavily_Armored">重甲运用Heavily Armored</a></TD>
+<TD>2014</TD>
+<TD>力量</TD>
+<TD>中甲熟练项</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 其他先决 单选 PHB14" feat="重甲大师Heavy Armor Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Heavy_Armor_Master">重甲大师Heavy Armor Master</a></TD>
+<TD>2014</TD>
+<TD>力量</TD>
+<TD>重甲熟练项</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 属性要求 其他先决 单选 PHB14" feat="领袖之证Inspiring Leader">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Inspiring_Leader">领袖之证Inspiring Leader</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>魅力 13 或更高</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 智力 无先决 单选 PHB14" feat="敏锐心灵Keen Mind">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Keen_Mind">敏锐心灵Keen Mind</a></TD>
+<TD>2014</TD>
+<TD>智力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 无先决 单选 PHB14" feat="轻甲运用Lightly Armored">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Lightly_Armored">轻甲运用Lightly Armored</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="幸运Lucky">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Lucky">幸运Lucky</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="巫师杀手Mage Slayer">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Mage_Slayer">巫师杀手Mage Slayer</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="魔法学徒Magic Initiate">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Magic_Initiate">魔法学徒Magic Initiate</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 PHB14" feat="中甲大师Medium Armor Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Medium_Armor_Master">中甲大师Medium Armor Master</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>中甲熟练项</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="灵活移动Mobile">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Mobile">灵活移动Mobile</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 其他先决 单选 PHB14" feat="中甲运用Moderately Armored">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Moderately_Armored">中甲运用Moderately Armored</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>轻甲熟练项</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="骑乘战斗Mounted Combatant">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Mounted_Combatant">骑乘战斗Mounted Combatant</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 智力 感知 无先决 单选 PHB14" feat="观察力Observant">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Observant">观察力Observant</a></TD>
+<TD>2014</TD>
+<TD>智力、感知</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 无先决 单选 TCE" feat="穿刺者Piercer">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Piercer">穿刺者Piercer</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 TCE" feat="毒师Poisoner">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Poisoner">毒师Poisoner</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="长柄武器大师Polearm Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Polearm_Master">长柄武器大师Polearm Master</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="强健身心Resilient">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Resilient">强健身心Resilient</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 属性要求 其他先决 单选 PHB14" feat="仪式施法者Ritual Caster">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Ritual_Caster">仪式施法者Ritual Caster</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>智力或感知为 13 或更高</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="凶蛮打手Savage Attacker">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Savage_Attacker">凶蛮打手Savage Attacker</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="哨兵Sentinel">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Sentinel">哨兵Sentinel</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 无先决 单选 TCE" feat="影界触碰Shadow Touched">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Shadow_Touched">影界触碰Shadow Touched</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="神射手Sharpshooter">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Sharpshooter">神射手Sharpshooter</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="盾牌大师Shield Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Shield_Master">盾牌大师Shield Master</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 任意属 无先决 单选 TCE" feat="技艺专家Skill Expert">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Skill_Expert">技艺专家Skill Expert</a></TD>
+<TD>2014</TD>
+<TD>任意</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="熟习Skilled">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Skilled">熟习Skilled</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 属性要求 其他先决 单选 PHB14" feat="隐伏者Skulker">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Skulker">隐伏者Skulker</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>敏捷 13 或更高</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 无先决 单选 TCE" feat="劈砍者Slasher">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Slasher">劈砍者Slasher</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 PHB14" feat="法术射手Spell Sniper">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Spell_Sniper">法术射手Spell Sniper</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>至少可以施展一个法术</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 体质 无先决 单选 PHB14" feat="斗殴高手Tavern Brawler">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Tavern_Brawler">斗殴高手Tavern Brawler</a></TD>
+<TD>2014</TD>
+<TD>力量、体质</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 无先决 单选 TCE" feat="念动力Telekinetic">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Telekinetic">念动力Telekinetic</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 智力 感知 魅力 无先决 单选 TCE" feat="心电感应Telepathic">
+<TD><a class="legacy" href="塔莎的万事坩埚/玩家选项/专长.html#Telepathic">心电感应Telepathic</a></TD>
+<TD>2014</TD>
+<TD>智力、感知、魅力</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>TCE</TD>
+</TR>
+<TR tags="2014 无属 无先决 单选 PHB14" feat="健壮Tough">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Tough">健壮Tough</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 无属 其他先决 单选 PHB14" feat="战地施法者War Caster">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#War_Caster">战地施法者War Caster</a></TD>
+<TD>2014</TD>
+<TD>无</TD>
+<TD>至少可以施展一个法术</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+<TR tags="2014 力量 敏捷 无先决 单选 PHB14" feat="武器大师Weapon Master">
+<TD><a class="legacy" href="玩家手册/自定义选项/专长.html#Weapon_Master">武器大师Weapon Master</a></TD>
+<TD>2014</TD>
+<TD>力量、敏捷</TD>
+<TD>无</TD>
+<TD>否</TD>
+<TD>PHB14</TD>
+</TR>
+</table>
+
+<script type="text/javascript">
+createTableSearcher({ tableId: "featTable", nameAttr: "feat", anyGroups: ["category", "ability", "prereq", "repeatable", "book"], hasCR: false });
+</script>
+</body>
+</html>
