@@ -2,6 +2,8 @@ import os
 import re
 from tkinter import Tk, filedialog
 
+from 速查生成公共库 import decode_html_bytes
+
 # ===== 开关 =====
 EXPORT_CHINESE_NAMES = False  # 是否导出中文名列表
 
@@ -45,12 +47,40 @@ def extract_chinese_name(full_name: str):
     return None
 
 
+# ===== 读取/写回（自动识别编码，保留原 BOM） =====
+def read_html_file(file_path: str):
+    with open(file_path, mode="rb") as f:
+        raw = f.read()
+
+    content = decode_html_bytes(raw, file_path).lstrip("\ufeff")
+
+    bom = b""
+    while raw.startswith(b"\xef\xbb\xbf"):
+        bom += b"\xef\xbb\xbf"
+        raw = raw[3:]
+
+    if bom:
+        encoding = "utf-8"
+    else:
+        try:
+            raw.decode("gbk")
+            encoding = "gbk"
+        except UnicodeDecodeError:
+            encoding = "utf-8"
+
+    return content, encoding, bom
+
+
+def write_html_file(file_path: str, content: str, encoding: str, bom: bytes):
+    with open(file_path, mode="wb") as f:
+        f.write(bom + content.encode(encoding))
+
+
 # ===== 处理文件 =====
 def process_file(file_path: str):
     global total_h5, added_id, fixed_id, kept_id, failed
 
-    with open(file_path, mode="r", encoding="gbk") as f:
-        content = f.read()
+    content, encoding, bom = read_html_file(file_path)
 
     pattern = re.compile(r"<H5(.*?)>(.*?)</H5>", re.DOTALL | re.IGNORECASE)
 
@@ -65,11 +95,11 @@ def process_file(file_path: str):
         # 去掉 HTML 标签
         inner_text = re.sub(r'<.*?>', '', inner).strip()
 
-        cn_name = extract_chinese_name(inner)
+        cn_name = extract_chinese_name(inner_text)
         if cn_name:
             chinese_names.add(cn_name)
 
-        english_name = extract_english_name(inner)
+        english_name = extract_english_name(inner_text)
 
         if not english_name:
             failed += 1
@@ -97,8 +127,7 @@ def process_file(file_path: str):
     new_content = pattern.sub(replace_func, content)
 
     if new_content != content:
-        with open(file_path, mode="w", encoding="gbk") as f:
-            f.write(new_content)
+        write_html_file(file_path, new_content, encoding, bom)
 
 
 # ===== 批量处理 =====

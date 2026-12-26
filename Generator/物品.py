@@ -160,6 +160,7 @@ OFFICIAL_ATTUNEMENT_WHITELIST: frozenset[str] = frozenset(
 # ============================================================
 
 THIRD_ITEM_FILES: list[str] = [
+    "第三方/德拉肯海姆/附录D",
     "第三方/谦卑林/魔法物品.htm",
     "第三方/狮鹫的鞍中珍宝Ⅱ/魔法物品",
     "第三方/德城怪物/附录E",
@@ -175,6 +176,7 @@ THIRD_ITEM_FILES: list[str] = [
 ]
 
 THIRD_SOURCE_TAG: dict[str, str] = {
+    "德拉肯海姆": "德城",
     "谦卑林": "谦卑林战役",
     "狮鹫的鞍中珍宝Ⅱ": "狮鹫Ⅱ",
     "德城怪物": "德城怪物",
@@ -239,7 +241,7 @@ THIRD_SUBTYPE_WHITELIST: frozenset[str] = frozenset(
 坐骑用重甲
 护甲 武器 竖琴 里拉琴
 箭矢 弩矢
-没有特殊和双手词条的近战武器
+没有特殊和双手词条的近战武器 造成钝击伤害的近战武器
 中甲（兽皮甲除外）
 多种
 """.split()
