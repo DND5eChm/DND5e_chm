@@ -7,13 +7,15 @@ DND5e 不全书 - 统一魔法物品速查生成器
 
 规则说明：
 - 跨来源同名重印（相同 item_id、不同来源）与法术表一致：同时保留新旧版本，最新来源为现行版，旧版标记 class="legacy" 并在表尾归档。
+- 补充关系白名单（legacy_exempt）：同名但属于补充/并列关系的条目（如魔兽世界的异能塑像与城主指南24的异能塑像），
+  白名单内的来源各自独立成组、均作为现行版保留，不标记 legacy、不归档表尾。
 - 同来源内出现重复 item_id 时按后出现者覆盖，并在报告中显式告警。
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 import os
 import re
@@ -82,6 +84,7 @@ OFFICIAL_ITEM_FILES: list[str] = [
     "艾伯伦：从终末战争中崛起/第五章",
     "启封奥秘/第五章",
     "DNDBeyond/错位怪物2/魔法物品.htm",
+    "魔兽世界/第三章/魔法物品",
 ]
 
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
@@ -93,6 +96,7 @@ OFFICIAL_SOURCE_TAG: dict[str, str] = {
     "费伦冒险": "FR",
     "耐瑟瑞尔": "NF",
     "艾伯伦：奇械锻炉": "EFA",
+    "魔兽世界": "WOW",
     "错位怪物2": "错位2",
 }
 
@@ -103,8 +107,9 @@ OFFICIAL_SOURCE_DATE: dict[str, date] = {
     "FR": date(2025, 11, 11),
     "NF": date(2025, 11, 11),
     "EFA": date(2025, 12, 19),
-    "错位2": date(2026, 1, 1),
     "AU": date(2026, 9, 3),
+    "WOW": date(2026, 11, 3),
+    "错位2": date(2026, 12, 1),
 }
 
 OFFICIAL_RARITY_TAG_MAP: dict[str, str] = {
@@ -149,7 +154,7 @@ OFFICIAL_ATTUNEMENT_WHITELIST: frozenset[str] = frozenset(
 术士 法师 魔契师 奇械师
 野蛮人 武僧 战士 游荡者 施法者 矮人 战俑 类人生物
 持有守御龙纹的生物 持有抄录龙纹的生物 持有探寻龙纹的生物
-武器选择的生物 与矮人腰带维持同调的生物
+武器选择的生物 与矮人腰带维持同调的生物 其创造者
 缺失一眼 缺失手 缺失腿 缺失臂
 """.split()
 )
@@ -165,6 +170,7 @@ THIRD_ITEM_FILES: list[str] = [
     "第三方/狮鹫的鞍中珍宝Ⅱ/魔法物品",
     "第三方/德城怪物/附录E",
     "第三方/歪曲之月/附录B",
+    "第三方/憎恶魔窟/冒险工具书/魔法物品",
     "第三方/惊奇单次冒险/魔法物品.htm",
     "第三方/拳斗士/魔法物品.htm",
     "第三方/瓦尔达的秘密尖塔/玩家包1/魔法物品.htm",
@@ -173,6 +179,7 @@ THIRD_ITEM_FILES: list[str] = [
     "第三方/人人死/附录A：魔法道具.htm",
     "第三方/吸血鬼：避世潜藏/新装备.htm",
     "第三方/魔战士/附录C：魔法物品.htm",
+    
 ]
 
 THIRD_SOURCE_TAG: dict[str, str] = {
@@ -183,6 +190,7 @@ THIRD_SOURCE_TAG: dict[str, str] = {
     "玩家包1": "尖塔Ⅰ",
     "玩家包2": "尖塔Ⅱ",
     "歪曲之月": "歪月",
+    "憎恶魔窟": "魔窟",
     "惊奇单次冒险": "惊奇一发",
     "拳斗士": "拳斗士",
     "人人死": "人人死",
@@ -256,10 +264,27 @@ THIRD_ATTUNEMENT_WHITELIST: frozenset[str] = frozenset(
 半精灵 妖精 小型类人 精灵 矮人
 中立阵营的生物 善良阵营的施法者 善良阵营的生物
 感知13+的生物 敏捷17+的生物 智力17+的生物 力量15+的生物
-缺失眼 缺失手 缺失腿 缺失臂
+缺失眼 缺失手 缺失腿 缺失臂 
 善良阵营的龙裔 中立阵营的龙裔 邪恶阵营的龙裔 非守序阵营的龙裔
 """.split()
 )
+
+
+# ============================================================
+# 补充关系白名单（豁免 legacy 归档）
+# ============================================================
+
+# 同名但并非重印、而是补充/并列关系的魔法物品：白名单内的来源均保留为现行版，
+# 不标记 class="legacy"，也不归档到表尾。与法术.py 的 legacy_exempt 写法一致：
+#   "item_id@source_tag"  精确匹配某来源（推荐）
+#   "item_id"             该 ID 在所有来源均豁免
+# value 为说明用组名，仅用于分组标识。
+OFFICIAL_ITEM_LEGACY_EXEMPT: dict[str, str] = {
+    "Figurine_of_Wondrous_Power@DMG24": "异能塑像_城主指南2024",
+    "Figurine_of_Wondrous_Power@WOW": "异能塑像_魔兽世界",
+}
+
+THIRD_ITEM_LEGACY_EXEMPT: dict[str, str] = {}
 
 
 # ============================================================
@@ -290,6 +315,7 @@ class MagicItemProfile:
     header_title: str
     rarity_options: list[tuple[str, str]]
     category_values: list[str]
+    legacy_exempt: dict[str, str] = field(default_factory=dict)
 
 
 OFFICIAL_PROFILE = MagicItemProfile(
@@ -315,6 +341,7 @@ OFFICIAL_PROFILE = MagicItemProfile(
     header_title="Bahamut's All Treasure Trove",
     rarity_options=RARITY_OPTIONS_OFFICIAL,
     category_values=CATEGORY_OPTIONS_OFFICIAL,
+    legacy_exempt=OFFICIAL_ITEM_LEGACY_EXEMPT,
 )
 
 THIRD_PROFILE = MagicItemProfile(
@@ -340,6 +367,7 @@ THIRD_PROFILE = MagicItemProfile(
     header_title="Bahamut's Otherworldly Treasure Trove",
     rarity_options=RARITY_OPTIONS_THIRD,
     category_values=CATEGORY_OPTIONS_THIRD,
+    legacy_exempt=THIRD_ITEM_LEGACY_EXEMPT,
 )
 
 
@@ -608,16 +636,37 @@ def run_profile(
     for item in raw_big_dict.values():
         item_groups[item.item_id].append(item)
 
+    # 补充关系白名单：命中的 (item_id, source) 拆为独立组，均不标记 legacy
+    exempt_keys: set[str] = set()
+    for item in raw_big_dict.values():
+        composite = f"{item.item_id}@{item.source}"
+        if composite in profile.legacy_exempt or item.item_id in profile.legacy_exempt:
+            exempt_keys.add(composite)
+
     all_items: list[MagicItem] = []
     for group in item_groups.values():
-        if profile.legacy_mode == "source_date":
-            group.sort(key=lambda it: (it.source_date, it.parse_order), reverse=True)
-        else:
-            group.sort(key=lambda it: it.parse_order, reverse=True)
+        normal_group: list[MagicItem] = []
+        exempt_groups: dict[str, list[MagicItem]] = defaultdict(list)
+        for item in group:
+            composite = f"{item.item_id}@{item.source}"
+            if composite in exempt_keys:
+                exempt_groups[composite].append(item)
+            else:
+                normal_group.append(item)
 
-        for idx, item in enumerate(group):
-            item.legacy = (idx != 0)
-            all_items.append(item)
+        subgroups: list[list[MagicItem]] = [normal_group]
+        subgroups.extend(exempt_groups[k] for k in sorted(exempt_groups))
+        for sub in subgroups:
+            if not sub:
+                continue
+            if profile.legacy_mode == "source_date":
+                sub.sort(key=lambda it: (it.source_date, it.parse_order), reverse=True)
+            else:
+                sub.sort(key=lambda it: it.parse_order, reverse=True)
+
+            for idx, item in enumerate(sub):
+                item.legacy = (idx != 0) and (f"{item.item_id}@{item.source}" not in exempt_keys)
+                all_items.append(item)
 
     # 现行版本按英文名首字母排前，旧版(legacy)按英文名首字母归档至表尾
     all_items.sort(key=lambda x: (1 if x.legacy else 0, x.name_en.lower(), x.source))

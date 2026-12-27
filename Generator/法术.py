@@ -87,6 +87,7 @@ OFFICIAL_SPELL_FILES: list[str] = [
     "被遗忘的国度/费伦英雄/第五章/新法术.htm",
     "启封奥秘/第二章",
     "魔兽世界/第一章/法术",
+    "魔兽世界/第二章/精灵.htm",
 ]
 
 OFFICIAL_SOURCE_TAG: dict[str, str] = {
