@@ -1,10 +1,11 @@
 name: WCP validation
 on:
+  push:
+    branches: [feature/wcp-tools]
   pull_request:
     paths:
       - '*.wcp'
-      - 'tools/wcp.py'
-      - 'tools/test_wcp.py'
+      - 'tools/*.py'
       - '.github/workflows/wcp-check.yml'
   workflow_dispatch:
 
@@ -21,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -X utf8 -m unittest discover -s tools -p test_wcp.py -v
+      - run: python -X utf8 -m unittest discover -s tools -p 'test_*.py' -v
       - run: python -X utf8 tools/wcp.py check
