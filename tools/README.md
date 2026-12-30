@@ -28,7 +28,7 @@ python -X utf8 -m unittest discover -s tools -p 'test_*.py' -v
 | 4 三方合并 | 已实现 | 按共同祖先合并独立字段和子树。删除与编辑、冲突移动、同位置插入需报告。失败保留输入，成功重新校验 |
 | 5 历史回放与 Git 集成 | 本地通过 | 回放 5bbed4840、76d95313b、bb78f236d、fd53d1bab，逐项核对双方修改。临时仓库验证驱动安装、冲突及卸载 |
 | 6 施工整合与构建 | 本地通过 | 预览子树导入，处理编号冲突。WinCHM 命令行和 Web 构建均收录新增子树 |
-| 7 分模块目录 | 待评估 | 验证永久 ID、双向同步和回退，再决定是否迁移权威数据源 |
+| 7 分模块目录 | 试验通过 | UUID、双向同步和回退已验证，保留现有 WCP 为权威源 |
 
 ## 三方合并
 
@@ -58,6 +58,23 @@ python -X utf8 -m unittest discover -s tools -p 'test_*.py' -v
 
 - WinCHM Pro 5.57 以 `winchm.exe 验证.wcp /h` 加载并编译，CHM 为 39470792 字节。7-Zip 完整性测试通过，提取 .hhc 确认三个标题。未人工浏览 GUI。
 - 以 5echm_web_build 的 1f25f87、5echm_web_templates 的 ce47eae 和 5echmweb_search 的 f8da4a0 为输入，沿用 build-web.yml 中编译参数并替换本地路径。对原工程和验证工程分别运行 wcp2web build，不执行发布步骤。验证工程的 Web 目录页包含三个新增标题。页面节点从 8192 增至 8195。两次构建各 0 错误、965 条警告、0 个缺失文件、8460 条搜索记录。断链报告按条目及出现次数比较相同，各 1181 条。原有链接问题仍在。
+
+## 可选的分模块目录
+
+先在仓库外创建快照。下面的输出路径均需尚不存在，父目录需存在。
+
+```powershell
+python -X utf8 tools/catalog.py split 不全书.wcp -o ../catalog-v1
+python -X utf8 tools/catalog.py build ../catalog-v1 -o ../编辑前.wcp
+# 保留编辑前.wcp 作为基线。将其副本放在内容根目录用 WinCHM 编辑，另存为编辑后.wcp。
+python -X utf8 tools/catalog.py sync ../catalog-v1 ../编辑前.wcp 编辑后.wcp -o ../catalog-v2
+python -X utf8 tools/catalog.py build ../catalog-v2 -o ../重建.wcp
+python -X utf8 tools/catalog.py build ../catalog-v1 -o ../回退.wcp
+```
+
+首次 split 创建 UUID，以后使用 sync 延续身份。root.json 保存工程头和根顺序，其他文件各保存一棵根子树。可以直接改 JSON 再 build。同步会拒绝过期基线、重复 UUID、未登记模块和无法识别的节点。UUID 仅存在于 JSON 中，工程头可能含本机路径，分享前请检查。
+
+在主工程实测分为 82 个子树文件及一份清单。同步上述施工示例保留 8678 个 ID，新增 3 个，仅 1 个文件变化。重建与验证工程、回退与原工程分别逐字节相同。六个工程都纳入自动化往返测试。当前建议先保留 WCP 作为构建输入，等协作者统一采用同一份 UUID 基线后再评估切换，避免并行初始化造成整库身份变化。
 
 ## 本地基线
 
