@@ -41,6 +41,10 @@ class IdentityTests(unittest.TestCase):
         self.side.roots[0].values["Title"] = "?"
         self.assertIn(0, self.compare().ambiguous)
 
+    def test_renamed_folder(self):
+        self.side.roots[0].values.update(Title="new", Url="moved.htm")
+        self.assertEqual(self.compare().pairs[0], 0)
+
     def test_neighbors(self):
         self.base = checked(sample((0,) * 5))
         self.base.roots[3] = deepcopy(self.base.roots[1])

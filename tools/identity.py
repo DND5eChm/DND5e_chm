@@ -86,6 +86,29 @@ def match(old, new):
             if len(left) == size:
                 break
 
+    # Renamed folders can retain identified descendants. A context number
+    # alone is insufficient, especially across copies in shortcut sections.
+    for i in sorted(left):
+        p = old.parent[i]
+        if p not in pairs:
+            continue
+        siblings = new.children[pairs[p]]
+        anchors = {new.parent[pairs[k]] for k in old.children[i] if k in pairs}
+        context = old.nodes[i]["ContextNumber"]
+        same = [j for j in siblings if j in right and context and
+                new.nodes[j]["ContextNumber"] == context]
+        if len(anchors) == 1:
+            j = next(iter(anchors))
+            if j in right and j in siblings and j in same:
+                bind(i, j)
+        elif not anchors and len(same) == 1:
+            j = same[0]
+            peers = old.children[p]
+            if (len(peers) == len(siblings) and old.position[i] == new.position[j]
+                    and sum(old.nodes[k]["ContextNumber"] == context for k in peers) == 1
+                    and any(pairs.get(k) == n for k, n in zip(peers, siblings))):
+                bind(i, j)
+
     # Disambiguate repeated leaves surrounded by two identified siblings.
     for i in sorted(left):
         p = old.parent[i]
