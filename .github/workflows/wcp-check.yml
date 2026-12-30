@@ -1,0 +1,26 @@
+name: WCP validation
+on:
+  push:
+    branches: [feature/wcp-tools]
+  pull_request:
+    paths:
+      - '*.wcp'
+      - 'tools/*.py'
+      - '.github/workflows/wcp-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  roundtrip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -X utf8 -m unittest discover -s tools -p 'test_*.py' -v
+      - run: python -X utf8 tools/wcp.py check
