@@ -1,13 +1,13 @@
 # WCP 目录工具
 
-在仓库根目录运行。使用 Python 3.12 标准库，读取历史版本时需要 Git。命令只读，不改写工程或 Git 配置。
+在仓库根目录运行。使用 Python 3.12 标准库，读取历史版本时需要 Git。check、diff 和历史回放只读。
 
 ```powershell
 python -X utf8 tools/wcp.py check
 python -X utf8 tools/wcp.py check '正在施工.wcp'
 python -X utf8 tools/wcp.py diff 'git:HEAD:不全书.wcp' '不全书.wcp'
 python -X utf8 tools/wcp.py diff 'git:5d7634511^:不全书.wcp' 'git:5d7634511:不全书.wcp'
-python -X utf8 -m unittest discover -s tools -p test_wcp.py -v
+python -X utf8 -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
 ## 检查与差异
@@ -26,7 +26,7 @@ python -X utf8 -m unittest discover -s tools -p test_wcp.py -v
 | 2 差异与验证 | 通过 | 历史案例 5d7634511 只显示两个删除节点。分支推送时执行同一套 CI |
 | 3 节点匹配 | 已实现 | 对比父路径、上下文编号、URL、标题和相邻节点。覆盖空值、重复、移动及重命名。歧义列出候选 |
 | 4 三方合并 | 已实现 | 按共同祖先合并独立字段和子树。删除与编辑、冲突移动、同位置插入需报告。失败保留输入，成功重新校验 |
-| 5 历史回放与 Git 集成 | 待做 | 回放 5bbed4840、76d95313b、bb78f236d、fd53d1bab，逐项核对双方修改。验证隔离安装和卸载，再接入合并驱动 |
+| 5 历史回放与 Git 集成 | 本地通过 | 回放 5bbed4840、76d95313b、bb78f236d、fd53d1bab，逐项核对双方修改。临时仓库验证驱动安装、冲突及卸载 |
 | 6 施工整合与构建 | 待做 | 预览子树导入，处理编号冲突。用编辑器、CHM 与 Web 构建验证输出 |
 | 7 分模块目录 | 待评估 | 验证永久 ID、双向同步和回退，再决定是否迁移权威数据源 |
 
@@ -39,6 +39,12 @@ python -X utf8 -m unittest discover -s tools -p test_wcp.py -v
 ## 历史回放
 
 完整克隆中运行 `python -X utf8 tools/replay.py`。读取四个历史提交的共同祖先和双亲，独立拼接不重叠的目录行变更，对照合并输出，包含头部、字段、顺序、层级，排除 Expanded。不会切换或合并分支。
+
+## Git 驱动
+
+从已审核的代码安装 `python -X utf8 tools/git_wcp.py install`。仅当工作树的 Git 目录匹配本地 includeIf 条件并且 .gitattributes 选择了 wcp 时启用。安装将当前解析器和合并程序打包进该工作树的 Git 目录。更新代码后先执行 `python -X utf8 tools/git_wcp.py uninstall` 再重新安装。移除工作树前也应先卸载。
+
+未安装时 Git 对现有 UTF-16 工程保留二进制冲突。驱动只替换 Git 交给它的临时结果文件，遇到歧义返回失败，不选择任何一方。GitHub 网页合并不会运行本地驱动。自动处理后的目录仍应通过 diff 审阅，尤其注意同名节点和改名。
 
 ## 本地基线
 
