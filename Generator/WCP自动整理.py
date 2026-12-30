@@ -58,6 +58,7 @@ class WcpProject:
     prefix_lines: list[str]
     topics: list[Topic]
     extra_field_order: list[str]
+    ending: str = "\r\n"
 
 
 @dataclass
@@ -128,7 +129,8 @@ def read_wcp(path: Path) -> WcpProject:
     validate_levels(topics)
     extra_fields = [name for name in field_order if name not in TOPIC_FIELDS]
     prefix_lines = lines[: topics_header + 1]
-    return WcpProject(prefix_lines, topics, extra_fields)
+    ending = text[len(text.rstrip("\r\n")) :]
+    return WcpProject(prefix_lines, topics, extra_fields, ending)
 
 
 def validate_levels(topics: list[Topic]) -> None:
@@ -170,7 +172,7 @@ def natural_key(text: str) -> tuple[tuple[int, object], ...]:
     normalized = unicodedata.normalize("NFC", text).casefold()
     parts = NATURAL_PART_RE.split(normalized)
     return tuple(
-        (0, int(part)) if part.isdigit() else (1, part)
+        (0, int(part)) if part.isdecimal() else (1, part)
         for part in parts
         if part
     )
@@ -188,7 +190,9 @@ def sort_children(nodes: list[Topic], recursive: bool) -> None:
         sortable_run.clear()
 
     for topic in nodes:
-        if SEPARATOR_RE.fullmatch(topic.title):
+        url = re.split(r"[?#]", topic.values.get("Url", "").strip(), maxsplit=1)[0]
+        filename = url.replace("\\", "/").rsplit("/", 1)[-1].casefold()
+        if filename in {"分隔符.htm", "分隔符.html"} or SEPARATOR_RE.fullmatch(topic.title):
             flush_run()
             sorted_nodes.append(topic)
         else:
@@ -203,35 +207,53 @@ def sort_children(nodes: list[Topic], recursive: bool) -> None:
 def apply_requested_sort(
     roots: list[Topic], parent_titles: list[str], sort_all_siblings: bool
 ) -> int:
-    matched = 0
-    matched_titles: set[str] = set()
-
-    def visit(topic: Topic) -> None:
-        nonlocal matched
-        if topic.title in parent_titles:
-            sort_children(topic.children, recursive=False)
-            matched += 1
-            matched_titles.add(topic.title)
-        if sort_all_siblings:
-            sort_children(topic.children, recursive=False)
-        for child in topic.children:
-            visit(child)
-
     if sort_all_siblings:
+        if parent_titles:
+            raise WcpError("--sort-parent 和 --sort-all-siblings 不能同时使用")
         # The root order is editorial (core rules, expansions, settings, etc.).
         # Keep it intact and sort only children below each root.
         for root in roots:
             sort_children(root.children, recursive=True)
-    else:
-        for root in roots:
-            visit(root)
+        return 0
+    if not parent_titles:
+        return 0
 
-    missing = sorted(set(parent_titles) - matched_titles)
-    if missing:
-        raise WcpError(
-            "找不到以下 --sort-parent 目录标题: " + ", ".join(missing)
-        )
-    return matched
+    directories: dict[str, list[tuple[Topic, str]]] = {}
+
+    def visit(topic: Topic, path: str) -> None:
+        if not topic.children:
+            return
+        label = f"#{topic.original_index} {path}"
+        directories.setdefault(topic.title, []).append((topic, label))
+        for child in topic.children:
+            visit(child, f"{path} / {child.title}")
+
+    for root in roots:
+        visit(root, root.title)
+    by_index = {
+        f"#{topic.original_index}": (topic, label)
+        for entries in directories.values() for topic, label in entries
+    }
+    selected: dict[int, tuple[Topic, str]] = {}
+    for selector in parent_titles:
+        if re.fullmatch(r"#[0-9]+", selector):
+            matches = [by_index[selector]] if selector in by_index else []
+        else:
+            matches = directories.get(selector, [])
+        if not matches:
+            raise WcpError(f"找不到有子项的目录：{selector}")
+        if len(matches) > 1:
+            choices = "\n".join(label for _, label in matches)
+            raise WcpError(
+                f'目录“{selector}”重名，请用 --sort-parent "#{matches[0][0].original_index}" '
+                f"这样的原索引指定目录：\n{choices}"
+            )
+        topic, label = matches[0]
+        selected[topic.original_index] = (topic, label)
+    for topic, label in selected.values():
+        print(f"排序目标：{label}")
+        sort_children(topic.children, recursive=False)
+    return len(selected)
 
 
 def flatten_tree(roots: list[Topic]) -> list[Topic]:
@@ -250,20 +272,19 @@ def flatten_tree(roots: list[Topic]) -> list[Topic]:
 
 def repair_context_numbers(topics: list[Topic], start: int | None) -> ContextStats:
     stats = ContextStats()
-    numeric_values = [
-        int(topic.values["ContextNumber"])
-        for topic in topics
-        if topic.values["ContextNumber"].isdigit()
-    ]
-    next_context = start if start is not None else max(numeric_values, default=999) + 1
-    if next_context < 1:
+    if start is not None and start < 1:
         raise WcpError("ContextNumber 起始值必须大于 0")
 
-    used: set[int] = set()
-    for topic in topics:
+    # 先按原索引确定编号归属，避免目录排序改变重复编号的保留对象。
+    reserved: set[int] = set()
+    pending: list[Topic] = []
+    maximum = 0
+    for topic in sorted(topics, key=lambda item: item.original_index):
         url = topic.values["Url"].strip()
         status = topic.values["Status"]
         raw_context = topic.values["ContextNumber"].strip()
+        old_context = int(raw_context) if raw_context.isdecimal() else 0
+        maximum = max(maximum, old_context)
         is_container = not url or status == "2"
 
         if is_container:
@@ -272,18 +293,20 @@ def repair_context_numbers(topics: list[Topic], start: int | None) -> ContextSta
                 stats.cleared_for_container += 1
             continue
 
-        old_context = int(raw_context) if raw_context.isdigit() else None
-        if old_context is not None and old_context > 0 and old_context not in used:
-            used.add(old_context)
+        if old_context > 0 and old_context not in reserved:
+            reserved.add(old_context)
             stats.preserved += 1
             continue
 
-        if old_context is not None and old_context in used:
+        if old_context in reserved:
             stats.repaired_duplicates += 1
-        while next_context in used:
+        pending.append(topic)
+
+    next_context = start if start is not None else (maximum or 999) + 1
+    for topic in pending:
+        while next_context in reserved:
             next_context += 1
         topic.values["ContextNumber"] = str(next_context)
-        used.add(next_context)
         next_context += 1
         stats.assigned += 1
     return stats
@@ -319,7 +342,7 @@ def serialize(project: WcpProject, topics: list[Topic]) -> bytes:
         for field_name in field_order:
             if field_name in topic.values:
                 lines.append(f"TitleList.{field_name}.{index}={topic.values[field_name]}")
-    text = "\r\n".join(lines) + "\r\n"
+    text = "\r\n".join(lines) + project.ending
     return UTF16_LE_BOM + text.encode("utf-16-le")
 
 
@@ -371,14 +394,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--check", action="store_true", help="只检查并显示将发生的变化，不写文件"
     )
-    parser.add_argument(
+    sorting = parser.add_mutually_exclusive_group()
+    sorting.add_argument(
         "--sort-parent",
         action="append",
         default=[],
-        metavar="标题",
-        help="按标题自然排序该目录的直接子项；可重复指定",
+        metavar="标题或索引",
+        help='按目录标题或原索引（如 "#123"）指定要排序的父目录，仅排序直接子项，可重复指定',
     )
-    parser.add_argument(
+    sorting.add_argument(
         "--sort-all-siblings",
         action="store_true",
         help="递归排序所有同级子项，但保留顶层来源书和分隔栏顺序",
@@ -386,7 +410,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--context-start",
         type=int,
-        help="新 ContextNumber 的起始值；默认从现有最大值加 1 开始",
+        help="仅为缺失、无效和重复项分配新编号，跳过已占用的编号；默认从现有最大值加 1 开始",
     )
     parser.add_argument(
         "--skip-url-check", action="store_true", help="不检查目录 URL 是否对应文件"
@@ -417,10 +441,14 @@ def choose_wcp() -> Path | None:
 def main() -> int:
     args = parse_args()
     try:
-        selected_path = args.wcp or choose_wcp()
-    except WcpError as exc:
+        return run(args)
+    except (WcpError, OSError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return 2
+
+
+def run(args: argparse.Namespace) -> int:
+    selected_path = args.wcp or choose_wcp()
     if selected_path is None:
         print("已取消")
         return 0
@@ -429,24 +457,18 @@ def main() -> int:
         print(f"错误：不是现存的 .wcp 文件：{path}", file=sys.stderr)
         return 2
 
-    try:
-        project = read_wcp(path)
-        roots = build_tree(project.topics)
-        matched = apply_requested_sort(
-            roots, args.sort_parent, args.sort_all_siblings
-        )
-        topics = flatten_tree(roots)
-        context_stats = repair_context_numbers(topics, args.context_start)
-        warnings = [] if args.skip_url_check else validate_urls(path, topics)
-        output = serialize(project, topics)
-    except WcpError as exc:
-        print(f"错误：{exc}", file=sys.stderr)
-        return 2
+    project = read_wcp(path)
+    roots = build_tree(project.topics)
+    matched = apply_requested_sort(roots, args.sort_parent, args.sort_all_siblings)
+    topics = flatten_tree(roots)
+    context_stats = repair_context_numbers(topics, args.context_start)
+    warnings = [] if args.skip_url_check else validate_urls(path, topics)
+    output = serialize(project, topics)
 
     print(f"条目数：{len(topics)}")
     print(f"保留 ContextNumber：{context_stats.preserved}")
     print(f"新分配 ContextNumber：{context_stats.assigned}")
-    print(f"修复重复 ContextNumber：{context_stats.repaired_duplicates}")
+    print(f"其中修复重复 ContextNumber：{context_stats.repaired_duplicates}")
     print(f"清空目录节点 ContextNumber：{context_stats.cleared_for_container}")
     if args.sort_parent:
         print(f"已匹配并排序目录：{matched}")
