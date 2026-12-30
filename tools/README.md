@@ -1,0 +1,44 @@
+# WCP 目录工具
+
+在仓库根目录运行。使用 Python 3.12 标准库，读取历史版本时需要 Git。命令只读，不改写工程或 Git 配置。
+
+```powershell
+python -X utf8 tools/wcp.py check
+python -X utf8 tools/wcp.py check '正在施工.wcp'
+python -X utf8 tools/wcp.py diff 'git:HEAD:不全书.wcp' '不全书.wcp'
+python -X utf8 tools/wcp.py diff 'git:5d7634511^:不全书.wcp' 'git:5d7634511:不全书.wcp'
+python -X utf8 -m unittest discover -s tools -p test_wcp.py -v
+```
+
+## 检查与差异
+
+- check 默认检查仓库根目录的所有 WCP。逐个解析，重建目录树，重新生成计数、层级及编号，比较完整字节。失败时退出码为 1。非空 ContextNumber 重复按不同取值计数，仅提示。
+- diff 接受文件路径或 git:版本:仓库相对路径。保留工程头，以缩进表示目录层级，一行一个节点。默认仅在显示时隐藏 Expanded，可加 --expanded。成功比较返回 0，无输出代表该视图相同。该视图按顺序比较，不能据此确定重复节点的身份或推断移动。
+- 支持本仓库使用的 UTF-16 LE BOM、CRLF 和固定顺序的十字段节点。工程头原样保留，不解释其中的本机配置。未知节点字段、缺失字段、错误编号、层级跳跃会报错。检查不覆盖页面存在性、编辑器打开或实际编译。
+- PR 检查定义在 .github/workflows/wcp-check.yml，使用只读权限，不发布站点。
+
+## 任务与验收
+
+| 阶段 | 状态 | 交付及验收 |
+| --- | --- | --- |
+| 0 隔离开发 | 已完成 | 独立工作树和分支，保留 main 与本地资料 |
+| 1 解析与导出 | 已完成 | 六个工程及历史样本逐字节往返，损坏输入拒绝处理 |
+| 2 差异与验证 | 本地通过 | 历史案例 5d7634511 只显示两个删除节点。PR 工作流待远端运行 |
+| 3 节点匹配 | 待做 | 对比父路径、上下文编号、URL、标题和相邻节点。覆盖空值、重复、移动及重命名。歧义必须列出候选 |
+| 4 三方合并 | 待做 | 按共同祖先合并独立字段和子树。删除与编辑、冲突移动、同位置插入需报告。失败保留输入，成功重新校验 |
+| 5 历史回放与 Git 集成 | 待做 | 回放 5bbed4840、76d95313b、bb78f236d、fd53d1bab，逐项核对双方修改。验证隔离安装和卸载，再接入合并驱动 |
+| 6 施工整合与构建 | 待做 | 预览子树导入，处理编号冲突。用编辑器、CHM 与 Web 构建验证输出 |
+| 7 分模块目录 | 待评估 | 验证永久 ID、双向同步和回退，再决定是否迁移权威数据源 |
+
+## 本地基线
+
+在 acefeaedd 上，六个工程、五个主工程备份和下列命令选出的 100 个历史版本均通过字节往返。历史验证需完整 Git 历史。
+
+```powershell
+git log -100 --no-merges --format=%H -- 不全书.wcp | ForEach-Object {
+    python -X utf8 tools/wcp.py check "git:${_}:不全书.wcp"
+    if ($LASTEXITCODE -ne 0) { throw $_ }
+}
+```
+
+diff 对两侧输入都会先做完整字节往返验证。重复的非空 ContextNumber 在正在施工.wcp 及部分备份中均有出现，不可作为全局唯一键。
