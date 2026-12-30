@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from test_wcp import sample
-from workspace import Document, difference, preview, save_new
+from workspace import Document, difference, preview, save_new, FieldConflict, resolve_files
 
 
 class WorkspaceTests(unittest.TestCase):
@@ -33,3 +33,23 @@ class WorkspaceTests(unittest.TestCase):
         other = Document(self.path, sample(expanded="1"))
         self.assertFalse(difference(self.doc, other))
         self.assertEqual(len(difference(self.doc, other, True)), 6)
+
+    def test_conflict_decisions(self):
+        docs = [self.doc]
+        for v in ("1", "2"):
+            p = self.path.with_name(v + ".wcp")
+            data = Document.open(self.path).project
+            data.roots[0].values["Icon"] = v
+            if v == "1":
+                data.roots[1].values["Status"] = "8"
+            p.write_bytes(data.serialize())
+            docs.append(Document.open(p))
+        with self.assertRaises(FieldConflict) as error:
+            resolve_files(docs, {})
+        where, before, ours, theirs = error.exception.args
+        self.assertEqual((before, ours, theirs), ("0", "1", "2"))
+        for choice, value in [("ours", "1"), ("theirs", "2")]:
+            raw = resolve_files(docs, {where: choice})
+            result = Document(self.path, raw).project
+            self.assertEqual(result.roots[0].values["Icon"], value)
+            self.assertEqual(result.roots[1].values["Status"], "8")

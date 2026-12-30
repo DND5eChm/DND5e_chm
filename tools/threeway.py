@@ -51,15 +51,15 @@ def align(base, side, tag):
     return values, parents, children
 
 
-def reconcile(original, local, remote):
+def reconcile(original, local, remote, resolve=choose):
     # Ignore a UI-only side when the other side changed actual content.
     b, a, c = [list(p.view()) for p in (original, local, remote)]
     if a == b:
         return remote
     if c == b or a == c:
         return local
-    header = choose(original.header, local.header, remote.header, "工程头")
-    ending = choose(original.ending, local.ending, remote.ending, "文件末尾")
+    header = resolve(original.header, local.header, remote.header, "工程头")
+    ending = resolve(original.ending, local.ending, remote.ending, "文件末尾")
     base = Index(original)
     av, ap, ac = align(base, Index(local), "本地")
     cv, cp, cc = align(base, Index(remote), "远端")
@@ -79,7 +79,7 @@ def reconcile(original, local, remote):
                     raise ValueError(f"{label} 删除与编辑或移动冲突")
             continue
         parents[i] = choose(base.parent[i], ap[i], cp[i], label + " 父节点")
-        values[i] = {k: choose(v, av[i][k], cv[i][k], f"{label} {k}")
+        values[i] = {k: resolve(v, av[i][k], cv[i][k], f"{label} {k}")
                      for k, v in before.items()}
     for v, p in ((av, ap), (cv, cp)):
         for i in v.keys() - base.nodes.keys():

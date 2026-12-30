@@ -5,7 +5,8 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from tkinter.scrolledtext import ScrolledText
 
-from workspace import Document, ROOT, difference, preview, save_new
+from workspace import (Document, ROOT, difference, preview, save_new, driver_state,
+                       configure_driver, resolve_files, FieldConflict)
 
 INK = "#183049"
 MUTED = "#536982"
@@ -249,6 +250,8 @@ class App(tk.Tk):
         self.actions.pack(side="right")
         button(self.actions, "目标与 HEAD", self.head_diff, side="left", padx=4)
         button(self.actions, "比较左右", self.compare, side="left", padx=4)
+        button(self.actions, "三方合并…", self.merge_dialog, side="left", padx=4)
+        button(self.actions, "Git 驱动", self.manage, side="left", padx=4)
         self.footer = tk.Frame(self, bg=BG, padx=18, pady=12)
         self.footer.pack(side="bottom", fill="x")
         button(self.footer, "预览导入  →", self.import_branch, True, side="right")
@@ -278,7 +281,7 @@ class App(tk.Tk):
             Document.open(p if p.exists() else files[0]) for p in paths],
             lambda docs: [pane.load(doc) for pane, doc in zip((self.left, self.right), docs)])
 
-    def work(self, title, job, done):
+    def work(self, title, job, done, failed=None):
         if self.busy:
             self.bell()
             return
@@ -297,7 +300,7 @@ class App(tk.Tk):
             try:
                 done(task.result())
             except Exception as exc:
-                self.error(exc)
+                (failed or self.error)(exc)
         self.after(35, finish)
 
     def error(self, exc):
@@ -317,18 +320,21 @@ class App(tk.Tk):
                       lambda: (Document.open(target.path, True), Document.open(target.path)),
                       lambda pair: self.compare(*pair))
 
-    def compare(self, left=None, right=None, expanded=False):
+    def compare(self, left=None, right=None, expanded=False, parent=None):
         left, right = left or self.left.doc, right or self.right.doc
         if not left or not right:
             return
         def review(lines):
-            win = dialog(self, "工程差异", 940, 660)
+            win = dialog(parent or self, "工程差异", 940, 660)
+            if parent:
+                win.bind("<Destroy>", lambda e: parent.grab_set()
+                         if e.widget == win and parent.winfo_exists() else None)
             head = tk.Frame(win, bg=WHITE, padx=16, pady=10)
             head.pack(fill="x")
             label(head, f"{left.name}   →   {right.name}", 11, bold=True).pack(side="left")
             def toggle():
                 win.destroy()
-                self.compare(left, right, not expanded)
+                self.compare(left, right, not expanded, parent)
             button(head, "隐藏展开状态" if expanded else "包含展开状态", toggle, side="right")
             deleted = sum(sign == "-" for sign, _, _ in lines)
             label(win, f"原行 {deleted}   /   新行 {len(lines)-deleted}    ·    修改显示为一减一增",
@@ -365,17 +371,107 @@ class App(tk.Tk):
         self.work("正在检查编号和目录层级", lambda: preview(source, target, node, parent),
                   lambda result: self.output("导入预览 · 追加到末尾", *result, [source, target]))
 
-    def output(self, title, raw, summary, inputs):
+    def manage(self):
+        def show(state):
+            win = dialog(self, "Git 驱动管理", 600, 245)
+            label(win, f"WCP 合并驱动   ·   {state}", 13, bold=True).pack(
+                fill="x", padx=20, pady=(18, 8))
+            label(win, str(ROOT), 10, MUTED).pack(fill="x", padx=20)
+            label(win, "只在此工作树管理驱动。安装会保存当前代码副本，更新时请先卸载再安装。"
+                  "此操作不会切换或合并分支。", 10, wraplength=550, justify="left").pack(
+                      fill="x", padx=20, pady=12)
+            def change():
+                win.destroy()
+                self.work("正在更新 Git 驱动", lambda: configure_driver(state == "未安装"), show)
+            if state in ("未安装", "已安装"):
+                button(win, "卸载驱动" if state == "已安装" else "安装驱动", change,
+                       True, side="right", padx=20)
+            button(win, "关闭", win.destroy, side="right", padx=8)
+        self.work("检查本地 Git 配置", driver_state, show)
+
+    def merge_dialog(self):
+        if self.busy:
+            return
+        win = dialog(self, "三方合并 · 仅生成工程文件", 760, 340)
+        label(win, "选择同一工程的三个版本", 13, bold=True).pack(
+            fill="x", padx=20, pady=(18, 4))
+        label(win, "共同版本应为双方开始独立编辑前的文件。不会操作 Git 分支。",
+              color=MUTED).pack(fill="x", padx=20, pady=(0, 10))
+        paths = []
+        for title in ("共同版本", "我的版本", "对方版本"):
+            row = tk.Frame(win, bg=WHITE)
+            row.pack(fill="x", padx=20, pady=5)
+            label(row, title).pack(side="left", padx=(0, 10))
+            field = tk.StringVar()
+            paths.append(field)
+            def browse(var=field, name=title):
+                path = pick(win, name)
+                if path:
+                    var.set(path)
+            button(row, "选择…", browse, side="right", padx=(10, 0))
+            ttk.Entry(row, textvariable=field, font=(FONT, 10)).pack(
+                side="left", fill="x", expand=True, ipady=4)
+
+        def begin():
+            files = [Path(v.get().strip().strip('"')).resolve() for v in paths]
+            if len(set(files)) < 3 or not all(p.is_file() for p in files):
+                messagebox.showerror("请检查输入", "请选择三个不同的有效文件。", parent=win)
+                return
+            win.destroy()
+            self.work("正在读取三个版本", lambda: [Document.open(p) for p in files],
+                      lambda docs: self.resolve(docs, {}))
+        button(win, "检查冲突", begin, True, side="right", padx=20)
+        button(win, "取消", win.destroy, side="right")
+
+    def resolve(self, docs, decisions):
+        def conflict(exc):
+            if not isinstance(exc, FieldConflict):
+                return self.error(exc)
+            where, base, ours, theirs = exc.args
+            win = dialog(self, "选择冲突字段", 800, 515)
+            foot = tk.Frame(win, bg=WHITE, padx=16, pady=12)
+            foot.pack(side="bottom", fill="x")
+            def decide(choice):
+                win.destroy()
+                self.resolve(docs, {**decisions, where: choice})
+            button(foot, "取消合并", win.destroy, side="left")
+            button(foot, "使用对方值", lambda: decide("theirs"), side="right")
+            button(foot, "使用我的值", lambda: decide("ours"), side="right", padx=8)
+            box = viewer(win)
+            box.tag_config("h", foreground=TEAL, font=(FONT, 11, "bold"))
+            box.insert("end", where + "\n", "h")
+            for name, doc, data in zip(("共同版本", "我的版本", "对方版本"), docs,
+                                       (base, ours, theirs)):
+                box.insert("end", f"\n{name}    {doc.name}\n", "h")
+                box.insert("end", (data if data.strip() else repr(data)) + "\n")
+            box.configure(state="disabled")
+
+        def ready(raw):
+            result = Document(Path("合并结果.wcp"), raw, "preview")
+            summary = [f"{title}    {d.path}" for title, d in
+                       zip(("共同版本", "我的版本", "对方版本"), docs)]
+            summary.append(f"\n结果   {len(result.index.nodes)} 个节点，结构校验通过。")
+            for key, choice in decisions.items():
+                summary.append(key + ("  →  我的值" if choice == "ours" else "  →  对方值"))
+            self.output("三方合并预览", raw, "\n".join(summary), docs, result)
+        self.work("正在核对三方目录", lambda: resolve_files(docs, decisions), ready, conflict)
+
+    def output(self, title, raw, summary, inputs, result=None):
         win = dialog(self, title)
         footer = tk.Frame(win, bg=WHITE, padx=16, pady=12)
         footer.pack(side="bottom", fill="x")
-        label(footer, "仅生成新工程，源文件保持不变。", 9, MUTED).pack(side="left")
+        if result is None:
+            result = Document(Path("导入结果.wcp"), raw, "preview")
+        for doc, name in zip(inputs[1:], ("对比目标",) if len(inputs) == 2 else
+                             ("对比我的版本", "对比对方版本")):
+            button(footer, name, lambda d=doc: self.compare(d, result, parent=win),
+                   side="left", padx=4)
         box = viewer(win)
         box.insert("end", summary)
         box.configure(state="disabled")
 
         def save():
-            file = filedialog.asksaveasfilename(parent=win, initialdir=inputs[-1].path.parent,
+            file = filedialog.asksaveasfilename(parent=win, initialdir=inputs[1].path.parent,
                                                 title="另存为新工程", defaultextension=".wcp",
                                                 filetypes=[("WinCHM 工程", "*.wcp")],
                                                 confirmoverwrite=False)

@@ -9,6 +9,7 @@ import sys
 from identity import Index
 from integrate import integrate
 from wcp import ROOT, checked
+from threeway import choose, reconcile
 
 
 def run(*cmd, allowed=(0,)):
@@ -28,7 +29,7 @@ class Document:
     def __post_init__(self):
         self.project = checked(self.raw)
         self.index = Index(self.project)
-        self.name = self.path.name + (" · HEAD" if self.revision else "")
+        self.name = self.path.name + (" · HEAD" if self.revision and self.revision != "preview" else "")
         ids = Counter(v["ContextNumber"] for v in self.index.nodes.values())
         self.duplicates = sum(bool(k) and n > 1 for k, n in ids.items())
 
@@ -121,3 +122,25 @@ def configure_driver(install):
     run(str(exe), "-X", "utf8", str(ROOT / "tools/git_wcp.py"),
         "install" if install else "uninstall")
     return driver_state()
+
+
+def resolve_files(docs, decisions):
+    for doc in docs:
+        doc.verify()
+
+    def resolve(base, ours, theirs, where):
+        try:
+            return choose(base, ours, theirs, where)
+        except ValueError:
+            if where not in decisions:
+                raise FieldConflict(where, base, ours, theirs) from None
+            return {"ours": ours, "theirs": theirs}[decisions[where]]
+
+    result = reconcile(*(doc.project for doc in docs), resolve=resolve)
+    raw = result.serialize()
+    checked(raw)
+    return raw
+
+
+class FieldConflict(ValueError):
+    pass
