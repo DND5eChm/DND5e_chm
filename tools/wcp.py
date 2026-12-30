@@ -128,6 +128,11 @@ def read(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    merge = commands.add_parser("merge", help="三方合并到新文件，不覆盖已有文件")
+    merge.add_argument("base")
+    merge.add_argument("ours")
+    merge.add_argument("theirs")
+    merge.add_argument("-o", "--output", type=Path, required=True)
     check = commands.add_parser("check", help="逐字节验证，默认检查根目录全部 WCP")
     check.add_argument("files", nargs="*")
     diff = commands.add_parser("diff", help="比较两个工程文件或 Git 版本")
@@ -135,6 +140,15 @@ def main():
     diff.add_argument("after")
     diff.add_argument("--expanded", action="store_true", help="包含展开状态")
     args = parser.parse_args()
+    if args.command == "merge":
+        from threeway import merge_bytes
+        try:
+            raw = merge_bytes(*(read(s) for s in (args.base, args.ours, args.theirs)))
+            with args.output.open("xb") as out:
+                out.write(raw)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.command == "check":
         files = args.files or sorted(map(str, ROOT.glob("*.wcp")))
         if not files:
